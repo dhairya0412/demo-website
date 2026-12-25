@@ -8,14 +8,14 @@ Open `index.html` and search for `const CONFIG`. Edit only between the quotes. A
 
 | Setting | What it does |
 |---|---|
-| `sunday` | `'open'`, `'closed'` or `''` (not confirmed). Changes the hero, hours, open/closed status, late-hours section, Sunday question and footer. `'open'` also adds Sunday to the Google data. |
+| `sunday` | `'closed'` (current) or `'open'`. Changes the hero, hours, open/closed status, late-hours section, Sunday question and footer. `'open'` also adds Sunday to the Google data. |
 | `rating`, `reviews` | Google rating and count. Update by hand. |
 | `trainers` | `photo`, `experience`, `speciality`, `certificates` |
 | `plans` | Fill `price`, for example `'₹1,500'`. Plans with a price show, and the "Ask for current fees" panel goes away. |
 | `gallery` | List of photos, see below |
 | `messages` | WhatsApp text for each button |
 
-**Gym is open every day?** Set `sunday: 'open'`. The hero then reads "Open 6 AM to midnight, every day."
+**Gym starts opening on Sunday?** Set `sunday: 'open'`. The hero then reads "Open 6 AM to midnight, every day."
 
 **Changing the phone number, address or opening hours?** These are also written in the page itself. Search `index.html` for the old value and replace every copy (the number also appears as `916300779839`).
 

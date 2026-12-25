@@ -1,7 +1,7 @@
 # Questions for the gym owner
 
 ## Please answer first
-1. **Are you open on Sunday?** The information we have disagrees: the listing note says "except Sunday", other notes say open all 7 days. Until you confirm, the site says "Monday to Saturday" and asks people to check about Sunday on WhatsApp. If Sunday hours are different from 6 AM to midnight, tell us the exact hours.
+1. **Is this right: 6 AM to midnight Monday to Saturday, closed on Sunday?** The site now says this everywhere. Your Google listing should match.
 2. **Is +91 63007 79839 on WhatsApp?** Every booking button sends messages there.
 
 ## Fees

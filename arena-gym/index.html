@@ -454,7 +454,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div id="qa">
       <details open><summary>Is it for men and women?</summary><p>Yes. Arena is a unisex gym.</p></details>
       <details open><summary>Is there a separate ladies' timing?</summary><p>No. The hours are the same for everyone, 6 AM to midnight. Men and women train at the same time.</p></details>
-      <details><summary>Is it open on Sunday?</summary><p data-sun="faq">Please check with us before you come on a Sunday. <a data-wa="sunday" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20are%20you%20open%20on%20Sunday%2C%20and%20what%20are%20the%20hours%3F">Ask about Sunday on WhatsApp</a></p></details>
+      <details><summary>Is it open on Sunday?</summary><p data-sun="faq">No. The gym is closed on Sunday. It is open Monday to Saturday, 6 AM to midnight.</p></details>
       <details><summary>Is there parking?</summary><p>Yes.</p></details>
       <details><summary>Can I see the gym before joining?</summary><p>Yes. The visit and tour are free. <a data-wa="visit" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20I%20would%20like%20to%20book%20a%20free%20visit%20to%20see%20the%20gym.">Book a free visit</a></p></details>
     </div>
@@ -491,7 +491,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <div class="map"><p>Map not loading? <a data-dir href="https://www.google.com/maps/search/?api=1&amp;query=Arena+Ultimate+fitness&amp;query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM">Open it in Google Maps</a></p><iframe title="Map showing Arena Ultimate Fitness in Doodh Bowli, Hyderabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=17.3573947,78.4640166&amp;z=17&amp;output=embed"></iframe></div>
       <div class="info">
         <dl><dt>Address</dt><dd>Umda Bazar, Doodh Bowli, Bahadurpura, Hyderabad, Telangana 500064</dd>
-        <dt>Hours</dt><dd>6 AM to midnight, <span data-sun="days">Monday to Saturday</span></dd><dd data-sun="line"><a data-wa="sunday" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20are%20you%20open%20on%20Sunday%2C%20and%20what%20are%20the%20hours%3F">Ask about Sunday on WhatsApp</a></dd>
+        <dt>Hours</dt><dd>6 AM to midnight, <span data-sun="days">Monday to Saturday</span></dd><dd data-sun="line">Closed on Sunday</dd>
         <dt>Phone</dt><dd><a href="tel:+916300779839">+91 63007 79839</a></dd></dl>
         <div class="act"><a class="btn main" href="tel:+916300779839">Call the gym</a><a class="btn" data-dir href="https://www.google.com/maps/search/?api=1&amp;query=Arena+Ultimate+fitness&amp;query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM">Get directions</a></div>
       </div>
@@ -523,10 +523,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
    Leave a value as '' if you do not know it. The page hides it.
    ============================================================ */
 const CONFIG = {
-  // Is the gym open on Sunday?  'open'  = yes, 6 AM to midnight
-  //                             'closed' = closed on Sunday
-  //                             ''       = not confirmed, page asks people to check
-  sunday: '',
+  // Is the gym open on Sunday?  'closed' = closed on Sunday
+  //                             'open'   = yes, 6 AM to midnight
+  sunday: 'closed',
 
   rating: '5.0',     // from the Google listing
   reviews: '26',     // from the Google listing
@@ -554,8 +553,7 @@ const CONFIG = {
   messages: {
     visit:  'Hi Arena Ultimate Fitness, I would like to book a free visit to see the gym.',
     pt:     'Hi Arena Ultimate Fitness, I would like to ask about personal training.',
-    fees:   'Hi Arena Ultimate Fitness, please send me the current membership fees.',
-    sunday: 'Hi Arena Ultimate Fitness, are you open on Sunday, and what are the hours?'
+    fees:   'Hi Arena Ultimate Fitness, please send me the current membership fees.'
   }
 };
 /* ================= end of CONFIG ================= */
@@ -578,17 +576,13 @@ const CONFIG = {
     const ld = JSON.parse($('#ld').textContent);
     ld.openingHoursSpecification[0].dayOfWeek.push('Sunday');
     $('#ld').textContent = JSON.stringify(ld);
-  } else if (CONFIG.sunday === 'closed') {
-    setText('faq', 'No. The gym is open Monday to Saturday, 6 AM to midnight.');
-    setText('line', 'Closed on Sunday');
   }
 
   // Open now, always in Hyderabad time
   function status(now = new Date()) {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
     const sun = p.weekday === 'Sun', openHour = +p.hour >= 6;
-    if (sun && CONFIG.sunday === 'closed') return ['Closed today', 'Opens Monday at 6 AM', false];
-    if (sun && CONFIG.sunday !== 'open') return ['Sunday today', 'Message us to check hours', false];
+    if (sun && CONFIG.sunday !== 'open') return ['Closed today', 'Opens Monday at 6 AM', false];
     return openHour ? ['Open now', 'until midnight', true] : ['Closed now', 'Opens today at 6 AM', false];
   }
   function showStatus() {

@@ -47,4 +47,4 @@ OPEN TILL MIDNIGHT ...
 
 **Type and colour.** Archivo, wide and 800 for headings, normal 400 for text. Colours come from the logo and the lit pillars. Cyan is light only: lines, small icons, focus rings.
 
-**Sunday.** The brief gives two different answers, so it is one setting in CONFIG. See OWNER-QUESTIONS.md.
+**Sunday.** Closed. This is one setting in CONFIG, in case it changes.
