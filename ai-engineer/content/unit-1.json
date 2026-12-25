@@ -1,0 +1,1665 @@
+{
+  "unit": 1,
+  "title": "Python core",
+  "lessons": [
+    {
+      "id": "1.1",
+      "title": "Variables and types",
+      "why": "Every LLM call needs settings such as model name, temperature and token limit. You keep them in variables.",
+      "concept": {
+        "text": [
+          "A variable is a name for a value. You make one with `=`, like `tokens = 500`. If you set it again, the new value replaces the old one.",
+          "Every value has a type. Learn four first. `str` is text in quotes, like `\"hello\"`. `int` is a whole number, like `500`. `float` has a decimal point, like `0.2`. `bool` is `True` or `False`, with a capital letter.",
+          "Use `type()` to check. `print(type(500))` shows `<class 'int'>`.",
+          "The type changes what `+` does. `5 + 5` gives `10`. But `\"5\" + \"5\"` gives `55`, because text is joined. Text plus a number gives an error.",
+          "Webhook data often arrives as text. Convert it first: `int(\"5\")`, `float(\"0.2\")` or `str(5)`."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "model = \"llama-3.1-8b\"",
+          "temperature = 0.2",
+          "max_tokens = 500",
+          "is_streaming = False",
+          "",
+          "print(model)",
+          "print(type(temperature))",
+          "print(max_tokens * 2)",
+          "print(type(is_streaming))"
+        ],
+        "output": [
+          "llama-3.1-8b",
+          "<class 'float'>",
+          "1000",
+          "<class 'bool'>"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.1-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "A webhook gives you `tokens = \"500\"`. What is the type of `tokens`?",
+          "options": [
+            "`str`",
+            "`int`",
+            "`float`",
+            "`bool`"
+          ],
+          "answer": 0,
+          "hint": "Look at the quotes around the value.",
+          "explain": "Quotes make it text, so the type is `str`. Use `int(tokens)` before you do maths."
+        },
+        {
+          "id": "1.1-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "a = \"20\"",
+            "b = \"5\"",
+            "print(a + b)",
+            "print(int(a) + int(b))"
+          ],
+          "answer": [
+            "205",
+            "25"
+          ],
+          "hint": "The first line joins text. The second line adds numbers.",
+          "explain": "`\"20\" + \"5\"` joins the text and gives `205`. After `int()`, Python adds the numbers and gives `25`."
+        },
+        {
+          "id": "1.1-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 150. It stops with an error. Which change fixes it?",
+          "code": [
+            "used_tokens = 120",
+            "new_tokens = \"30\"",
+            "total = used_tokens + new_tokens",
+            "print(total)"
+          ],
+          "options": [
+            "Line 3: `total = used_tokens + int(new_tokens)`",
+            "Line 3: `total = str(used_tokens) + new_tokens`",
+            "Line 1: `used_tokens = 120.0`",
+            "Line 4: `print(int(total))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "used_tokens = 120",
+            "new_tokens = \"30\"",
+            "total = used_tokens + int(new_tokens)",
+            "print(total)"
+          ],
+          "output": [
+            "150"
+          ],
+          "error": "TypeError",
+          "hint": "Check the type of `new_tokens`. You need two numbers.",
+          "explain": "`new_tokens` is text. `int(new_tokens)` turns it into the number 30. Then the sum works."
+        },
+        {
+          "id": "1.1-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "The temperature arrived as text. Fill the blank so the code prints 0.75.",
+          "code": [
+            "temperature = ____(\"0.5\")",
+            "print(temperature + 0.25)"
+          ],
+          "answer": "float",
+          "accept": [],
+          "output": [
+            "0.75"
+          ],
+          "hint": "The number has a decimal point. Which type is that?",
+          "explain": "`float()` turns text into a decimal number. `int(\"0.5\")` would stop with an error."
+        },
+        {
+          "id": "1.1-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "tokens = 100",
+            "tokens = tokens + 50",
+            "print(tokens)",
+            "print(type(tokens))"
+          ],
+          "answer": [
+            "150",
+            "<class 'int'>"
+          ],
+          "hint": "The second line uses the old value to make a new one. Is the result a whole number?",
+          "explain": "`tokens` becomes 150. It is a whole number, so its type is `int`."
+        },
+        {
+          "id": "1.1-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which line makes a `bool`?",
+          "options": [
+            "`stream = True`",
+            "`stream = \"True\"`",
+            "`stream = true`",
+            "`stream = 1`"
+          ],
+          "answer": 0,
+          "hint": "A bool has a capital letter and no quotes.",
+          "explain": "`True` without quotes is a bool. `\"True\"` is text. `true` gives an error in Python."
+        },
+        {
+          "id": "1.1-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Text and a number cannot be joined. Fill the blank so the code prints Tokens: 80.",
+          "code": [
+            "tokens = 80",
+            "print(\"Tokens: \" + ____(tokens))"
+          ],
+          "answer": "str",
+          "accept": [],
+          "output": [
+            "Tokens: 80"
+          ],
+          "hint": "You need to turn the number into text.",
+          "explain": "`str(80)` gives the text `\"80\"`. Then `+` can join the two pieces of text."
+        },
+        {
+          "id": "1.1-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print True. It stops with an error. Which change fixes it?",
+          "code": [
+            "is_ready = true",
+            "print(is_ready)"
+          ],
+          "options": [
+            "Line 1: `is_ready = True`",
+            "Line 1: `is_ready == true`",
+            "Line 2: `print(true)`",
+            "Line 1: `true = is_ready`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "is_ready = True",
+            "print(is_ready)"
+          ],
+          "output": [
+            "True"
+          ],
+          "error": "NameError",
+          "hint": "Look at the first letter of the bool.",
+          "explain": "Python uses `True` and `False` with a capital letter. JSON and JavaScript use small letters, so this mistake is common."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "A webhook sent two token counts as text. Work out the total and the cost.",
+          "1. Make `prompt_tokens` with the text `\"120\"`. Keep the quotes.",
+          "2. Make `reply_tokens` with the text `\"80\"`. Keep the quotes.",
+          "3. Make `total_tokens`. It is the two counts added as numbers.",
+          "4. Make `cost`. It is `total_tokens` times `0.01`.",
+          "5. Print `total_tokens`. Then print `cost` on the next line."
+        ],
+        "starter": "",
+        "solution": [
+          "prompt_tokens = \"120\"",
+          "reply_tokens = \"80\"",
+          "total_tokens = int(prompt_tokens) + int(reply_tokens)",
+          "cost = total_tokens * 0.01",
+          "print(total_tokens)",
+          "print(cost)"
+        ],
+        "wrong_solutions": [
+          [
+            "prompt_tokens = \"120\"",
+            "reply_tokens = \"80\"",
+            "total_tokens = prompt_tokens + reply_tokens",
+            "cost = 2.0",
+            "print(total_tokens)",
+            "print(cost)"
+          ],
+          [
+            "prompt_tokens = \"120\"",
+            "reply_tokens = \"80\"",
+            "total_tokens = 200",
+            "cost = 2.0",
+            "print(total_tokens)",
+            "print(cost)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "The two counts start as text",
+            "code": [
+              "for name, wanted in ((\"prompt_tokens\", \"120\"), (\"reply_tokens\", \"80\")):",
+              "    check(var(name) == wanted, f'{name} should be the text \"{wanted}\", with quotes. Yours is {var(name)!r}.')"
+            ]
+          },
+          {
+            "name": "total_tokens is the number 200",
+            "code": [
+              "value = var(\"total_tokens\")",
+              "check(not isinstance(value, str), f\"total_tokens is text: {value!r}. Use int() on each count before you add.\")",
+              "check(value == 200, f\"total_tokens should be 200. Yours is {value!r}.\")"
+            ]
+          },
+          {
+            "name": "cost is right",
+            "code": [
+              "check(abs(var(\"cost\") - 2.0) < 0.0001, f\"cost should be 2.0. Yours is {var('cost')!r}.\")"
+            ]
+          },
+          {
+            "name": "It prints the total, then the cost",
+            "code": [
+              "check(lines == [\"200\", \"2.0\"], f\"Expected two lines: 200, then 2.0. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for other token counts",
+            "code": [
+              "again = run_with(prompt_tokens=\"300\", reply_tokens=\"100\")",
+              "check(again.var(\"total_tokens\") == 400, f'With \"300\" and \"100\" the total should be 400. Yours is {again.var(\"total_tokens\")!r}. Work it out from the variables.')",
+              "check(abs(again.var(\"cost\") - 4.0) < 0.0001, f\"With 400 tokens the cost should be 4.0. Yours is {again.var('cost')!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.2",
+      "title": "Strings and f-strings",
+      "why": "A prompt is a string. You build it by putting user data into text before you call the model.",
+      "concept": {
+        "text": [
+          "A string is text in quotes. An f-string puts values inside text. Write `f` before the quotes and put names in curly brackets: `f\"Hi {name}\"`. Without the `f`, Python prints the brackets as they are.",
+          "You can also format numbers. `f\"{cost:.2f}\"` shows two decimal places.",
+          "Strings have methods that clean text:",
+          "`text.strip()` removes spaces at both ends. `text.lower()` makes small letters. `text.replace(\"a\", \"b\")` swaps text. `len(text)` counts characters, and spaces count too.",
+          "Remember one rule. A method gives you new text. It does not change the old text. Save the result: `clean = text.strip()`.",
+          "You can join methods in one line: `text.strip().lower()`. Inside a string, `\\n` starts a new line."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "user_message = \"  Book a Haircut for Friday  \"",
+          "role = \"salon assistant\"",
+          "cost = 0.04567",
+          "",
+          "clean = user_message.strip().lower()",
+          "prompt = f\"You are a {role}. Reply to: {clean}\"",
+          "",
+          "print(clean)",
+          "print(prompt)",
+          "print(f\"Cost: Rs {cost:.2f}\")"
+        ],
+        "output": [
+          "book a haircut for friday",
+          "You are a salon assistant. Reply to: book a haircut for friday",
+          "Cost: Rs 0.05"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.2-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "`name` is `\"Asha\"`. Which code gives the text Hello Asha?",
+          "options": [
+            "`f\"Hello {name}\"`",
+            "`\"Hello {name}\"`",
+            "`f\"Hello name\"`",
+            "`\"Hello\" + \"name\"`"
+          ],
+          "answer": 0,
+          "hint": "You need two things: the letter before the quotes, and the brackets.",
+          "explain": "The `f` tells Python to look inside the curly brackets. Both parts are needed."
+        },
+        {
+          "id": "1.2-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "text = \" YES \"",
+            "text.strip()",
+            "print(len(text))",
+            "clean = text.strip().lower()",
+            "print(clean)"
+          ],
+          "answer": [
+            "5",
+            "yes"
+          ],
+          "hint": "Line 2 does not save its result. So has `text` changed?",
+          "explain": "`text.strip()` gives new text, but line 2 does not save it. So `text` still has 5 characters. `clean` is saved, so it prints `yes`."
+        },
+        {
+          "id": "1.2-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print Order 42 is ready. It prints the brackets instead. Which change fixes it?",
+          "code": [
+            "order_id = 42",
+            "message = \"Order {order_id} is ready\"",
+            "print(message)"
+          ],
+          "options": [
+            "Line 2: `message = f\"Order {order_id} is ready\"`",
+            "Line 2: `message = \"Order (order_id) is ready\"`",
+            "Line 1: `order_id = \"42\"`",
+            "Line 3: `print(f\"message\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "order_id = 42",
+            "message = f\"Order {order_id} is ready\"",
+            "print(message)"
+          ],
+          "output": [
+            "Order 42 is ready"
+          ],
+          "error": null,
+          "hint": "Something small is missing before the quotes.",
+          "explain": "Without `f`, this is normal text. Python does not replace the part in brackets."
+        },
+        {
+          "id": "1.2-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank so the score shows two decimal places: Score: 0.88",
+          "code": [
+            "score = 0.8765",
+            "print(f\"Score: {score:____}\")"
+          ],
+          "answer": ".2f",
+          "accept": [],
+          "output": [
+            "Score: 0.88"
+          ],
+          "hint": "It starts with a dot. Then the number of decimal places. Then one letter.",
+          "explain": "`.2f` means two decimal places. Python also rounds the number."
+        },
+        {
+          "id": "1.2-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "template = \"Dear NAME, hello\"",
+            "print(template.replace(\"NAME\", \"Ravi\"))",
+            "print(template)"
+          ],
+          "answer": [
+            "Dear Ravi, hello",
+            "Dear NAME, hello"
+          ],
+          "hint": "Does `replace()` change the old text?",
+          "explain": "`replace()` gives new text. The old `template` stays the same, so you can use it again for the next person."
+        },
+        {
+          "id": "1.2-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What does `print(\"Hi\\nAsha\")` do?",
+          "options": [
+            "Prints Hi and Asha on two lines",
+            "Prints Hi\\nAsha on one line",
+            "Prints Hi Asha on one line",
+            "Stops with an error"
+          ],
+          "answer": 0,
+          "hint": "Think about what `\\n` means inside a string.",
+          "explain": "`\\n` starts a new line. Prompts use it to separate parts."
+        },
+        {
+          "id": "1.2-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to get small letters. The code should print asha@mail.com.",
+          "code": [
+            "email = \"ASHA@MAIL.COM\"",
+            "print(email.____())"
+          ],
+          "answer": "lower",
+          "accept": [
+            "casefold"
+          ],
+          "output": [
+            "asha@mail.com"
+          ],
+          "hint": "The opposite method is `upper`.",
+          "explain": "`lower()` makes every letter small. This helps when you compare emails or commands."
+        },
+        {
+          "id": "1.2-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print Total: 5. It stops with an error. Which change fixes it?",
+          "code": [
+            "count = 5",
+            "message = \"Total: \" + count",
+            "print(message)"
+          ],
+          "options": [
+            "Line 2: `message = f\"Total: {count}\"`",
+            "Line 2: `message = \"Total: {count}\"`",
+            "Line 1: `count = 5.0`",
+            "Line 3: `print(str(message))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "count = 5",
+            "message = f\"Total: {count}\"",
+            "print(message)"
+          ],
+          "output": [
+            "Total: 5"
+          ],
+          "error": "TypeError",
+          "hint": "You cannot join text and a number with `+`. What builds text from values?",
+          "explain": "An f-string turns the number into text for you."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "A customer filled in a form. The text is messy. Build a clean reply.",
+          "1. Make `customer` with the text `\"  Priya \"`. Keep the spaces: two before, one after.",
+          "2. Make `service` with the text `\"HAIR SPA\"`.",
+          "3. Make `price` with the number `1499.5`.",
+          "4. Make `clean_name`. It is `customer` without the outside spaces.",
+          "5. Make `reply` with an f-string. It must read exactly: Hi Priya, your hair spa costs Rs 1499.50.",
+          "6. The full stop at the end is part of the text. Print `reply`."
+        ],
+        "starter": "",
+        "solution": [
+          "customer = \"  Priya \"",
+          "service = \"HAIR SPA\"",
+          "price = 1499.5",
+          "clean_name = customer.strip()",
+          "reply = f\"Hi {clean_name}, your {service.lower()} costs Rs {price:.2f}.\"",
+          "print(reply)"
+        ],
+        "wrong_solutions": [
+          [
+            "customer = \"  Priya \"",
+            "service = \"HAIR SPA\"",
+            "price = 1499.5",
+            "clean_name = customer.strip()",
+            "reply = f\"Hi {clean_name}, your {service} costs Rs {price}.\"",
+            "print(reply)"
+          ],
+          [
+            "customer = \"  Priya \"",
+            "service = \"HAIR SPA\"",
+            "price = 1499.5",
+            "clean_name = \"Priya\"",
+            "reply = \"Hi Priya, your hair spa costs Rs 1499.50.\"",
+            "print(reply)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "The form data is there",
+            "code": [
+              "check(var(\"customer\") == \"  Priya \", f\"customer should be '  Priya ' with the spaces. Yours is {var('customer')!r}.\")",
+              "check(var(\"service\") == \"HAIR SPA\", f\"service should be 'HAIR SPA'. Yours is {var('service')!r}.\")",
+              "check(var(\"price\") == 1499.5, f\"price should be the number 1499.5. Yours is {var('price')!r}.\")"
+            ]
+          },
+          {
+            "name": "clean_name has no outside spaces",
+            "code": [
+              "check(var(\"clean_name\") == \"Priya\", f\"clean_name should be 'Priya'. Yours is {var('clean_name')!r}. Did you save the result of strip()?\")"
+            ]
+          },
+          {
+            "name": "reply is exactly right",
+            "code": [
+              "wanted = \"Hi Priya, your hair spa costs Rs 1499.50.\"",
+              "check(var(\"reply\") == wanted, f\"Expected: {wanted} Yours: {var('reply')}\")"
+            ]
+          },
+          {
+            "name": "It prints the reply",
+            "code": [
+              "check(out == \"Hi Priya, your hair spa costs Rs 1499.50.\", f\"The printed text should be the reply only. Your code printed: {out!r}.\")"
+            ]
+          },
+          {
+            "name": "It works for another customer",
+            "code": [
+              "again = run_with(customer=\" Arjun  \", service=\"Beard TRIM\", price=250)",
+              "wanted = \"Hi Arjun, your beard trim costs Rs 250.00.\"",
+              "check(again.var(\"reply\") == wanted, f\"With another customer, expected: {wanted} Yours: {again.var('reply')} Use your variables, not fixed text.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.3",
+      "title": "Lists",
+      "why": "Chat history, document chunks and tool names are all lists. An agent reads and adds to lists all the time.",
+      "concept": {
+        "text": [
+          "A list keeps many values in order. Use square brackets: `tools = [\"search\", \"email\"]`.",
+          "Each item has a position. Positions start at `0`. So `tools[0]` is the first item. `tools[-1]` is the last item. A position that does not exist gives an `IndexError`.",
+          "`tools.append(\"calendar\")` adds one item to the end. It changes the list itself, so do not write `tools = tools.append(...)`. That would replace your list with `None`.",
+          "`len(tools)` counts the items. `\"email\" in tools` gives `True` or `False`.",
+          "A slice takes a part of the list. `items[1:3]` gives positions 1 and 2. The end position is not included. `items[-2:]` gives the last two items. This is how you send only recent messages to an LLM."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "history = [\"Hi\", \"Hello! How can I help?\"]",
+          "history.append(\"Book a haircut\")",
+          "",
+          "print(len(history))",
+          "print(history[0])",
+          "print(history[-1])",
+          "",
+          "last_two = history[-2:]",
+          "print(last_two)",
+          "print(\"Hi\" in history)"
+        ],
+        "output": [
+          "3",
+          "Hi",
+          "Book a haircut",
+          "['Hello! How can I help?', 'Book a haircut']",
+          "True"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.3-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "tools = [\"search\", \"email\", \"calendar\"]",
+            "print(tools[1])"
+          ],
+          "options": [
+            "`email`",
+            "`search`",
+            "`calendar`",
+            "`1`"
+          ],
+          "answer": 0,
+          "output": [
+            "email"
+          ],
+          "hint": "The first position is 0, not 1.",
+          "explain": "Position 0 is `search`. Position 1 is `email`."
+        },
+        {
+          "id": "1.3-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "scores = [0.9, 0.4]",
+            "scores.append(0.7)",
+            "print(scores)",
+            "print(len(scores))"
+          ],
+          "answer": [
+            "[0.9, 0.4, 0.7]",
+            "3"
+          ],
+          "hint": "`append` adds to the end. Python prints a list with its brackets and commas.",
+          "explain": "The new score goes to the end. The list now has 3 items."
+        },
+        {
+          "id": "1.3-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print the last model, large. It stops with an error. Which change fixes it?",
+          "code": [
+            "models = [\"small\", \"medium\", \"large\"]",
+            "print(models[3])"
+          ],
+          "options": [
+            "Line 2: `print(models[-1])`",
+            "Line 2: `print(models[4])`",
+            "Line 2: `print(models[1])`",
+            "Line 2: `print(models(3))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "models = [\"small\", \"medium\", \"large\"]",
+            "print(models[-1])"
+          ],
+          "output": [
+            "large"
+          ],
+          "error": "IndexError",
+          "hint": "There are 3 items, but the positions are 0, 1 and 2.",
+          "explain": "Position 3 does not exist. `models[-1]` always gives the last item, for any list size."
+        },
+        {
+          "id": "1.3-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to add a page to the end of the list.",
+          "code": [
+            "chunks = [\"page 1\", \"page 2\"]",
+            "chunks.____(\"page 3\")",
+            "print(chunks)"
+          ],
+          "answer": "append",
+          "accept": [],
+          "output": [
+            "['page 1', 'page 2', 'page 3']"
+          ],
+          "hint": "This method adds one item to the end.",
+          "explain": "`append()` adds one item to the end and changes the list itself."
+        },
+        {
+          "id": "1.3-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "docs = [\"a\", \"b\", \"c\", \"d\"]",
+            "print(docs[1:3])",
+            "print(docs[-1])"
+          ],
+          "answer": [
+            "['b', 'c']",
+            "d"
+          ],
+          "hint": "Start at position 1. Stop before position 3. Python prints text in a list with single quotes.",
+          "explain": "`docs[1:3]` gives positions 1 and 2. The end is not included. `docs[-1]` is the last item."
+        },
+        {
+          "id": "1.3-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "You want to send only the last 2 messages to an LLM. Which code gives them as a list?",
+          "options": [
+            "`history[-2:]`",
+            "`history[2]`",
+            "`history[-2]`",
+            "`history[:2]`"
+          ],
+          "answer": 0,
+          "hint": "You need a slice that starts 2 places from the end.",
+          "explain": "`history[-2:]` starts at the second last item and goes to the end. `history[-2]` gives only one item."
+        },
+        {
+          "id": "1.3-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to check if the agent has this tool. The code should print True.",
+          "code": [
+            "tools = [\"search\", \"email\"]",
+            "print(\"email\" ____ tools)"
+          ],
+          "answer": "in",
+          "accept": [],
+          "output": [
+            "True"
+          ],
+          "hint": "It is a short English word.",
+          "explain": "`in` checks if an item is inside the list."
+        },
+        {
+          "id": "1.3-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 2. It stops with an error. Which change fixes it?",
+          "code": [
+            "history = [\"Hi\"]",
+            "history = history.append(\"Bye\")",
+            "print(len(history))"
+          ],
+          "options": [
+            "Line 2: `history.append(\"Bye\")`",
+            "Line 2: `history = history + \"Bye\"`",
+            "Line 3: `print(history.len())`",
+            "Line 1: `history = \"Hi\"`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "history = [\"Hi\"]",
+            "history.append(\"Bye\")",
+            "print(len(history))"
+          ],
+          "output": [
+            "2"
+          ],
+          "error": "TypeError",
+          "hint": "`append` changes the list itself. What does line 2 save?",
+          "explain": "`append()` returns `None`. Line 2 replaces your list with `None`. Call `append()` without `=`."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "You keep the chat history for a bot. Add a reply, then take only the recent messages.",
+          "1. Make `history`, a list with these 4 texts in order: `\"system: be kind\"`, `\"user: hi\"`, `\"bot: hello\"`, `\"user: price?\"`.",
+          "2. Add `\"bot: Rs 500\"` to the end of `history`.",
+          "3. Make `first_message`. It is the first item.",
+          "4. Make `recent`. It is a list of the last 3 items.",
+          "5. Print the number of items in `history`. Then print `recent` on the next line."
+        ],
+        "starter": "",
+        "solution": [
+          "history = [\"system: be kind\", \"user: hi\", \"bot: hello\", \"user: price?\"]",
+          "history.append(\"bot: Rs 500\")",
+          "first_message = history[0]",
+          "recent = history[-3:]",
+          "print(len(history))",
+          "print(recent)"
+        ],
+        "wrong_solutions": [
+          [
+            "history = [\"system: be kind\", \"user: hi\", \"bot: hello\", \"user: price?\"]",
+            "history.append(\"bot: Rs 500\")",
+            "first_message = history[1]",
+            "recent = history[-3]",
+            "print(len(history))",
+            "print(recent)"
+          ],
+          [
+            "history = [\"system: be kind\", \"user: hi\", \"bot: hello\", \"user: price?\"]",
+            "history.append(\"bot: Rs 500\")",
+            "first_message = history[0]",
+            "recent = history[2:5]",
+            "print(5)",
+            "print(recent)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "history has 5 messages in order",
+            "code": [
+              "wanted = [\"system: be kind\", \"user: hi\", \"bot: hello\", \"user: price?\", \"bot: Rs 500\"]",
+              "value = var(\"history\")",
+              "check(value is not None, \"history is None. Call history.append(...) without history = before it.\")",
+              "check(value == wanted, f\"history should be {wanted}. Yours is {value!r}.\")"
+            ]
+          },
+          {
+            "name": "first_message is the first item",
+            "code": [
+              "check(var(\"first_message\") == \"system: be kind\", f\"first_message should be 'system: be kind'. Yours is {var('first_message')!r}. Positions start at 0.\")"
+            ]
+          },
+          {
+            "name": "recent has the last 3 messages",
+            "code": [
+              "wanted = [\"bot: hello\", \"user: price?\", \"bot: Rs 500\"]",
+              "check(var(\"recent\") == wanted, f\"recent should be {wanted}. Yours is {var('recent')!r}.\")"
+            ]
+          },
+          {
+            "name": "It prints the count, then recent",
+            "code": [
+              "check(lines == [\"5\", \"['bot: hello', 'user: price?', 'bot: Rs 500']\"], f\"Expected 5, then the recent list. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for a longer history",
+            "code": [
+              "again = run_with(history=[\"m1\", \"m2\", \"m3\", \"m4\", \"m5\", \"m6\"])",
+              "check(again.var(\"recent\") == [\"m5\", \"m6\", \"bot: Rs 500\"], f\"With 6 starting messages, recent should still be the last 3. Yours is {again.var('recent')!r}. Count from the end.\")",
+              "check(again.lines[:1] == [\"7\"], f\"With 6 starting messages, the count should be 7. Yours printed {again.lines[:1]}. Use len().\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.4",
+      "title": "Dictionaries",
+      "why": "LLM messages, API replies and tool inputs are all dictionaries. This is the most used shape in AI code.",
+      "concept": {
+        "text": [
+          "A dictionary stores pairs. Each pair has a key and a value: `lead = {\"name\": \"Asha\", \"score\": 40}`.",
+          "Read a value with its key: `lead[\"name\"]`. Keys must match exactly. `\"Name\"` and `\"name\"` are different keys.",
+          "Add or change a value the same way: `lead[\"score\"] = 60`. If the key is new, Python adds it. If the key exists, Python replaces the value.",
+          "A missing key gives a `KeyError`. When a key may be missing, use `get` with a backup value: `lead.get(\"city\", \"unknown\")`.",
+          "`len(lead)` counts the pairs. `\"name\" in lead` checks if a key exists."
+        ],
+        "make": "A dictionary is like a bundle. In Make.com you map the `name` field. In Python you write `lead[\"name\"]`."
+      },
+      "example": {
+        "code": [
+          "message = {\"role\": \"user\", \"content\": \"Hi\"}",
+          "settings = {\"model\": \"llama-3.1-8b\", \"temperature\": 0.2}",
+          "",
+          "settings[\"max_tokens\"] = 300",
+          "settings[\"temperature\"] = 0.7",
+          "",
+          "print(message[\"content\"])",
+          "print(settings[\"temperature\"])",
+          "print(settings.get(\"top_p\", \"not set\"))",
+          "print(len(settings))",
+          "print(\"model\" in settings)"
+        ],
+        "output": [
+          "Hi",
+          "0.7",
+          "not set",
+          "3",
+          "True"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.4-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Some leads have no phone number. Which code is safe for every lead?",
+          "options": [
+            "`lead.get(\"phone\", \"\")`",
+            "`lead[\"phone\"]`",
+            "`lead[0]`",
+            "`lead(\"phone\")`"
+          ],
+          "answer": 0,
+          "hint": "One method lets you give a backup value.",
+          "explain": "`get()` returns the backup value when the key is missing. `lead[\"phone\"]` would stop with a KeyError."
+        },
+        {
+          "id": "1.4-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "lead = {\"name\": \"Asha\", \"score\": 40}",
+            "lead[\"score\"] = lead[\"score\"] + 20",
+            "print(lead[\"score\"])",
+            "print(lead.get(\"city\", \"unknown\"))"
+          ],
+          "answer": [
+            "60",
+            "unknown"
+          ],
+          "hint": "First work out the new score. Then check if the key `city` exists.",
+          "explain": "The score changes from 40 to 60. There is no `city` key, so `get()` returns the backup value."
+        },
+        {
+          "id": "1.4-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print asha@mail.com. It stops with an error. Which change fixes it?",
+          "code": [
+            "lead = {\"email\": \"asha@mail.com\"}",
+            "print(lead[\"Email\"])"
+          ],
+          "options": [
+            "Line 2: `print(lead[\"email\"])`",
+            "Line 2: `print(lead[0])`",
+            "Line 2: `print(lead[email])`",
+            "Line 2: `print(lead.Email)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "lead = {\"email\": \"asha@mail.com\"}",
+            "print(lead[\"email\"])"
+          ],
+          "output": [
+            "asha@mail.com"
+          ],
+          "error": "KeyError",
+          "hint": "Compare the key in line 1 with the key in line 2, letter by letter.",
+          "explain": "Keys must match exactly. `\"Email\"` and `\"email\"` are two different keys."
+        },
+        {
+          "id": "1.4-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to change the order status. The code should print paid.",
+          "code": [
+            "order = {\"id\": 7, \"status\": \"new\"}",
+            "order[____] = \"paid\"",
+            "print(order[\"status\"])"
+          ],
+          "answer": "\"status\"",
+          "accept": [],
+          "output": [
+            "paid"
+          ],
+          "hint": "Write the key. A text key needs quotes.",
+          "explain": "Use the key inside square brackets. The old value `new` is replaced by `paid`."
+        },
+        {
+          "id": "1.4-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "usage = {\"input\": 10}",
+            "usage[\"output\"] = 5",
+            "usage[\"input\"] = 12",
+            "print(usage)",
+            "print(len(usage))"
+          ],
+          "answer": [
+            "{'input': 12, 'output': 5}",
+            "2"
+          ],
+          "hint": "One line adds a new key. The other line changes an old one.",
+          "explain": "`output` is new, so it is added. `input` exists, so its value is replaced. That leaves 2 pairs."
+        },
+        {
+          "id": "1.4-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which one is a correct dictionary for an LLM message?",
+          "options": [
+            "`{\"role\": \"user\", \"content\": \"Hi\"}`",
+            "`[\"role\": \"user\", \"content\": \"Hi\"]`",
+            "`{\"role\", \"user\", \"content\", \"Hi\"}`",
+            "`{role = \"user\", content = \"Hi\"}`"
+          ],
+          "answer": 0,
+          "hint": "Use curly brackets, and a colon between each key and value.",
+          "explain": "A dictionary uses curly brackets. A colon joins each key to its value. Commas separate the pairs."
+        },
+        {
+          "id": "1.4-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to read a key that may be missing. The code should print none.",
+          "code": [
+            "reply = {\"text\": \"Hello\"}",
+            "print(reply.____(\"error\", \"none\"))"
+          ],
+          "answer": "get",
+          "accept": [],
+          "output": [
+            "none"
+          ],
+          "hint": "This method takes a key and a backup value.",
+          "explain": "`get()` looks for the key. The key is missing, so you see the backup value."
+        },
+        {
+          "id": "1.4-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print en. It stops with an error. Which change fixes it?",
+          "code": [
+            "data = {\"text\": \"hi\" \"lang\": \"en\"}",
+            "print(data[\"lang\"])"
+          ],
+          "options": [
+            "Line 1: `data = {\"text\": \"hi\", \"lang\": \"en\"}`",
+            "Line 1: `data = [\"text\": \"hi\", \"lang\": \"en\"]`",
+            "Line 1: `data = {\"text\" = \"hi\", \"lang\" = \"en\"}`",
+            "Line 2: `print(data.lang)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "data = {\"text\": \"hi\", \"lang\": \"en\"}",
+            "print(data[\"lang\"])"
+          ],
+          "output": [
+            "en"
+          ],
+          "error": "SyntaxError",
+          "hint": "Something is missing between the two pairs.",
+          "explain": "Put a comma between pairs. A missing comma is a very common mistake."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "A lead arrived from a form. Update it, then print one line for your sales sheet.",
+          "1. Make `lead`, a dictionary with two pairs: `\"name\"` is `\"Ravi\"` and `\"budget\"` is the number `5000`.",
+          "2. Add the key `\"status\"` with the value `\"new\"`.",
+          "3. Add 1000 to the `\"budget\"` value. Use the old value to get the new one.",
+          "4. Make `city`. Read the key `\"city\"` from `lead`. If it is missing, use `\"unknown\"`.",
+          "5. Print one line with name, budget and city: Ravi - 6000 - unknown"
+        ],
+        "starter": "",
+        "solution": [
+          "lead = {\"name\": \"Ravi\", \"budget\": 5000}",
+          "lead[\"status\"] = \"new\"",
+          "lead[\"budget\"] = lead[\"budget\"] + 1000",
+          "city = lead.get(\"city\", \"unknown\")",
+          "print(f\"{lead['name']} - {lead['budget']} - {city}\")"
+        ],
+        "wrong_solutions": [
+          [
+            "lead = {\"name\": \"Ravi\", \"budget\": 5000}",
+            "lead[\"status\"] = \"new\"",
+            "lead[\"budget\"] = 6000",
+            "city = \"unknown\"",
+            "print(\"Ravi - 6000 - unknown\")"
+          ],
+          [
+            "lead = {\"name\": \"Ravi\", \"budget\": 5000}",
+            "lead[\"Status\"] = \"new\"",
+            "lead[\"budget\"] = lead[\"budget\"] + 1000",
+            "city = lead.get(\"city\", \"unknown\")",
+            "print(lead[\"name\"], lead[\"budget\"], city)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "The name is still there",
+            "code": [
+              "check(var(\"lead\")[\"name\"] == \"Ravi\" if \"name\" in var(\"lead\") else False, f\"lead needs the key 'name' with the value 'Ravi'. Yours is {var('lead')!r}.\")"
+            ]
+          },
+          {
+            "name": "status is new",
+            "code": [
+              "value = var(\"lead\").get(\"status\", \"missing\")",
+              "check(value == \"new\", f\"lead['status'] should be 'new'. Yours is {value!r}. Check the key, letter by letter.\")"
+            ]
+          },
+          {
+            "name": "The budget is now 6000",
+            "code": [
+              "value = var(\"lead\").get(\"budget\", \"missing\")",
+              "check(value == 6000, f\"lead['budget'] should be 6000. Yours is {value!r}.\")"
+            ]
+          },
+          {
+            "name": "It prints the line for the sheet",
+            "code": [
+              "check(out == \"Ravi - 6000 - unknown\", f\"Expected: Ravi - 6000 - unknown. Your code printed: {out!r}.\")"
+            ]
+          },
+          {
+            "name": "It works for a lead with a city",
+            "code": [
+              "again = run_with(lead={\"name\": \"Meera\", \"budget\": 200, \"city\": \"Hyderabad\"})",
+              "check(again.var(\"city\") == \"Hyderabad\", f\"This lead has the city Hyderabad, but your city is {again.var('city')!r}. Read it from lead with get().\")",
+              "check(again.out == \"Meera - 1200 - Hyderabad\", f\"Expected: Meera - 1200 - Hyderabad. Your code printed: {again.out!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.5",
+      "title": "If and else",
+      "why": "Agents make choices: reply, call a tool, or pass the chat to a human. Those choices are if and else.",
+      "concept": {
+        "text": [
+          "`if` runs a block only when a condition is true. End the line with a colon. Put 4 spaces before each line in the block.",
+          "Use `elif` for the next check and `else` for everything left. Python checks from top to bottom. It runs only the first true branch, then skips the rest. So put the strictest check first.",
+          "Compare with `==` (equal), `!=` (not equal), `<`, `>`, `<=` and `>=`. One `=` saves a value. Two `==` compare values.",
+          "Join checks with `and`, `or` and `not`. Write each check in full: `\"price\" in text or \"cost\" in text`. `in` also finds words inside text."
+        ],
+        "make": "This is like a router with filters. One difference: a Make.com router can run many routes. `if/elif/else` runs only one."
+      },
+      "example": {
+        "code": [
+          "confidence = 0.65",
+          "has_phone = True",
+          "",
+          "if confidence >= 0.8:",
+          "    action = \"auto reply\"",
+          "elif confidence >= 0.5 and has_phone:",
+          "    action = \"ask a human to call\"",
+          "else:",
+          "    action = \"ask for more details\"",
+          "",
+          "print(action)",
+          "print(confidence >= 0.8)"
+        ],
+        "output": [
+          "ask a human to call",
+          "False"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.5-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `==` do?",
+          "options": [
+            "Checks if two values are equal",
+            "Saves a value in a variable",
+            "Checks if two values are different",
+            "Makes two values equal"
+          ],
+          "answer": 0,
+          "hint": "One `=` saves. What do two do?",
+          "explain": "`==` compares two values and gives `True` or `False`. One `=` saves a value."
+        },
+        {
+          "id": "1.5-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "score = 95",
+            "if score > 50:",
+            "    print(\"ok\")",
+            "elif score > 90:",
+            "    print(\"great\")",
+            "print(\"done\")"
+          ],
+          "answer": [
+            "ok",
+            "done"
+          ],
+          "hint": "Python stops at the first true branch. The last line is outside the block.",
+          "explain": "`score > 50` is true, so Python prints `ok` and skips the `elif`. To reach `great`, put the stricter check first."
+        },
+        {
+          "id": "1.5-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print start booking. It stops with an error. Which change fixes it?",
+          "code": [
+            "intent = \"book\"",
+            "if intent = \"book\":",
+            "    print(\"start booking\")"
+          ],
+          "options": [
+            "Line 2: `if intent == \"book\":`",
+            "Line 2: `if intent = \"book\"`",
+            "Line 1: `intent == \"book\"`",
+            "Line 2: `if intent is = \"book\":`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "intent = \"book\"",
+            "if intent == \"book\":",
+            "    print(\"start booking\")"
+          ],
+          "output": [
+            "start booking"
+          ],
+          "error": "SyntaxError",
+          "hint": "The `if` line must compare, not save.",
+          "explain": "One `=` saves a value. In an `if` line you need `==` to compare."
+        },
+        {
+          "id": "1.5-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Only one label should print. Fill the blank so the code prints only hot.",
+          "code": [
+            "score = 90",
+            "if score >= 80:",
+            "    print(\"hot\")",
+            "____ score >= 50:",
+            "    print(\"warm\")",
+            "else:",
+            "    print(\"cold\")"
+          ],
+          "answer": "elif",
+          "accept": [],
+          "output": [
+            "hot"
+          ],
+          "hint": "You need the word for the next check. It is skipped when an earlier check was true.",
+          "explain": "`elif` runs only if every check above it was false. With `if`, the code would print hot and warm."
+        },
+        {
+          "id": "1.5-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "tokens = 900",
+            "limit = 1000",
+            "is_blocked = False",
+            "if tokens < limit and not is_blocked:",
+            "    print(\"allowed\")",
+            "else:",
+            "    print(\"stopped\")",
+            "print(tokens == limit)"
+          ],
+          "answer": [
+            "allowed",
+            "False"
+          ],
+          "hint": "`not False` is `True`. Are both parts true?",
+          "explain": "900 is less than 1000, and `not is_blocked` is true. So it prints `allowed`. 900 is not equal to 1000, so the last line is `False`."
+        },
+        {
+          "id": "1.5-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "In one if/elif/else, how many branches can run?",
+          "options": [
+            "Only one",
+            "Every branch that is true",
+            "Always the last one",
+            "Two, if both are true"
+          ],
+          "answer": 0,
+          "hint": "This is where it differs from a Make.com router.",
+          "explain": "Python runs the first true branch and skips the rest."
+        },
+        {
+          "id": "1.5-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank. The code should print ok only when the status is exactly 200.",
+          "code": [
+            "status = 200",
+            "if status ____ 200:",
+            "    print(\"ok\")"
+          ],
+          "answer": "==",
+          "accept": [],
+          "output": [
+            "ok"
+          ],
+          "hint": "You need the sign that checks if two values are equal.",
+          "explain": "`==` checks for an exact match."
+        },
+        {
+          "id": "1.5-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print hello. It stops with an error. Which change fixes it?",
+          "code": [
+            "is_new = True",
+            "if is_new:",
+            "print(\"hello\")"
+          ],
+          "options": [
+            "Line 3: put 4 spaces before `print`",
+            "Line 2: remove the colon",
+            "Line 1: `is_new = true`",
+            "Line 3: `print(hello)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "is_new = True",
+            "if is_new:",
+            "    print(\"hello\")"
+          ],
+          "output": [
+            "hello"
+          ],
+          "error": "IndentationError",
+          "hint": "Python uses spaces to know what is inside the block.",
+          "explain": "The line inside an `if` block must start with 4 spaces."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Build a small router for customer messages.",
+          "1. Make `message` with the text `\"I want a REFUND please\"`.",
+          "2. Make `text`. It is `message` in small letters.",
+          "3. Make `route` with if, elif and else.",
+          "4. If `text` contains `\"refund\"`, `route` is `\"human\"`.",
+          "5. If not, and `text` contains `\"price\"` or `\"cost\"`, `route` is `\"pricing bot\"`.",
+          "6. For everything else, `route` is `\"general bot\"`.",
+          "7. Print `route`."
+        ],
+        "starter": "",
+        "solution": [
+          "message = \"I want a REFUND please\"",
+          "text = message.lower()",
+          "if \"refund\" in text:",
+          "    route = \"human\"",
+          "elif \"price\" in text or \"cost\" in text:",
+          "    route = \"pricing bot\"",
+          "else:",
+          "    route = \"general bot\"",
+          "print(route)"
+        ],
+        "wrong_solutions": [
+          [
+            "message = \"I want a REFUND please\"",
+            "text = message.lower()",
+            "if \"refund\" in text:",
+            "    route = \"human\"",
+            "elif \"price\" or \"cost\" in text:",
+            "    route = \"pricing bot\"",
+            "else:",
+            "    route = \"general bot\"",
+            "print(route)"
+          ],
+          [
+            "message = \"I want a REFUND please\"",
+            "text = message.lower()",
+            "if \"price\" in text or \"cost\" in text:",
+            "    route = \"pricing bot\"",
+            "elif \"refund\" in text:",
+            "    route = \"human\"",
+            "else:",
+            "    route = \"general bot\"",
+            "print(route)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "text is in small letters",
+            "code": [
+              "check(var(\"message\") == \"I want a REFUND please\", f\"message should be 'I want a REFUND please'. Yours is {var('message')!r}.\")",
+              "check(var(\"text\") == \"i want a refund please\", f\"text should be 'i want a refund please'. Yours is {var('text')!r}.\")"
+            ]
+          },
+          {
+            "name": "A refund message goes to a human",
+            "code": [
+              "check(var(\"route\") == \"human\", f\"route should be 'human'. Yours is {var('route')!r}.\")",
+              "check(out == \"human\", f\"The code should print only: human. It printed: {out!r}.\")"
+            ]
+          },
+          {
+            "name": "Price and cost messages go to the pricing bot",
+            "code": [
+              "for words in (\"What is the PRICE?\", \"How much does it cost?\"):",
+              "    again = run_with(message=words)",
+              "    check(again.var(\"route\") == \"pricing bot\", f\"For '{words}' route should be 'pricing bot'. Yours is {again.var('route')!r}.\")"
+            ]
+          },
+          {
+            "name": "Other messages go to the general bot",
+            "code": [
+              "again = run_with(message=\"Hello there\")",
+              "check(again.var(\"route\") == \"general bot\", f\"For 'Hello there' route should be 'general bot'. Yours is {again.var('route')!r}. Write both checks in full on each side of or.\")"
+            ]
+          },
+          {
+            "name": "Refund comes before price",
+            "code": [
+              "again = run_with(message=\"Refund the full price\")",
+              "check(again.var(\"route\") == \"human\", f\"For 'Refund the full price' route should be 'human'. Yours is {again.var('route')!r}. Check for refund first.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.6",
+      "title": "Loops",
+      "why": "You use loops to process many leads, documents or test messages, and to retry a failed LLM call.",
+      "concept": {
+        "text": [
+          "A `for` loop runs the same block once for each item in a list: `for lead in leads:`. The name `lead` holds one item at a time. Put 4 spaces before the lines inside.",
+          "To add things up, make a variable before the loop and change it inside. `total += 5` means `total = total + 5`.",
+          "`range(3)` gives 0, 1 and 2. Use it to repeat something 3 times.",
+          "A `while` loop runs as long as its condition is true. Something inside must change the condition. If not, the loop never ends.",
+          "`break` leaves a loop early.",
+          "Lines without the 4 spaces run after the loop, only once."
+        ],
+        "make": "A `for` loop is like an iterator. The iterator sends out one bundle at a time. The loop gives you one item at a time."
+      },
+      "example": {
+        "code": [
+          "messages = [",
+          "    {\"role\": \"user\", \"content\": \"Hi\"},",
+          "    {\"role\": \"assistant\", \"content\": \"Hello\"},",
+          "    {\"role\": \"user\", \"content\": \"Price?\"},",
+          "]",
+          "user_count = 0",
+          "",
+          "for message in messages:",
+          "    if message[\"role\"] == \"user\":",
+          "        user_count += 1",
+          "        print(message[\"content\"])",
+          "",
+          "print(f\"User messages: {user_count}\")"
+        ],
+        "output": [
+          "Hi",
+          "Price?",
+          "User messages: 2"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.6-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Which numbers does `range(3)` give?",
+          "options": [
+            "0, 1, 2",
+            "1, 2, 3",
+            "0, 1, 2, 3",
+            "Only 3"
+          ],
+          "answer": 0,
+          "hint": "It starts at 0 and gives 3 numbers.",
+          "explain": "`range(3)` starts at 0 and stops before 3."
+        },
+        {
+          "id": "1.6-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "total = 0",
+            "for tokens in [10, 20, 30]:",
+            "    total += tokens",
+            "print(total)"
+          ],
+          "answer": [
+            "60"
+          ],
+          "hint": "The print line has no spaces before it. How many times does it run?",
+          "explain": "The loop adds 10, 20 and 30. The print runs once, after the loop."
+        },
+        {
+          "id": "1.6-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 3. It prints 1 instead. Which change fixes it?",
+          "code": [
+            "for lead in [\"a\", \"b\", \"c\"]:",
+            "    count = 0",
+            "    count += 1",
+            "print(count)"
+          ],
+          "options": [
+            "Move `count = 0` above the loop",
+            "Move `print(count)` into the loop",
+            "Line 3: `count = 1`",
+            "Line 2: `count = 3`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "count = 0",
+            "for lead in [\"a\", \"b\", \"c\"]:",
+            "    count += 1",
+            "print(count)"
+          ],
+          "output": [
+            "3"
+          ],
+          "error": null,
+          "hint": "What happens to `count` at the start of each turn?",
+          "explain": "The loop sets `count` back to 0 on every turn. Set it once, before the loop."
+        },
+        {
+          "id": "1.6-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank so the loop prints each name.",
+          "code": [
+            "names = [\"Asha\", \"Ravi\"]",
+            "for name ____ names:",
+            "    print(name)"
+          ],
+          "answer": "in",
+          "accept": [],
+          "output": [
+            "Asha",
+            "Ravi"
+          ],
+          "hint": "It is a short English word. You also used it to check a list.",
+          "explain": "Read it like English: for each name in names."
+        },
+        {
+          "id": "1.6-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "attempt = 1",
+            "while attempt <= 3:",
+            "    print(f\"try {attempt}\")",
+            "    attempt += 1",
+            "print(\"stop\")"
+          ],
+          "answer": [
+            "try 1",
+            "try 2",
+            "try 3",
+            "stop"
+          ],
+          "hint": "The loop still runs when `attempt` is equal to 3.",
+          "explain": "The loop runs for 1, 2 and 3. Then `attempt` is 4, the condition is false, and Python prints `stop`."
+        },
+        {
+          "id": "1.6-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "A `while attempt <= 3:` loop has no `attempt += 1` inside. `attempt` starts at 1. What happens?",
+          "options": [
+            "The loop never ends",
+            "The loop runs 3 times",
+            "The loop does not run",
+            "Python adds 1 by itself"
+          ],
+          "answer": 0,
+          "hint": "Does the condition ever become false?",
+          "explain": "`attempt` stays 1, so the condition is always true. On this page the program is stopped after 10 seconds."
+        },
+        {
+          "id": "1.6-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to repeat 3 times. The code should print 0, 1 and 2.",
+          "code": [
+            "for i in ____(3):",
+            "    print(i)"
+          ],
+          "answer": "range",
+          "accept": [],
+          "output": [
+            "0",
+            "1",
+            "2"
+          ],
+          "hint": "This function gives numbers that start at 0.",
+          "explain": "`range(3)` gives 0, 1 and 2, one at a time."
+        },
+        {
+          "id": "1.6-r3",
+          "type": "predict",
+          "use": "reserve",
+          "prompt": "What does this code print?",
+          "code": [
+            "for word in [\"hi\", \"stop\", \"bye\"]:",
+            "    if word == \"stop\":",
+            "        break",
+            "    print(word)",
+            "print(\"end\")"
+          ],
+          "answer": [
+            "hi",
+            "end"
+          ],
+          "hint": "`break` leaves the loop at once.",
+          "explain": "The loop prints `hi`. At `stop` it breaks, so `bye` is never reached. Then `end` is printed."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "You have scored some leads. Find the hot ones and the average score.",
+          "1. Make `leads`, a list of 3 dictionaries. Each one has `\"name\"` and `\"score\"`: Asha 80, Ravi 40, Meera 90.",
+          "2. Make `hot_leads`. It is a list with only the names of leads that score 70 or more. Use a loop.",
+          "3. Make `total`. It is the sum of all scores. Use the same loop.",
+          "4. Make `average`. It is `total` divided by the number of leads.",
+          "5. Print `hot_leads`.",
+          "6. Print the average with one decimal place, like this: Average: 70.0"
+        ],
+        "starter": "",
+        "solution": [
+          "leads = [",
+          "    {\"name\": \"Asha\", \"score\": 80},",
+          "    {\"name\": \"Ravi\", \"score\": 40},",
+          "    {\"name\": \"Meera\", \"score\": 90},",
+          "]",
+          "hot_leads = []",
+          "total = 0",
+          "for lead in leads:",
+          "    total += lead[\"score\"]",
+          "    if lead[\"score\"] >= 70:",
+          "        hot_leads.append(lead[\"name\"])",
+          "average = total / len(leads)",
+          "print(hot_leads)",
+          "print(f\"Average: {average:.1f}\")"
+        ],
+        "wrong_solutions": [
+          [
+            "leads = [{\"name\": \"Asha\", \"score\": 80}, {\"name\": \"Ravi\", \"score\": 40}, {\"name\": \"Meera\", \"score\": 90}]",
+            "hot_leads = []",
+            "total = 0",
+            "for lead in leads:",
+            "    total += lead[\"score\"]",
+            "    if lead[\"score\"] > 70:",
+            "        hot_leads.append(lead[\"name\"])",
+            "average = total / 3",
+            "print(hot_leads)",
+            "print(f\"Average: {average:.1f}\")"
+          ],
+          [
+            "leads = [{\"name\": \"Asha\", \"score\": 80}, {\"name\": \"Ravi\", \"score\": 40}, {\"name\": \"Meera\", \"score\": 90}]",
+            "hot_leads = []",
+            "total = 0",
+            "for lead in leads:",
+            "    if lead[\"score\"] >= 70:",
+            "        total += lead[\"score\"]",
+            "        hot_leads.append(lead[\"name\"])",
+            "average = total / len(leads)",
+            "print(hot_leads)",
+            "print(f\"Average: {average:.1f}\")"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "leads has the 3 people",
+            "code": [
+              "wanted = [{\"name\": \"Asha\", \"score\": 80}, {\"name\": \"Ravi\", \"score\": 40}, {\"name\": \"Meera\", \"score\": 90}]",
+              "check(var(\"leads\") == wanted, f\"leads should be {wanted}. Yours is {var('leads')!r}. Scores are numbers, without quotes.\")"
+            ]
+          },
+          {
+            "name": "hot_leads has the right names",
+            "code": [
+              "check(var(\"hot_leads\") == [\"Asha\", \"Meera\"], f\"hot_leads should be ['Asha', 'Meera']. Yours is {var('hot_leads')!r}.\")"
+            ]
+          },
+          {
+            "name": "total and average are right",
+            "code": [
+              "check(var(\"total\") == 210, f\"total should be 210. Yours is {var('total')!r}. Add every score, not only the hot ones.\")",
+              "check(abs(var(\"average\") - 70) < 0.0001, f\"average should be 70. Yours is {var('average')!r}.\")"
+            ]
+          },
+          {
+            "name": "It prints both lines",
+            "code": [
+              "check(lines == [\"['Asha', 'Meera']\", \"Average: 70.0\"], f\"Expected the hot_leads list, then Average: 70.0. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for other leads",
+            "code": [
+              "again = run_with(leads=[{\"name\": \"Kiran\", \"score\": 70}, {\"name\": \"Divya\", \"score\": 69}])",
+              "check(again.var(\"hot_leads\") == [\"Kiran\"], f\"With Kiran at 70 and Divya at 69, hot_leads should be ['Kiran']. Yours is {again.var('hot_leads')!r}. 70 counts as hot.\")",
+              "check(again.lines[-1:] == [\"Average: 69.5\"], f\"With 2 leads the last line should be Average: 69.5. Yours is {again.lines[-1:]}. Divide by len(leads).\")"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

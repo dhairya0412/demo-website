@@ -1,0 +1,123 @@
+# AI Engineer Dashboard: notes for the next session
+
+A study app that teaches Python for AI/ML, agents and automation, and tracks job readiness.
+Plain HTML, CSS and JavaScript. No framework, build step, backend, login or paid service.
+
+## Progress
+
+- [x] Phase 1: app shell, Today, Learn, Lesson, Python runner, Backup, all of Unit 1
+- [ ] Phase 2: Review, Tests, placement test, Career page
+- [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once.
+
+Stop after each phase, and after each unit, so the learner can test. Update this list each time.
+
+## Rules
+
+- Simple English and short sentences everywhere, also in errors, hints and buttons.
+- No emojis, gradients, fake numbers or sample progress. One accent colour (`--accent`). Right and wrong use words, not red and green.
+- Empty screens say what to do next.
+- Must work at 360px wide, in light and dark mode, and by keyboard.
+- Never ask for or store an API key in the browser. Use `fake_llm()` for LLM lessons.
+- Put user text and content on the page as text (`h()` in `js/dom.js`), never as HTML.
+- Use only relative paths. The app is hosted in a subfolder.
+- Finish the check list at the end of this file before you say work is done. Say clearly what is broken or not tested.
+
+## Files
+
+| Path | Job |
+|---|---|
+| `js/app.js` | start-up, page links (`#/today`, `#/lesson/1.1`), theme |
+| `js/store.js` | progress in localStorage, export, import, checks on imported data |
+| `js/schedule.js` | dates, streak, weak topics, review gaps of 1, 3, 7, 14, 30 days |
+| `js/progress.js` | what is done, open or next. `isOpen()` must use test results in Phase 2 |
+| `js/runner.js`, `js/py-worker.js` | Pyodide in a module worker, 10-second limit |
+| `py/harness.py` | runs code and hidden tests. The browser and `validate.py` both use it |
+| `js/quiz.js`, `js/write.js`, `js/ask.js`, `js/parts.js` | lesson steps |
+| `content/curriculum.json` | all units and lesson titles. `file` is null until the unit is written |
+| `content/unit-N.json` | lessons |
+| `vendor/` | Pyodide 314.0.8, CodeMirror 6 bundle, fonts. All local, so it works offline |
+
+To update CodeMirror, see `scripts/codemirror-entry.js`.
+
+## Decisions
+
+- Example shows the code with Run locked. Predict saves a prediction, then opens Run, then opens editing.
+- Quiz: pass mark 4 of 5, half marks count, 3.5 fails. A retry uses the same 5 questions in a new order.
+- A real try in "Write it" has 2 or more lines of code, fails, and differs from the last try.
+- Opening the solution clears the editor. The lesson counts only when the learner's own code passes.
+- All lessons in an open unit are open, in any order.
+- A lesson is done when the quiz and the hidden tests are passed. Its 3 reserve questions then join the review plan.
+- A topic is weak when 2 or more of its answers were not right first time.
+- Laptop steps assume Windows. This was a default. Ask if it matters.
+
+## Phase 2 notes
+
+- `schedule.js` already has `dueToday()` and `reviewAnswer()`. Question records are `{lesson, due, box, last}`. `reviewAnswer()` is not used or tested yet.
+- `isRight()` in `js/quiz.js` marks all four question types. Reuse it.
+- Unit test: 15 questions (10 from the unit, 5 older), pass mark 12, then one mini project. For Unit 1 all 15 come from Unit 1.
+- Final: 40 questions, pass mark 32.
+- Readiness: level 1 counts 35%, level 2 counts 70%, level 3 counts 100%, weighted by demand. Lessons alone never go above 35%. Levels 2 and 3 need a link.
+- New fields in the saved data must also be added to `clean()` in `store.js`, or import drops them.
+
+## Lesson format
+
+Long text and code can be one string or a list of lines. Text between backticks shows as code.
+
+```json
+{
+  "id": "1.1",
+  "title": "same as in curriculum.json",
+  "why": "One line: where real AI work uses this.",
+  "concept": { "text": ["paragraph"], "make": "Make.com comparison, or empty text" },
+  "example": { "code": ["5 to 15 lines"], "output": ["real output"] },
+  "questions": [],
+  "task": {
+    "prompt": ["What to build.", "1. First step."],
+    "starter": "",
+    "solution": ["code"],
+    "wrong_solutions": [["code with a common mistake"]],
+    "tests": [{ "name": "What it checks", "code": ["check(...)"] }]
+  }
+}
+```
+
+- Concept: one idea, 150 words at most with the Make.com part. Compare only when it truly fits: module = function, bundle = dictionary, router = if/elif, iterator = for loop.
+- Teach a thing before a question, example or task uses it.
+- `make` and `starter` may be empty. Every other field must be filled.
+
+### Questions
+
+At least 8 per lesson: exactly 5 with `"use": "quiz"` and 3 or more with `"use": "reserve"`.
+The quiz must use all four types. Ids look like `1.1-q1` and `1.1-r1`. Never change an id later: saved reviews use it.
+
+All have `id`, `type`, `use`, `prompt`, `hint`, `explain`, and also:
+
+| Type | Fields |
+|---|---|
+| `mcq` | `options` (3 to 5), `answer` (position). With `code` and `output`, the validator runs it |
+| `predict` | `code`, `answer` (exact output) |
+| `bug` | `code`, `options`, `answer` (position), `fixed`, `output`, `error` (exception name, or null) |
+| `blank` | `code` with one `____`, `answer`, `accept` (other right answers), `output` |
+
+The app shuffles options, so never write "all of the above". The hint must not give the answer.
+
+### Hidden tests
+
+Each test is Python code with these tools:
+
+- `var("name")`: the learner's variable. A clear message appears if it is missing.
+- `out`, `lines`: printed text, and the same text as a list of lines
+- `source`: the learner's code
+- `check(condition, "message")`: the message says what was expected and what the code gave
+- `run_with(name=value)`: runs the code again with other starting values. The result has `.var()`, `.out` and `.lines`. Use it in every task, so fixed answers fail.
+
+### Laptop tasks (Phase 3, not built yet)
+
+A lesson that needs internet, a server or a real LLM also gets a "Do it on your laptop" task: exact steps, a box for output or a GitHub link, and the label "self-reported". Add the field, the screen part and the validator check with the first such lesson.
+
+## Check list
+
+1. `python scripts/validate.py` passes.
+2. Open the app and finish one full new lesson yourself, with one wrong quiz answer and two failed tries.
+3. Run every new example and solution in the browser too. Pyodide uses a newer Python than most laptops.
+4. Look at 360px, dark mode and keyboard use.

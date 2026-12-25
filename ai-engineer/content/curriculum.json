@@ -1,0 +1,264 @@
+{
+  "units": [
+    {
+      "id": 1,
+      "title": "Python core",
+      "file": "content/unit-1.json",
+      "lessons": [
+        {
+          "id": "1.1",
+          "title": "Variables and types"
+        },
+        {
+          "id": "1.2",
+          "title": "Strings and f-strings"
+        },
+        {
+          "id": "1.3",
+          "title": "Lists"
+        },
+        {
+          "id": "1.4",
+          "title": "Dictionaries"
+        },
+        {
+          "id": "1.5",
+          "title": "If and else"
+        },
+        {
+          "id": "1.6",
+          "title": "Loops"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Reusable code",
+      "file": null,
+      "lessons": [
+        {
+          "id": "2.1",
+          "title": "Functions and return"
+        },
+        {
+          "id": "2.2",
+          "title": "Arguments"
+        },
+        {
+          "id": "2.3",
+          "title": "Imports with pip and venv"
+        },
+        {
+          "id": "2.4",
+          "title": "Try and except"
+        },
+        {
+          "id": "2.5",
+          "title": "Type hints"
+        },
+        {
+          "id": "2.6",
+          "title": "Basic classes"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Data",
+      "file": null,
+      "lessons": [
+        {
+          "id": "3.1",
+          "title": "JSON"
+        },
+        {
+          "id": "3.2",
+          "title": "Nested data"
+        },
+        {
+          "id": "3.3",
+          "title": "Files and CSV"
+        },
+        {
+          "id": "3.4",
+          "title": "List comprehensions"
+        },
+        {
+          "id": "3.5",
+          "title": ".env and API keys"
+        },
+        {
+          "id": "3.6",
+          "title": "SQL with SQLite"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "LLM APIs",
+      "file": null,
+      "lessons": [
+        {
+          "id": "4.1",
+          "title": "HTTP requests"
+        },
+        {
+          "id": "4.2",
+          "title": "First LLM call"
+        },
+        {
+          "id": "4.3",
+          "title": "Roles and chat history"
+        },
+        {
+          "id": "4.4",
+          "title": "Tokens and temperature"
+        },
+        {
+          "id": "4.5",
+          "title": "Structured output with Pydantic"
+        },
+        {
+          "id": "4.6",
+          "title": "Retries and rate limits"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Agents",
+      "file": null,
+      "lessons": [
+        {
+          "id": "5.1",
+          "title": "What an agent is"
+        },
+        {
+          "id": "5.2",
+          "title": "Tool calling"
+        },
+        {
+          "id": "5.3",
+          "title": "Agent loop in plain Python"
+        },
+        {
+          "id": "5.4",
+          "title": "Memory"
+        },
+        {
+          "id": "5.5",
+          "title": "Limits and safety checks"
+        },
+        {
+          "id": "5.6",
+          "title": "LangGraph"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "ML basics",
+      "file": null,
+      "lessons": [
+        {
+          "id": "6.1",
+          "title": "NumPy"
+        },
+        {
+          "id": "6.2",
+          "title": "pandas"
+        },
+        {
+          "id": "6.3",
+          "title": "Features and train/test split"
+        },
+        {
+          "id": "6.4",
+          "title": "First scikit-learn model"
+        },
+        {
+          "id": "6.5",
+          "title": "Accuracy, precision and recall"
+        },
+        {
+          "id": "6.6",
+          "title": "Overfitting"
+        },
+        {
+          "id": "6.7",
+          "title": "PyTorch tensors"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "RAG",
+      "file": null,
+      "lessons": [
+        {
+          "id": "7.1",
+          "title": "Embeddings"
+        },
+        {
+          "id": "7.2",
+          "title": "Cosine similarity"
+        },
+        {
+          "id": "7.3",
+          "title": "Chunking"
+        },
+        {
+          "id": "7.4",
+          "title": "Vector databases"
+        },
+        {
+          "id": "7.5",
+          "title": "Full RAG pipeline"
+        },
+        {
+          "id": "7.6",
+          "title": "Evaluating answers with a test set"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Shipping",
+      "file": null,
+      "lessons": [
+        {
+          "id": "8.1",
+          "title": "FastAPI webhook"
+        },
+        {
+          "id": "8.2",
+          "title": "Async"
+        },
+        {
+          "id": "8.3",
+          "title": "Logging and monitoring"
+        },
+        {
+          "id": "8.4",
+          "title": "pytest"
+        },
+        {
+          "id": "8.5",
+          "title": "Git and GitHub"
+        },
+        {
+          "id": "8.6",
+          "title": "Docker"
+        },
+        {
+          "id": "8.7",
+          "title": "Cloud deployment"
+        },
+        {
+          "id": "8.8",
+          "title": "Connecting to n8n"
+        }
+      ]
+    }
+  ]
+}
