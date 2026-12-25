@@ -28,6 +28,34 @@
         {
           "id": "1.6",
           "title": "Loops"
+        },
+        {
+          "id": "1.7",
+          "title": "Numbers, operators and None"
+        },
+        {
+          "id": "1.8",
+          "title": "Tuples and unpacking"
+        },
+        {
+          "id": "1.9",
+          "title": "Sets"
+        },
+        {
+          "id": "1.10",
+          "title": "Split, join and text slicing"
+        },
+        {
+          "id": "1.11",
+          "title": "Loop tools: enumerate, zip and nested loops"
+        },
+        {
+          "id": "1.12",
+          "title": "Changing and copying data"
+        },
+        {
+          "id": "1.13",
+          "title": "Match and case"
         }
       ]
     },
@@ -59,6 +87,54 @@
         {
           "id": "2.6",
           "title": "Basic classes"
+        },
+        {
+          "id": "2.7",
+          "title": "Flexible arguments: *args and **kwargs"
+        },
+        {
+          "id": "2.8",
+          "title": "Scope and closures"
+        },
+        {
+          "id": "2.9",
+          "title": "Lambda and sorting"
+        },
+        {
+          "id": "2.10",
+          "title": "Recursion"
+        },
+        {
+          "id": "2.11",
+          "title": "Raise, finally and custom errors"
+        },
+        {
+          "id": "2.12",
+          "title": "Inheritance"
+        },
+        {
+          "id": "2.13",
+          "title": "Special methods and properties"
+        },
+        {
+          "id": "2.14",
+          "title": "Dataclasses and enums"
+        },
+        {
+          "id": "2.15",
+          "title": "Iterators and generators"
+        },
+        {
+          "id": "2.16",
+          "title": "Decorators"
+        },
+        {
+          "id": "2.17",
+          "title": "Context managers and with"
+        },
+        {
+          "id": "2.18",
+          "title": "Abstract classes and protocols"
         }
       ]
     },
@@ -90,6 +166,30 @@
         {
           "id": "3.6",
           "title": "SQL with SQLite"
+        },
+        {
+          "id": "3.7",
+          "title": "Dictionary and set comprehensions"
+        },
+        {
+          "id": "3.8",
+          "title": "Regular expressions"
+        },
+        {
+          "id": "3.9",
+          "title": "Dates and times"
+        },
+        {
+          "id": "3.10",
+          "title": "Paths, bytes and encoding"
+        },
+        {
+          "id": "3.11",
+          "title": "collections, itertools and functools"
+        },
+        {
+          "id": "3.12",
+          "title": "Command-line scripts"
         }
       ]
     },
@@ -257,6 +357,14 @@
         {
           "id": "8.8",
           "title": "Connecting to n8n"
+        },
+        {
+          "id": "8.9",
+          "title": "Threads and processes"
+        },
+        {
+          "id": "8.10",
+          "title": "Debugging and speed"
         }
       ]
     }

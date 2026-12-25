@@ -5,9 +5,10 @@ Plain HTML, CSS and JavaScript. No framework, build step, backend, login or paid
 
 ## Progress
 
-- [x] Phase 1: app shell, Today, Learn, Lesson, Python runner, Backup, all of Unit 1
+- [x] Phase 1: app shell, Today, Learn, Lesson, Python runner, Backup, Unit 1 lessons 1.1 to 1.6
+- [x] Unit 1 lessons 1.7 to 1.13, added so the course covers the full Python language
 - [ ] Phase 2: Review, Tests, placement test, Career page
-- [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once.
+- [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. Unit 2 has 18 lessons, so write it in two sessions: 2.1 to 2.9, then 2.10 to 2.18.
 
 Stop after each phase, and after each unit, so the learner can test. Update this list each time.
 
@@ -41,6 +42,8 @@ To update CodeMirror, see `scripts/codemirror-entry.js`.
 
 ## Decisions
 
+- The course covers the full Python language: 78 lessons in 8 units. All titles are in `curriculum.json`. Left out on purpose: metaclasses, descriptors and C extensions.
+- New lessons go at the end of a unit. Never renumber a lesson: saved progress uses the ids.
 - Example shows the code with Run locked. Predict saves a prediction, then opens Run, then opens editing.
 - Quiz: pass mark 4 of 5, half marks count, 3.5 fails. A retry uses the same 5 questions in a new order.
 - A real try in "Write it" has 2 or more lines of code, fails, and differs from the last try.

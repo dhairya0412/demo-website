@@ -1660,6 +1660,2034 @@
           }
         ]
       }
+    },
+    {
+      "id": "1.7",
+      "title": "Numbers, operators and None",
+      "why": "You count tokens, split work into batches and work out cost. Missing replies often arrive as None.",
+      "concept": {
+        "text": [
+          "Python uses `+`, `-`, `*` and `/` for maths. Division with `/` always gives a float: `10 / 2` is `5.0`.",
+          "Three more signs help a lot. `//` divides and drops the part after the point: `7 // 2` is `3`. `%` gives what is left over: `7 % 2` is `1`. `**` is power: `2 ** 3` is `8`.",
+          "`*`, `/`, `//` and `%` run before `+` and `-`. Use brackets to change the order.",
+          "`round(3.14159, 2)` gives `3.14`.",
+          "`None` means no value. Check for it with `x is None`.",
+          "In an `if` line, some values count as false: `0`, `\"\"`, `[]`, `{}` and `None`. So `if items:` means: if the list is not empty."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "total_tokens = 2350",
+          "page_size = 1000",
+          "",
+          "full_pages = total_tokens // page_size",
+          "left_over = total_tokens % page_size",
+          "cost = total_tokens / 1000 * 0.05",
+          "",
+          "print(full_pages)",
+          "print(left_over)",
+          "print(round(cost, 2))",
+          "",
+          "reply = None",
+          "if reply is None:",
+          "    print(\"no reply yet\")"
+        ],
+        "output": [
+          "2",
+          "350",
+          "0.12",
+          "no reply yet"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.7-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "print(17 % 5)"
+          ],
+          "options": [
+            "`2`",
+            "`3`",
+            "`3.4`",
+            "`85`"
+          ],
+          "answer": 0,
+          "output": [
+            "2"
+          ],
+          "hint": "`%` gives what is left over after division.",
+          "explain": "5 goes into 17 three times. That makes 15, and 2 is left over."
+        },
+        {
+          "id": "1.7-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "print(10 / 2)",
+            "print(7 // 2)",
+            "print(2 ** 3)"
+          ],
+          "answer": [
+            "5.0",
+            "3",
+            "8"
+          ],
+          "hint": "`/` always gives a float. `//` drops the part after the point.",
+          "explain": "`10 / 2` is a float, so you see `5.0`. `7 // 2` drops the half. `2 ** 3` is 2 times 2 times 2."
+        },
+        {
+          "id": "1.7-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print the average of 10 and 20, which is 15.0. It prints 20.0. Which change fixes it?",
+          "code": [
+            "average = 10 + 20 / 2",
+            "print(average)"
+          ],
+          "options": [
+            "Line 1: `average = (10 + 20) / 2`",
+            "Line 1: `average = 10 + (20 / 2)`",
+            "Line 1: `average = 10 + 20 // 2`",
+            "Line 2: `print(int(average))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "average = (10 + 20) / 2",
+            "print(average)"
+          ],
+          "output": [
+            "15.0"
+          ],
+          "error": null,
+          "hint": "Which part does Python work out first?",
+          "explain": "Division runs before `+`. Brackets make Python add first."
+        },
+        {
+          "id": "1.7-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to check that there is no value. The code should print try again.",
+          "code": [
+            "reply = None",
+            "if reply ____ None:",
+            "    print(\"try again\")"
+          ],
+          "answer": "is",
+          "accept": [
+            "=="
+          ],
+          "output": [
+            "try again"
+          ],
+          "hint": "It is a short English word, as in: the reply ... None.",
+          "explain": "`is None` is the normal way to check for no value."
+        },
+        {
+          "id": "1.7-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "items = []",
+            "if items:",
+            "    print(\"has items\")",
+            "else:",
+            "    print(\"empty\")",
+            "print(5 % 2 == 0)"
+          ],
+          "answer": [
+            "empty",
+            "False"
+          ],
+          "hint": "Does an empty list count as true or false? What is left over when you divide 5 by 2?",
+          "explain": "An empty list counts as false. `5 % 2` is 1, not 0, so the last line is `False`. This is how you check for even numbers."
+        },
+        {
+          "id": "1.7-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which value counts as false in an `if` line?",
+          "options": [
+            "`0`",
+            "`\"0\"`",
+            "`[0]`",
+            "`\"False\"`"
+          ],
+          "answer": 0,
+          "hint": "Text with any character in it counts as true. So does a list with any item.",
+          "explain": "The number `0` counts as false. The other three are not empty, so they count as true."
+        },
+        {
+          "id": "1.7-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to get 2 to the power of 10. The code should print 1024.",
+          "code": [
+            "print(2 ____ 10)"
+          ],
+          "answer": "**",
+          "accept": [],
+          "output": [
+            "1024"
+          ],
+          "hint": "It looks like the times sign, but written twice.",
+          "explain": "`**` is power. One `*` would give 20."
+        },
+        {
+          "id": "1.7-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 0, 1 and 2. It stops with an error. Which change fixes it?",
+          "code": [
+            "batches = 7 / 2",
+            "for i in range(batches):",
+            "    print(i)"
+          ],
+          "options": [
+            "Line 1: `batches = 7 // 2`",
+            "Line 1: `batches = 7 % 2`",
+            "Line 2: `for i in batches:`",
+            "Line 3: `print(int(i))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "batches = 7 // 2",
+            "for i in range(batches):",
+            "    print(i)"
+          ],
+          "output": [
+            "0",
+            "1",
+            "2"
+          ],
+          "error": "TypeError",
+          "hint": "`range()` needs a whole number. What type does `/` give?",
+          "explain": "`7 / 2` is the float 3.5. `7 // 2` is the whole number 3."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "You send documents to an embedding API in batches. Plan the work.",
+          "1. Make `documents` with the number `53` and `batch_size` with the number `10`.",
+          "2. Make `full_batches`. It is how many full batches you can fill.",
+          "3. Make `left_over`. It is how many documents remain.",
+          "4. Make `total_batches`. It is `full_batches`, plus 1 more only if some documents remain.",
+          "5. Make `cost`. It is `documents` times `0.037`, rounded to 2 decimal places with `round()`.",
+          "6. Print `total_batches`. Then print `cost` on the next line."
+        ],
+        "starter": "",
+        "solution": [
+          "documents = 53",
+          "batch_size = 10",
+          "full_batches = documents // batch_size",
+          "left_over = documents % batch_size",
+          "total_batches = full_batches",
+          "if left_over > 0:",
+          "    total_batches += 1",
+          "cost = round(documents * 0.037, 2)",
+          "print(total_batches)",
+          "print(cost)"
+        ],
+        "wrong_solutions": [
+          [
+            "documents = 53",
+            "batch_size = 10",
+            "full_batches = documents // batch_size",
+            "left_over = documents % batch_size",
+            "total_batches = full_batches + 1",
+            "cost = round(documents * 0.037, 2)",
+            "print(total_batches)",
+            "print(cost)"
+          ],
+          [
+            "documents = 53",
+            "batch_size = 10",
+            "full_batches = documents / batch_size",
+            "left_over = documents % batch_size",
+            "total_batches = 6",
+            "cost = documents * 0.037",
+            "print(total_batches)",
+            "print(cost)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "full_batches and left_over are right",
+            "code": [
+              "check(var(\"full_batches\") == 5, f\"full_batches should be 5. Yours is {var('full_batches')!r}. Use // to drop the part after the point.\")",
+              "check(var(\"left_over\") == 3, f\"left_over should be 3. Yours is {var('left_over')!r}. Use %.\")"
+            ]
+          },
+          {
+            "name": "total_batches is right",
+            "code": [
+              "check(var(\"total_batches\") == 6, f\"total_batches should be 6. Yours is {var('total_batches')!r}. The 3 documents left over need one more batch.\")"
+            ]
+          },
+          {
+            "name": "cost has 2 decimal places",
+            "code": [
+              "check(var(\"cost\") == 1.96, f\"cost should be 1.96. Yours is {var('cost')!r}. Use round(..., 2).\")"
+            ]
+          },
+          {
+            "name": "It prints both numbers",
+            "code": [
+              "check(lines == [\"6\", \"1.96\"], f\"Expected two lines: 6, then 1.96. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works when nothing is left over",
+            "code": [
+              "again = run_with(documents=40, batch_size=10)",
+              "check(again.var(\"total_batches\") == 4, f\"40 documents in batches of 10 need 4 batches. Yours is {again.var('total_batches')!r}. Add 1 only if documents remain.\")",
+              "check(again.var(\"cost\") == 1.48, f\"For 40 documents the cost should be 1.48. Yours is {again.var('cost')!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.8",
+      "title": "Tuples and unpacking",
+      "why": "Functions in AI libraries often give back two values at once, like a label and a confidence score.",
+      "concept": {
+        "text": [
+          "A tuple is like a list that cannot change. It uses round brackets: `result = (\"spam\", 0.92)`. Read items by position: `result[0]`. You cannot add, remove or replace items.",
+          "A tuple with one item needs a comma: `(\"spam\",)`.",
+          "Unpacking puts each item in its own variable: `label, score = result`. The number of names must match the number of items.",
+          "Use a star to collect the rest in a list: `first, *rest = [1, 2, 3]`. Now `rest` is `[2, 3]`.",
+          "Unpacking also works in a loop: `for name, score in pairs:`.",
+          "A dictionary has `.items()`. It gives each key and value as a pair: `for key, value in settings.items():`."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "result = (\"spam\", 0.92)",
+          "label, confidence = result",
+          "print(label)",
+          "print(confidence)",
+          "",
+          "settings = {\"model\": \"llama\", \"retries\": 3}",
+          "for key, value in settings.items():",
+          "    print(f\"{key} = {value}\")",
+          "",
+          "first, *rest = [\"system\", \"user\", \"assistant\"]",
+          "print(rest)"
+        ],
+        "output": [
+          "spam",
+          "0.92",
+          "model = llama",
+          "retries = 3",
+          "['user', 'assistant']"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.8-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What is the main difference between a list and a tuple?",
+          "options": [
+            "A tuple cannot change after you make it",
+            "A tuple can hold only numbers",
+            "A tuple has no order",
+            "A tuple can hold only two items"
+          ],
+          "answer": 0,
+          "hint": "Think about `append`. Which one has it?",
+          "explain": "A tuple keeps its order and can hold any values. But you cannot add, remove or replace items."
+        },
+        {
+          "id": "1.8-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "first, *rest = [10, 20, 30]",
+            "print(first)",
+            "print(rest)"
+          ],
+          "answer": [
+            "10",
+            "[20, 30]"
+          ],
+          "hint": "The star collects everything that is left, as a list.",
+          "explain": "`first` takes one item. `*rest` takes all the others as a list."
+        },
+        {
+          "id": "1.8-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print ('hyd', 6). It stops with an error. Which change fixes it?",
+          "code": [
+            "branch = (\"hyd\", 5)",
+            "branch[1] = 6",
+            "print(branch)"
+          ],
+          "options": [
+            "Line 2: `branch = (\"hyd\", 6)`",
+            "Line 2: `branch.append(6)`",
+            "Line 2: `branch[2] = 6`",
+            "Line 2: `branch(1) = 6`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "branch = (\"hyd\", 5)",
+            "branch = (\"hyd\", 6)",
+            "print(branch)"
+          ],
+          "output": [
+            "('hyd', 6)"
+          ],
+          "error": "TypeError",
+          "hint": "You cannot replace one item in a tuple. What can you do with the whole variable?",
+          "explain": "A tuple cannot change. But you can make a new tuple and give it the same name."
+        },
+        {
+          "id": "1.8-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to loop over keys and values.",
+          "code": [
+            "scores = {\"Asha\": 80, \"Ravi\": 40}",
+            "for name, score in scores.____():",
+            "    print(f\"{name}: {score}\")"
+          ],
+          "answer": "items",
+          "accept": [],
+          "output": [
+            "Asha: 80",
+            "Ravi: 40"
+          ],
+          "hint": "This dictionary method gives pairs.",
+          "explain": "`.items()` gives each key with its value. Then the loop unpacks the pair."
+        },
+        {
+          "id": "1.8-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "a = \"draft\"",
+            "b = \"final\"",
+            "a, b = b, a",
+            "print(a)",
+            "print((a, b))"
+          ],
+          "answer": [
+            "final",
+            "('final', 'draft')"
+          ],
+          "hint": "Line 3 swaps the two values. Python prints a tuple with brackets, and text inside it with quotes.",
+          "explain": "Python makes the pair on the right first. Then it unpacks it. So the values swap."
+        },
+        {
+          "id": "1.8-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which one is a tuple with one item?",
+          "options": [
+            "`(\"gpu\",)`",
+            "`(\"gpu\")`",
+            "`[\"gpu\"]`",
+            "`{\"gpu\"}`"
+          ],
+          "answer": 0,
+          "hint": "The comma makes the tuple, not the brackets.",
+          "explain": "`(\"gpu\")` is only text inside brackets. The comma makes it a tuple."
+        },
+        {
+          "id": "1.8-r2",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print Asha. It stops with an error. Which change fixes it?",
+          "code": [
+            "name, score = (\"Asha\", 80, \"new\")",
+            "print(name)"
+          ],
+          "options": [
+            "Line 1: `name, score, status = (\"Asha\", 80, \"new\")`",
+            "Line 1: `name = (\"Asha\", 80, \"new\")`",
+            "Line 1: `name, score == (\"Asha\", 80, \"new\")`",
+            "Line 2: `print(name[0])`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "name, score, status = (\"Asha\", 80, \"new\")",
+            "print(name)"
+          ],
+          "output": [
+            "Asha"
+          ],
+          "error": "ValueError",
+          "hint": "Count the names on the left. Count the items on the right.",
+          "explain": "There are 3 items, so you need 3 names."
+        },
+        {
+          "id": "1.8-r3",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so the code prints 0.9.",
+          "code": [
+            "label, ____ = (\"spam\", 0.9)",
+            "print(confidence)"
+          ],
+          "answer": "confidence",
+          "accept": [],
+          "output": [
+            "0.9"
+          ],
+          "hint": "Look at the name in the print line.",
+          "explain": "The second name takes the second item."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "A model labelled three messages. Keep only the labels it is sure about.",
+          "1. Make `results`, a list of 3 tuples in this order: `(\"hi\", \"greeting\", 0.9)`, `(\"refund now\", \"complaint\", 0.8)`, `(\"asdf\", \"unknown\", 0.2)`.",
+          "2. Loop over `results`. Unpack each tuple into three variables.",
+          "3. Make `accepted`. It is a list of tuples `(text, label)`, for results with a score of 0.5 or more.",
+          "4. Make `skipped`. It is how many results were below 0.5.",
+          "5. Loop over `accepted` and print each pair like this: hi -> greeting",
+          "6. Then print the skipped count like this: Skipped: 1"
+        ],
+        "starter": "",
+        "solution": [
+          "results = [",
+          "    (\"hi\", \"greeting\", 0.9),",
+          "    (\"refund now\", \"complaint\", 0.8),",
+          "    (\"asdf\", \"unknown\", 0.2),",
+          "]",
+          "accepted = []",
+          "skipped = 0",
+          "for text, label, score in results:",
+          "    if score >= 0.5:",
+          "        accepted.append((text, label))",
+          "    else:",
+          "        skipped += 1",
+          "for text, label in accepted:",
+          "    print(f\"{text} -> {label}\")",
+          "print(f\"Skipped: {skipped}\")"
+        ],
+        "wrong_solutions": [
+          [
+            "results = [(\"hi\", \"greeting\", 0.9), (\"refund now\", \"complaint\", 0.8), (\"asdf\", \"unknown\", 0.2)]",
+            "accepted = []",
+            "skipped = 0",
+            "for text, label, score in results:",
+            "    if score >= 0.5:",
+            "        accepted.append([text, label])",
+            "    else:",
+            "        skipped += 1",
+            "for text, label in accepted:",
+            "    print(f\"{text} -> {label}\")",
+            "print(f\"Skipped: {skipped}\")"
+          ],
+          [
+            "results = [(\"hi\", \"greeting\", 0.9), (\"refund now\", \"complaint\", 0.8), (\"asdf\", \"unknown\", 0.2)]",
+            "accepted = []",
+            "skipped = 0",
+            "for text, label, score in results:",
+            "    if score > 0.5:",
+            "        accepted.append((text, label))",
+            "    else:",
+            "        skipped += 1",
+            "for text, label in accepted:",
+            "    print(f\"{text} -> {label}\")",
+            "print(f\"Skipped: {skipped}\")"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "results has the 3 tuples",
+            "code": [
+              "wanted = [(\"hi\", \"greeting\", 0.9), (\"refund now\", \"complaint\", 0.8), (\"asdf\", \"unknown\", 0.2)]",
+              "check(var(\"results\") == wanted, f\"results should be {wanted}. Yours is {var('results')!r}.\")"
+            ]
+          },
+          {
+            "name": "accepted has pairs of text and label",
+            "code": [
+              "wanted = [(\"hi\", \"greeting\"), (\"refund now\", \"complaint\")]",
+              "check(var(\"accepted\") == wanted, f\"accepted should be {wanted}. Yours is {var('accepted')!r}. Each item is a tuple with round brackets.\")"
+            ]
+          },
+          {
+            "name": "skipped is right",
+            "code": [
+              "check(var(\"skipped\") == 1, f\"skipped should be 1. Yours is {var('skipped')!r}.\")"
+            ]
+          },
+          {
+            "name": "It prints each pair, then the count",
+            "code": [
+              "check(lines == [\"hi -> greeting\", \"refund now -> complaint\", \"Skipped: 1\"], f\"Expected 3 lines: hi -> greeting, refund now -> complaint, Skipped: 1. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for other results",
+            "code": [
+              "again = run_with(results=[(\"ok\", \"greeting\", 0.5), (\"x\", \"unknown\", 0.1), (\"y\", \"unknown\", 0.49)])",
+              "check(again.var(\"accepted\") == [(\"ok\", \"greeting\")], f\"With scores 0.5, 0.1 and 0.49, only the first is accepted. Yours is {again.var('accepted')!r}. 0.5 counts as sure.\")",
+              "check(again.lines[-1:] == [\"Skipped: 2\"], f\"With those scores the last line should be Skipped: 2. Yours is {again.lines[-1:]}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.9",
+      "title": "Sets",
+      "why": "You use sets to skip messages you already handled, and to compare the skills you have with the skills a job needs.",
+      "concept": {
+        "text": [
+          "A set keeps each value only once: `{\"ai\", \"rag\"}`. A set has no order, so there is no first item.",
+          "`set(my_list)` removes repeats from a list. For an empty set write `set()`, because `{}` makes an empty dictionary.",
+          "`seen.add(\"id-7\")` adds a value. Adding it again changes nothing. `\"id-7\" in seen` is very fast, even with a million values.",
+          "You can compare two sets. `a & b` gives values in both. `a | b` gives all values from both. `a - b` gives values in `a` that are not in `b`.",
+          "The print order of a set can change. Use `sorted(my_set)` to get a list in order."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "tags = [\"ai\", \"python\", \"ai\", \"rag\", \"python\"]",
+          "unique_tags = set(tags)",
+          "print(len(unique_tags))",
+          "print(sorted(unique_tags))",
+          "",
+          "needed = {\"python\", \"sql\", \"rag\"}",
+          "missing = needed - unique_tags",
+          "both = needed & unique_tags",
+          "print(missing)",
+          "print(sorted(both))"
+        ],
+        "output": [
+          "3",
+          "['ai', 'python', 'rag']",
+          "{'sql'}",
+          "['python', 'rag']"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.9-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Your bot must not answer the same message ID twice. Why is a set a good place for handled IDs?",
+          "options": [
+            "It keeps each ID once and finds it fast",
+            "It keeps the IDs in the order they came",
+            "It gives each ID a position number",
+            "It deletes old IDs by itself"
+          ],
+          "answer": 0,
+          "hint": "Think about repeats, and about `in`.",
+          "explain": "A set has no repeats, and `in` is very fast. It has no order and no positions."
+        },
+        {
+          "id": "1.9-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "ids = {1, 2, 2, 3}",
+            "ids.add(3)",
+            "ids.add(4)",
+            "print(len(ids))",
+            "print(2 in ids)"
+          ],
+          "answer": [
+            "4",
+            "True"
+          ],
+          "hint": "A set keeps each value once. Which values are in it at the end?",
+          "explain": "The set holds 1, 2, 3 and 4. The second 2 and the second 3 change nothing."
+        },
+        {
+          "id": "1.9-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 1. It stops with an error. Which change fixes it?",
+          "code": [
+            "seen = {}",
+            "seen.add(\"msg-1\")",
+            "print(len(seen))"
+          ],
+          "options": [
+            "Line 1: `seen = set()`",
+            "Line 1: `seen = []`",
+            "Line 2: `seen.append(\"msg-1\")`",
+            "Line 3: `print(seen)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "seen = set()",
+            "seen.add(\"msg-1\")",
+            "print(len(seen))"
+          ],
+          "output": [
+            "1"
+          ],
+          "error": "AttributeError",
+          "hint": "What does `{}` make?",
+          "explain": "`{}` is an empty dictionary, and a dictionary has no `add`. Write `set()` for an empty set."
+        },
+        {
+          "id": "1.9-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to get the skills that are in both sets.",
+          "code": [
+            "have = {\"python\", \"n8n\"}",
+            "need = {\"python\", \"sql\"}",
+            "print(have ____ need)"
+          ],
+          "answer": "&",
+          "accept": [],
+          "output": [
+            "{'python'}"
+          ],
+          "hint": "This sign means and.",
+          "explain": "`&` keeps only the values that are in both sets."
+        },
+        {
+          "id": "1.9-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "need = {\"sql\", \"rag\", \"git\"}",
+            "have = {\"rag\"}",
+            "print(sorted(need - have))",
+            "print(sorted(have | {\"aws\"}))"
+          ],
+          "answer": [
+            "['git', 'sql']",
+            "['aws', 'rag']"
+          ],
+          "hint": "`-` takes values away. `|` puts both sets together. `sorted` gives a list in A to Z order.",
+          "explain": "`need - have` removes `rag`. `have | {\"aws\"}` has both values."
+        },
+        {
+          "id": "1.9-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "`emails` is a list with repeats. Which code gives each email once?",
+          "options": [
+            "`set(emails)`",
+            "`emails.unique()`",
+            "`emails - emails`",
+            "`len(emails)`"
+          ],
+          "answer": 0,
+          "hint": "You need to change the type.",
+          "explain": "`set()` keeps each value once. A list has no `unique()` method."
+        },
+        {
+          "id": "1.9-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to put a new ID in the set. The code should print 2.",
+          "code": [
+            "seen = {\"id-1\"}",
+            "seen.____(\"id-2\")",
+            "print(len(seen))"
+          ],
+          "answer": "add",
+          "accept": [],
+          "output": [
+            "2"
+          ],
+          "hint": "A list uses `append`. A set uses a shorter word.",
+          "explain": "`add()` puts one value in a set."
+        },
+        {
+          "id": "1.9-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print python. It stops with an error. Which change fixes it?",
+          "code": [
+            "skills = {\"sql\", \"python\"}",
+            "print(skills[0])"
+          ],
+          "options": [
+            "Line 2: `print(sorted(skills)[0])`",
+            "Line 2: `print(skills[1])`",
+            "Line 2: `print(skills(0))`",
+            "Line 1: `skills = {\"python\", \"sql\"}`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "skills = {\"sql\", \"python\"}",
+            "print(sorted(skills)[0])"
+          ],
+          "output": [
+            "python"
+          ],
+          "error": "TypeError",
+          "hint": "A set has no positions. What gives you a list in order?",
+          "explain": "`sorted()` gives a list in A to Z order. A list has positions, so `[0]` works."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Build the core of a job checker. Compare your skills with a job.",
+          "1. Make `my_skills`, a list: `[\"python\", \"n8n\", \"python\", \"sql\"]`.",
+          "2. Make `job_skills`, a set with `\"python\"`, `\"sql\"` and `\"docker\"`.",
+          "3. Make `matched`. It is a set of the skills in both.",
+          "4. Make `missing`. It is a set of the job skills you do not have.",
+          "5. Make `score`. It is the number of matched skills divided by the number of job skills, times 100. Use `round()` to get a whole number.",
+          "6. Print `matched` in sorted order, then `missing` in sorted order.",
+          "7. Print the score like this: Match: 67%"
+        ],
+        "starter": "",
+        "solution": [
+          "my_skills = [\"python\", \"n8n\", \"python\", \"sql\"]",
+          "job_skills = {\"python\", \"sql\", \"docker\"}",
+          "matched = set(my_skills) & job_skills",
+          "missing = job_skills - set(my_skills)",
+          "score = round(len(matched) / len(job_skills) * 100)",
+          "print(sorted(matched))",
+          "print(sorted(missing))",
+          "print(f\"Match: {score}%\")"
+        ],
+        "wrong_solutions": [
+          [
+            "my_skills = [\"python\", \"n8n\", \"python\", \"sql\"]",
+            "job_skills = {\"python\", \"sql\", \"docker\"}",
+            "matched = set(my_skills) & job_skills",
+            "missing = set(my_skills) - job_skills",
+            "score = round(len(matched) / len(job_skills) * 100)",
+            "print(sorted(matched))",
+            "print(sorted(missing))",
+            "print(f\"Match: {score}%\")"
+          ],
+          [
+            "my_skills = [\"python\", \"n8n\", \"python\", \"sql\"]",
+            "job_skills = {\"python\", \"sql\", \"docker\"}",
+            "matched = set(my_skills) & job_skills",
+            "missing = job_skills - set(my_skills)",
+            "score = 67",
+            "print(sorted(matched))",
+            "print(sorted(missing))",
+            "print(\"Match: 67%\")"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "The skills are there",
+            "code": [
+              "check(var(\"my_skills\") == [\"python\", \"n8n\", \"python\", \"sql\"], f\"my_skills should be the list ['python', 'n8n', 'python', 'sql']. Yours is {var('my_skills')!r}.\")",
+              "check(var(\"job_skills\") == {\"python\", \"sql\", \"docker\"}, f\"job_skills should be a set with python, sql and docker. Yours is {var('job_skills')!r}.\")"
+            ]
+          },
+          {
+            "name": "matched has the skills in both",
+            "code": [
+              "check(var(\"matched\") == {\"python\", \"sql\"}, f\"matched should be a set with python and sql. Yours is {var('matched')!r}.\")"
+            ]
+          },
+          {
+            "name": "missing has the job skills you lack",
+            "code": [
+              "check(var(\"missing\") == {\"docker\"}, f\"missing should be a set with docker only. Yours is {var('missing')!r}. Start with the job skills and take yours away.\")"
+            ]
+          },
+          {
+            "name": "It prints the three lines",
+            "code": [
+              "check(lines == [\"['python', 'sql']\", \"['docker']\", \"Match: 67%\"], f\"Expected the sorted matched list, the sorted missing list, then Match: 67%. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for another job",
+            "code": [
+              "again = run_with(my_skills=[\"git\", \"rag\"], job_skills={\"git\", \"aws\", \"azure\", \"docker\"})",
+              "check(again.var(\"missing\") == {\"aws\", \"azure\", \"docker\"}, f\"For another job, missing should be aws, azure and docker. Yours is {again.var('missing')!r}.\")",
+              "check(again.lines[-1:] == [\"Match: 25%\"], f\"With 1 of 4 skills the last line should be Match: 25%. Yours is {again.lines[-1:]}. Work it out from the sets.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.10",
+      "title": "Split, join and text slicing",
+      "why": "RAG systems cut long documents into small chunks. You do that with split, slicing and join.",
+      "concept": {
+        "text": [
+          "`split()` cuts text into a list. `\"book a slot\".split()` gives `['book', 'a', 'slot']`. Give it a sign to cut at: `\"a,b\".split(\",\")`.",
+          "`join` does the opposite. The sign between the parts comes first: `\"-\".join([\"a\", \"b\"])` gives `a-b`.",
+          "Text has positions, like a list. `text[0]` is the first character. `text[:3]` is the first three. `text[-2:]` is the last two.",
+          "`text.startswith(\"Hi\")` and `text.endswith(\".pdf\")` give `True` or `False`.",
+          "To move in steps, give `range` three numbers: start, stop and step. `range(0, 10, 4)` gives 0, 4 and 8. Use this to cut a long list into pieces: `words[i:i + 4]`."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "line = \"Asha, Hyderabad, hot\"",
+          "parts = line.split(\", \")",
+          "print(parts)",
+          "print(\" | \".join(parts))",
+          "",
+          "text = \"RAG finds the right text before the model answers\"",
+          "words = text.split()",
+          "print(len(words))",
+          "print(text[:3])",
+          "print(\" \".join(words[:4]) + \"...\")",
+          "print(\"report.pdf\".endswith(\".pdf\"))"
+        ],
+        "output": [
+          "['Asha', 'Hyderabad', 'hot']",
+          "Asha | Hyderabad | hot",
+          "9",
+          "RAG",
+          "RAG finds the right...",
+          "True"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.10-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "print(\"a,b,c\".split(\",\"))"
+          ],
+          "options": [
+            "`['a', 'b', 'c']`",
+            "`a b c`",
+            "`['a,b,c']`",
+            "`('a', 'b', 'c')`"
+          ],
+          "answer": 0,
+          "output": [
+            "['a', 'b', 'c']"
+          ],
+          "hint": "`split` gives a list. The commas in the text are the cut points.",
+          "explain": "`split(\",\")` cuts at each comma and gives a list of 3 parts."
+        },
+        {
+          "id": "1.10-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "word = \"python\"",
+            "print(word[0])",
+            "print(word[:2])",
+            "print(word[-2:])"
+          ],
+          "answer": [
+            "p",
+            "py",
+            "on"
+          ],
+          "hint": "Text slices work like list slices. The end position is not included.",
+          "explain": "`word[:2]` gives positions 0 and 1. `word[-2:]` gives the last two characters."
+        },
+        {
+          "id": "1.10-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print book a slot. It stops with an error. Which change fixes it?",
+          "code": [
+            "words = [\"book\", \"a\", \"slot\"]",
+            "print(words.join(\" \"))"
+          ],
+          "options": [
+            "Line 2: `print(\" \".join(words))`",
+            "Line 2: `print(join(words))`",
+            "Line 2: `print(words.split(\" \"))`",
+            "Line 2: `print(words + \" \")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "words = [\"book\", \"a\", \"slot\"]",
+            "print(\" \".join(words))"
+          ],
+          "output": [
+            "book a slot"
+          ],
+          "error": "AttributeError",
+          "hint": "`join` belongs to text, not to the list. What comes first?",
+          "explain": "Write the sign between the parts first, then `.join()`, then the list."
+        },
+        {
+          "id": "1.10-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to check the file type. The code should print True.",
+          "code": [
+            "filename = \"leads.csv\"",
+            "print(filename.____(\".csv\"))"
+          ],
+          "answer": "endswith",
+          "accept": [],
+          "output": [
+            "True"
+          ],
+          "hint": "You want to check how the text ends. The method is two words written as one.",
+          "explain": "`endswith()` checks the last part of the text. `startswith()` checks the first part."
+        },
+        {
+          "id": "1.10-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "row = \"10,20,30\"",
+            "total = 0",
+            "for part in row.split(\",\"):",
+            "    total += int(part)",
+            "print(total)",
+            "print(len(row))"
+          ],
+          "answer": [
+            "60",
+            "8"
+          ],
+          "hint": "The second print counts characters in the text. Commas count too.",
+          "explain": "The loop turns each part into a number and adds it. `len(row)` counts 6 digits and 2 commas."
+        },
+        {
+          "id": "1.10-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "You want the first 100 characters of a document. Which code is right?",
+          "options": [
+            "`text[:100]`",
+            "`text[100]`",
+            "`text[100:]`",
+            "`text.split(100)`"
+          ],
+          "answer": 0,
+          "hint": "You need a slice that ends at 100.",
+          "explain": "`text[:100]` starts at the beginning and stops before position 100. `text[100]` is only one character."
+        },
+        {
+          "id": "1.10-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so the code prints 2026-01-15.",
+          "code": [
+            "parts = [\"2026\", \"01\", \"15\"]",
+            "print(\"-\".____(parts))"
+          ],
+          "answer": "join",
+          "accept": [],
+          "output": [
+            "2026-01-15"
+          ],
+          "hint": "It is the opposite of `split`.",
+          "explain": "`join()` puts the parts together with the sign between them."
+        },
+        {
+          "id": "1.10-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 3, the number of words. It prints 11. Which change fixes it?",
+          "code": [
+            "message = \"book a slot\"",
+            "print(len(message))"
+          ],
+          "options": [
+            "Line 2: `print(len(message.split()))`",
+            "Line 2: `print(message.len())`",
+            "Line 2: `print(len(message[:3]) + 1)`",
+            "Line 1: `message = \"bookaslot\"`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "message = \"book a slot\"",
+            "print(len(message.split()))"
+          ],
+          "output": [
+            "3"
+          ],
+          "error": null,
+          "hint": "`len` of text counts characters. How do you get a list of words?",
+          "explain": "`split()` gives a list of words. Then `len()` counts the words."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Cut a document into chunks. This is the first step of every RAG system.",
+          "1. Make `text` with this text: `\"Our salon opens at 9 and closes at 8 every day\"`.",
+          "2. Make `size` with the number `4`. It is the number of words in one chunk.",
+          "3. Make `words`. It is a list of all the words in `text`.",
+          "4. Make `chunks`. It is a list of texts. Each text has the next 4 words, joined with spaces. The last chunk may be shorter.",
+          "5. Use a loop with `range` and a step of `size`.",
+          "6. Print the number of chunks. Then print each chunk on its own line."
+        ],
+        "starter": "",
+        "solution": [
+          "text = \"Our salon opens at 9 and closes at 8 every day\"",
+          "size = 4",
+          "words = text.split()",
+          "chunks = []",
+          "for start in range(0, len(words), size):",
+          "    part = words[start:start + size]",
+          "    chunks.append(\" \".join(part))",
+          "print(len(chunks))",
+          "for chunk in chunks:",
+          "    print(chunk)"
+        ],
+        "wrong_solutions": [
+          [
+            "text = \"Our salon opens at 9 and closes at 8 every day\"",
+            "size = 4",
+            "words = text.split()",
+            "chunks = []",
+            "for start in range(0, len(words)):",
+            "    chunks.append(\" \".join(words[start:start + size]))",
+            "print(len(chunks))",
+            "for chunk in chunks:",
+            "    print(chunk)"
+          ],
+          [
+            "text = \"Our salon opens at 9 and closes at 8 every day\"",
+            "size = 4",
+            "words = text.split()",
+            "chunks = [\" \".join(words[0:4]), \" \".join(words[4:8]), \" \".join(words[8:12])]",
+            "print(len(chunks))",
+            "for chunk in chunks:",
+            "    print(chunk)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "words has all 11 words",
+            "code": [
+              "value = var(\"words\")",
+              "check(value == \"Our salon opens at 9 and closes at 8 every day\".split(), f\"words should be a list of 11 words. Yours is {value!r}. Use split().\")"
+            ]
+          },
+          {
+            "name": "chunks is right",
+            "code": [
+              "wanted = [\"Our salon opens at\", \"9 and closes at\", \"8 every day\"]",
+              "check(var(\"chunks\") == wanted, f\"chunks should be {wanted}. Yours is {var('chunks')!r}.\")"
+            ]
+          },
+          {
+            "name": "It prints the count, then each chunk",
+            "code": [
+              "check(lines == [\"3\", \"Our salon opens at\", \"9 and closes at\", \"8 every day\"], f\"Expected 3, then the three chunks. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for another size",
+            "code": [
+              "again = run_with(size=5)",
+              "wanted = [\"Our salon opens at 9\", \"and closes at 8 every\", \"day\"]",
+              "check(again.var(\"chunks\") == wanted, f\"With size 5, chunks should be {wanted}. Yours is {again.var('chunks')!r}. Use size in the range and in the slice.\")"
+            ]
+          },
+          {
+            "name": "It works for another text",
+            "code": [
+              "again = run_with(text=\"one two three four five six seven eight\")",
+              "check(again.var(\"chunks\") == [\"one two three four\", \"five six seven eight\"], f\"With 8 words there should be 2 chunks. Yours is {again.var('chunks')!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.11",
+      "title": "Loop tools: enumerate, zip and nested loops",
+      "why": "To test a bot, you walk through two lists together: the answers you expected and the answers it gave.",
+      "concept": {
+        "text": [
+          "`enumerate(items)` gives the position and the item together: `for i, item in enumerate(items):`. It starts at 0. Use `enumerate(items, start=1)` to count from 1.",
+          "`zip(a, b)` walks through two lists side by side: `for question, answer in zip(questions, answers):`. It stops when the shorter list ends.",
+          "A nested loop is a loop inside a loop. The inner loop runs fully for each turn of the outer loop. With 2 models and 3 prompts, you get 6 runs.",
+          "`continue` skips the rest of this turn and goes to the next item. `break` leaves the loop.",
+          "`print(a, b)` prints two values with a space between them."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "questions = [\"What is RAG?\", \"What is a token?\"]",
+          "answers = [\"Search, then answer\", \"A piece of text\"]",
+          "",
+          "for number, question in enumerate(questions, start=1):",
+          "    print(f\"{number}. {question}\")",
+          "",
+          "for question, answer in zip(questions, answers):",
+          "    print(f\"{question} -> {answer}\")",
+          "",
+          "for model in [\"small\", \"large\"]:",
+          "    for temperature in [0, 1]:",
+          "        print(model, temperature)"
+        ],
+        "output": [
+          "1. What is RAG?",
+          "2. What is a token?",
+          "What is RAG? -> Search, then answer",
+          "What is a token? -> A piece of text",
+          "small 0",
+          "small 1",
+          "large 0",
+          "large 1"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.11-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "`a` has 5 items and `b` has 3 items. How many times does `for x, y in zip(a, b):` run?",
+          "options": [
+            "3",
+            "5",
+            "8",
+            "15"
+          ],
+          "answer": 0,
+          "hint": "It needs one item from each list on every turn.",
+          "explain": "`zip` stops when the shorter list ends."
+        },
+        {
+          "id": "1.11-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "steps = [\"load\", \"clean\"]",
+            "for i, step in enumerate(steps):",
+            "    print(i, step)"
+          ],
+          "answer": [
+            "0 load",
+            "1 clean"
+          ],
+          "hint": "There is no `start` here. Which number comes first?",
+          "explain": "`enumerate` starts at 0 unless you give it `start=1`."
+        },
+        {
+          "id": "1.11-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 0 Asha and then 1 Ravi. It stops with an error. Which change fixes it?",
+          "code": [
+            "names = [\"Asha\", \"Ravi\"]",
+            "for i, name in names:",
+            "    print(i, name)"
+          ],
+          "options": [
+            "Line 2: `for i, name in enumerate(names):`",
+            "Line 2: `for name in names:`",
+            "Line 2: `for i, name in range(names):`",
+            "Line 3: `print(i + name)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "names = [\"Asha\", \"Ravi\"]",
+            "for i, name in enumerate(names):",
+            "    print(i, name)"
+          ],
+          "output": [
+            "0 Asha",
+            "1 Ravi"
+          ],
+          "error": "ValueError",
+          "hint": "The list gives only names. What gives a position and a name?",
+          "explain": "`enumerate(names)` gives pairs of position and name."
+        },
+        {
+          "id": "1.11-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to walk through both lists together.",
+          "code": [
+            "names = [\"Asha\", \"Ravi\"]",
+            "scores = [80, 40]",
+            "for name, score in ____(names, scores):",
+            "    print(name, score)"
+          ],
+          "answer": "zip",
+          "accept": [],
+          "output": [
+            "Asha 80",
+            "Ravi 40"
+          ],
+          "hint": "Think of the thing on a jacket that joins two sides.",
+          "explain": "`zip` gives one item from each list on every turn."
+        },
+        {
+          "id": "1.11-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "count = 0",
+            "for model in [\"a\", \"b\"]:",
+            "    for prompt in [1, 2, 3]:",
+            "        count += 1",
+            "print(count)",
+            "print(model, prompt)"
+          ],
+          "answer": [
+            "6",
+            "b 3"
+          ],
+          "hint": "How many times does the inner loop run in total? What do the loop names hold at the end?",
+          "explain": "The inner loop runs 3 times for each of 2 models. After the loops, the names still hold their last values."
+        },
+        {
+          "id": "1.11-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What does `continue` do in a loop?",
+          "options": [
+            "Skips to the next item",
+            "Leaves the loop",
+            "Starts the loop again from the first item",
+            "Stops the program"
+          ],
+          "answer": 0,
+          "hint": "`break` leaves the loop. This one stays in it.",
+          "explain": "`continue` skips the rest of this turn. The loop then goes on with the next item."
+        },
+        {
+          "id": "1.11-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so counting begins at 1.",
+          "code": [
+            "steps = [\"load\", \"clean\"]",
+            "for number, step in enumerate(steps, ____=1):",
+            "    print(number, step)"
+          ],
+          "answer": "start",
+          "accept": [],
+          "output": [
+            "1 load",
+            "2 clean"
+          ],
+          "hint": "It is the English word for begin.",
+          "explain": "`start=1` tells `enumerate` which number comes first."
+        },
+        {
+          "id": "1.11-r3",
+          "type": "predict",
+          "use": "reserve",
+          "prompt": "What does this code print?",
+          "code": [
+            "for score in [90, 0, 70]:",
+            "    if score == 0:",
+            "        continue",
+            "    print(score)",
+            "print(\"end\")"
+          ],
+          "answer": [
+            "90",
+            "70",
+            "end"
+          ],
+          "hint": "At 0, the loop skips the print line and goes on.",
+          "explain": "`continue` skips only the turn for 0. The loop still handles 70."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Test a chatbot. Compare the labels you expected with the labels it gave.",
+          "1. Make `expected`, a list: `[\"refund\", \"price\", \"booking\"]`.",
+          "2. Make `predicted`, a list: `[\"refund\", \"booking\", \"booking\"]`.",
+          "3. Walk through both lists together and count from 1.",
+          "4. Make `correct`. It is the number of labels that match.",
+          "5. Make `mistakes`. It is a list of texts, one for each wrong label, like this: 2: expected price, got booking",
+          "6. Make `accuracy`. It is `correct` divided by the number of labels, rounded to 2 decimal places.",
+          "7. Print each mistake on its own line. Then print: Accuracy: 0.67",
+          "Tip: `enumerate(zip(expected, predicted), start=1)` gives a number and a pair. Unpack it with `for number, (want, got) in ...`."
+        ],
+        "starter": "",
+        "solution": [
+          "expected = [\"refund\", \"price\", \"booking\"]",
+          "predicted = [\"refund\", \"booking\", \"booking\"]",
+          "correct = 0",
+          "mistakes = []",
+          "for number, (want, got) in enumerate(zip(expected, predicted), start=1):",
+          "    if want == got:",
+          "        correct += 1",
+          "    else:",
+          "        mistakes.append(f\"{number}: expected {want}, got {got}\")",
+          "accuracy = round(correct / len(expected), 2)",
+          "for mistake in mistakes:",
+          "    print(mistake)",
+          "print(f\"Accuracy: {accuracy}\")"
+        ],
+        "wrong_solutions": [
+          [
+            "expected = [\"refund\", \"price\", \"booking\"]",
+            "predicted = [\"refund\", \"booking\", \"booking\"]",
+            "correct = 0",
+            "mistakes = []",
+            "for number, (want, got) in enumerate(zip(expected, predicted)):",
+            "    if want == got:",
+            "        correct += 1",
+            "    else:",
+            "        mistakes.append(f\"{number}: expected {want}, got {got}\")",
+            "accuracy = round(correct / len(expected), 2)",
+            "for mistake in mistakes:",
+            "    print(mistake)",
+            "print(f\"Accuracy: {accuracy}\")"
+          ],
+          [
+            "expected = [\"refund\", \"price\", \"booking\"]",
+            "predicted = [\"refund\", \"booking\", \"booking\"]",
+            "correct = 0",
+            "mistakes = []",
+            "for number, (want, got) in enumerate(zip(expected, predicted), start=1):",
+            "    if want == got:",
+            "        correct += 1",
+            "    else:",
+            "        mistakes.append(f\"{number}: expected {want}, got {got}\")",
+            "accuracy = round(correct / 3, 2)",
+            "for mistake in mistakes:",
+            "    print(mistake)",
+            "print(f\"Accuracy: {accuracy}\")"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "correct is right",
+            "code": [
+              "check(var(\"correct\") == 2, f\"correct should be 2. Yours is {var('correct')!r}.\")"
+            ]
+          },
+          {
+            "name": "mistakes has the right text",
+            "code": [
+              "wanted = [\"2: expected price, got booking\"]",
+              "check(var(\"mistakes\") == wanted, f\"mistakes should be {wanted}. Yours is {var('mistakes')!r}. Count from 1.\")"
+            ]
+          },
+          {
+            "name": "accuracy is right",
+            "code": [
+              "check(var(\"accuracy\") == 0.67, f\"accuracy should be 0.67. Yours is {var('accuracy')!r}. Use round(..., 2).\")"
+            ]
+          },
+          {
+            "name": "It prints the mistake, then the accuracy",
+            "code": [
+              "check(lines == [\"2: expected price, got booking\", \"Accuracy: 0.67\"], f\"Expected the mistake, then Accuracy: 0.67. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for other labels",
+            "code": [
+              "again = run_with(expected=[\"a\", \"b\", \"c\", \"d\"], predicted=[\"x\", \"b\", \"c\", \"y\"])",
+              "wanted = [\"1: expected a, got x\", \"4: expected d, got y\"]",
+              "check(again.var(\"mistakes\") == wanted, f\"With other labels, mistakes should be {wanted}. Yours is {again.var('mistakes')!r}.\")",
+              "check(again.var(\"accuracy\") == 0.5, f\"With 2 of 4 right, accuracy should be 0.5. Yours is {again.var('accuracy')!r}. Divide by len(expected).\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.12",
+      "title": "Changing and copying data",
+      "why": "One agent can change a list that another part still uses. This causes strange bugs in chat history and settings.",
+      "concept": {
+        "text": [
+          "`b = a` does not copy a list. It gives the same list a second name. If you change `b`, you also change `a`. The same is true for dictionaries and sets.",
+          "To get a new list or dictionary, use `b = a.copy()`.",
+          "`copy()` is only one level deep. A list inside a dictionary is still shared. For a full copy, write `import copy` at the top, then `copy.deepcopy(a)`. `import` loads a tool that comes with Python.",
+          "Numbers, text and tuples cannot change. `y = x` is always safe for them.",
+          "`a == b` asks: are the values equal? `a is b` asks: is it the same object?"
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "import copy",
+          "",
+          "base = {\"model\": \"llama\", \"tags\": [\"test\"]}",
+          "same = base",
+          "shallow = base.copy()",
+          "deep = copy.deepcopy(base)",
+          "",
+          "same[\"model\"] = \"mixtral\"",
+          "shallow[\"tags\"].append(\"live\")",
+          "",
+          "print(base[\"model\"])",
+          "print(base[\"tags\"])",
+          "print(deep)",
+          "print(same is base)"
+        ],
+        "output": [
+          "mixtral",
+          "['test', 'live']",
+          "{'model': 'llama', 'tags': ['test']}",
+          "True"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.12-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "`a` is a list. What does `b = a` do?",
+          "options": [
+            "Gives the same list a second name",
+            "Makes a new list with the same items",
+            "Makes an empty list",
+            "Moves the items from `a` to `b`"
+          ],
+          "answer": 0,
+          "hint": "How many lists exist after this line?",
+          "explain": "There is still one list. It now has two names, so a change shows in both."
+        },
+        {
+          "id": "1.12-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "a = [1, 2]",
+            "b = a",
+            "b.append(3)",
+            "c = a.copy()",
+            "c.append(4)",
+            "print(a)",
+            "print(c)"
+          ],
+          "answer": [
+            "[1, 2, 3]",
+            "[1, 2, 3, 4]"
+          ],
+          "hint": "`b` is the same list as `a`. Is `c` the same list too?",
+          "explain": "`b.append(3)` changes `a`, because it is the same list. `c` is a new list, so adding 4 does not change `a`."
+        },
+        {
+          "id": "1.12-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "The backup must stay ['hi']. This code prints ['hi', 'bye']. Which change fixes it?",
+          "code": [
+            "history = [\"hi\"]",
+            "backup = history",
+            "history.append(\"bye\")",
+            "print(backup)"
+          ],
+          "options": [
+            "Line 2: `backup = history.copy()`",
+            "Line 2: `backup == history`",
+            "Line 3: `backup.append(\"bye\")`",
+            "Line 4: `print(history)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "history = [\"hi\"]",
+            "backup = history.copy()",
+            "history.append(\"bye\")",
+            "print(backup)"
+          ],
+          "output": [
+            "['hi']"
+          ],
+          "error": null,
+          "hint": "Line 2 gives the same list a second name. You need a new list.",
+          "explain": "`copy()` makes a new list. Later changes to `history` do not touch it."
+        },
+        {
+          "id": "1.12-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "There is a list inside this dictionary. Fill the blank to make a full copy, so the code prints ['x'].",
+          "code": [
+            "import copy",
+            "a = {\"tags\": [\"x\"]}",
+            "b = copy.____(a)",
+            "b[\"tags\"].append(\"y\")",
+            "print(a[\"tags\"])"
+          ],
+          "answer": "deepcopy",
+          "accept": [],
+          "output": [
+            "['x']"
+          ],
+          "hint": "A normal copy is only one level. This one goes deep.",
+          "explain": "`deepcopy()` also copies the list inside. Then a change in `b` does not reach `a`."
+        },
+        {
+          "id": "1.12-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "a = [1, 2]",
+            "b = [1, 2]",
+            "print(a == b)",
+            "print(a is b)"
+          ],
+          "answer": [
+            "True",
+            "False"
+          ],
+          "hint": "The values are equal. But how many lists are there?",
+          "explain": "There are two lists with equal values. `==` compares values. `is` checks for the same object."
+        },
+        {
+          "id": "1.12-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which value can change after you make it?",
+          "options": [
+            "`[\"a\"]`",
+            "`\"a\"`",
+            "`(\"a\",)`",
+            "`5`"
+          ],
+          "answer": 0,
+          "hint": "Which one has `append`?",
+          "explain": "A list can change. Text, tuples and numbers cannot. You can only make a new one."
+        },
+        {
+          "id": "1.12-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to make a new list. The code should print 1.",
+          "code": [
+            "prompts = [\"hi\"]",
+            "test_prompts = prompts.____()",
+            "test_prompts.append(\"bye\")",
+            "print(len(prompts))"
+          ],
+          "answer": "copy",
+          "accept": [],
+          "output": [
+            "1"
+          ],
+          "hint": "The method name says what it does.",
+          "explain": "`copy()` makes a new list, so `prompts` still has 1 item."
+        },
+        {
+          "id": "1.12-r3",
+          "type": "predict",
+          "use": "reserve",
+          "prompt": "What does this code print?",
+          "code": [
+            "x = 5",
+            "y = x",
+            "y += 1",
+            "print(x)",
+            "print(y)"
+          ],
+          "answer": [
+            "5",
+            "6"
+          ],
+          "hint": "Numbers cannot change. So what does `y += 1` make?",
+          "explain": "`y += 1` makes a new number and gives it the name `y`. `x` keeps the old number."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "You have live settings for a bot. Make a test version without breaking the live one.",
+          "1. Start with `import copy`.",
+          "2. Make `base`, a dictionary: `\"model\"` is `\"llama\"` and `\"stop\"` is the list `[\"END\"]`.",
+          "3. Make `test_config`. It is a full copy of `base`.",
+          "4. In `test_config` only, change `\"model\"` to `\"mixtral\"`.",
+          "5. In `test_config` only, add `\"STOP\"` to the end of the `\"stop\"` list.",
+          "6. Print `base`. Then print `test_config`."
+        ],
+        "starter": "",
+        "solution": [
+          "import copy",
+          "",
+          "base = {\"model\": \"llama\", \"stop\": [\"END\"]}",
+          "test_config = copy.deepcopy(base)",
+          "test_config[\"model\"] = \"mixtral\"",
+          "test_config[\"stop\"].append(\"STOP\")",
+          "print(base)",
+          "print(test_config)"
+        ],
+        "wrong_solutions": [
+          [
+            "base = {\"model\": \"llama\", \"stop\": [\"END\"]}",
+            "test_config = base.copy()",
+            "test_config[\"model\"] = \"mixtral\"",
+            "test_config[\"stop\"].append(\"STOP\")",
+            "print(base)",
+            "print(test_config)"
+          ],
+          [
+            "base = {\"model\": \"llama\", \"stop\": [\"END\"]}",
+            "test_config = {\"model\": \"mixtral\", \"stop\": [\"END\", \"STOP\"]}",
+            "print(base)",
+            "print(test_config)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "test_config has the changes",
+            "code": [
+              "wanted = {\"model\": \"mixtral\", \"stop\": [\"END\", \"STOP\"]}",
+              "check(var(\"test_config\") == wanted, f\"test_config should be {wanted}. Yours is {var('test_config')!r}.\")"
+            ]
+          },
+          {
+            "name": "base keeps its model",
+            "code": [
+              "check(var(\"base\").get(\"model\") == \"llama\", f\"base['model'] should still be 'llama'. Yours is {var('base').get('model')!r}. test_config must be a copy, not a second name.\")",
+              "check(var(\"test_config\") is not var(\"base\"), \"test_config and base are the same object. Make a copy.\")"
+            ]
+          },
+          {
+            "name": "base keeps its stop list",
+            "code": [
+              "check(var(\"base\").get(\"stop\") == [\"END\"], f\"base['stop'] should still be ['END']. Yours is {var('base').get('stop')!r}. copy() shares the inner list. Use copy.deepcopy().\")",
+              "check(\"test_config\" in source and var(\"test_config\")[\"stop\"] is not var(\"base\")[\"stop\"], \"Both dictionaries share one stop list. Use copy.deepcopy().\")"
+            ]
+          },
+          {
+            "name": "It prints base, then test_config",
+            "code": [
+              "wanted = [\"{'model': 'llama', 'stop': ['END']}\", \"{'model': 'mixtral', 'stop': ['END', 'STOP']}\"]",
+              "check(lines == wanted, f\"Expected two lines: {wanted}. Your code printed: {lines}.\")"
+            ]
+          },
+          {
+            "name": "It works for other settings",
+            "code": [
+              "again = run_with(base={\"model\": \"gemma\", \"stop\": [], \"top_p\": 1})",
+              "check(again.var(\"test_config\") == {\"model\": \"mixtral\", \"stop\": [\"STOP\"], \"top_p\": 1}, f\"With other settings, test_config should keep every key of base. Yours is {again.var('test_config')!r}. Copy base. Do not type it again.\")",
+              "check(again.var(\"base\") == {\"model\": \"gemma\", \"stop\": [], \"top_p\": 1}, f\"base changed. It is now {again.var('base')!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.13",
+      "title": "Match and case",
+      "why": "An agent gets many kinds of events: a message, a tool call, an error. match picks the right action for each shape.",
+      "concept": {
+        "text": [
+          "`match` compares one value with several patterns. Python checks each `case` from top to bottom and runs only the first one that fits.",
+          "`case _:` fits anything. Put it last, like `else`.",
+          "Use `|` for more than one value: `case 429 | 503:`. Do not write `or` here.",
+          "`match` can also look inside a dictionary: `case {\"type\": \"tool\", \"name\": name}:`. This fits if `type` is `\"tool\"` and there is a `name` key. Python then saves that value in the variable `name`. Extra keys do not matter.",
+          "For one or two simple checks, `if` is easier to read. Use `match` when data has many shapes."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "event = {\"type\": \"tool_call\", \"name\": \"search\"}",
+          "",
+          "match event:",
+          "    case {\"type\": \"message\", \"text\": text}:",
+          "        result = f\"Say: {text}\"",
+          "    case {\"type\": \"tool_call\", \"name\": name}:",
+          "        result = f\"Run tool: {name}\"",
+          "    case _:",
+          "        result = \"Unknown event\"",
+          "",
+          "print(result)",
+          "print(event[\"type\"])"
+        ],
+        "output": [
+          "Run tool: search",
+          "tool_call"
+        ]
+      },
+      "questions": [
+        {
+          "id": "1.13-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "When does `case _:` run?",
+          "options": [
+            "When no case above it fits",
+            "Always, after the other cases",
+            "Only when the value is empty",
+            "Only when the value is `_`"
+          ],
+          "answer": 0,
+          "hint": "It works like `else`.",
+          "explain": "`_` fits anything. Python reaches it only if no case above it was a fit."
+        },
+        {
+          "id": "1.13-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "status = 429",
+            "match status:",
+            "    case 200:",
+            "        print(\"ok\")",
+            "    case 429 | 503:",
+            "        print(\"retry\")",
+            "    case _:",
+            "        print(\"stop\")",
+            "print(\"done\")"
+          ],
+          "answer": [
+            "retry",
+            "done"
+          ],
+          "hint": "Which case has 429? What happens after the match block?",
+          "explain": "The second case fits 429. Python runs it, skips the rest, then runs the last line."
+        },
+        {
+          "id": "1.13-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print retry. It stops with an error. Which change fixes it?",
+          "code": [
+            "status = 503",
+            "match status:",
+            "    case 429 or 503:",
+            "        print(\"retry\")"
+          ],
+          "options": [
+            "Line 3: `case 429 | 503:`",
+            "Line 3: `case 429, 503:`",
+            "Line 3: `if 429 or 503:`",
+            "Line 2: `match 503:`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "status = 503",
+            "match status:",
+            "    case 429 | 503:",
+            "        print(\"retry\")"
+          ],
+          "output": [
+            "retry"
+          ],
+          "error": "SyntaxError",
+          "hint": "A pattern uses a sign, not the word `or`.",
+          "explain": "In a `case` line, `|` means: this value or that value."
+        },
+        {
+          "id": "1.13-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank with the sign that fits anything.",
+          "code": [
+            "command = \"/hello\"",
+            "match command:",
+            "    case \"/start\":",
+            "        print(\"welcome\")",
+            "    case ____:",
+            "        print(\"unknown command\")"
+          ],
+          "answer": "_",
+          "accept": [],
+          "output": [
+            "unknown command"
+          ],
+          "hint": "It is one character, on the same key as the minus sign.",
+          "explain": "`_` fits anything. It works like `else`."
+        },
+        {
+          "id": "1.13-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "order = {\"type\": \"refund\", \"id\": 7, \"note\": \"late\"}",
+            "match order:",
+            "    case {\"type\": \"sale\"}:",
+            "        print(\"sale\")",
+            "    case {\"type\": \"refund\", \"id\": number}:",
+            "        print(number)",
+            "    case _:",
+            "        print(\"other\")"
+          ],
+          "answer": [
+            "7"
+          ],
+          "hint": "The `note` key is extra. Does that matter?",
+          "explain": "Extra keys do not matter. The second case fits, and Python saves 7 in `number`."
+        },
+        {
+          "id": "1.13-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Two cases both fit the value. What happens?",
+          "options": [
+            "Only the first one runs",
+            "Both run",
+            "Only the last one runs",
+            "Python stops with an error"
+          ],
+          "answer": 0,
+          "hint": "It is the same as `if` and `elif`.",
+          "explain": "Python runs the first case that fits, then leaves the match block."
+        },
+        {
+          "id": "1.13-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank with the word that starts the block. The code should print bye.",
+          "code": [
+            "command = \"quit\"",
+            "____ command:",
+            "    case \"quit\":",
+            "        print(\"bye\")"
+          ],
+          "answer": "match",
+          "accept": [],
+          "output": [
+            "bye"
+          ],
+          "hint": "The lesson has this word in its title.",
+          "explain": "`match` names the value. Each `case` gives a pattern for it."
+        },
+        {
+          "id": "1.13-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print hello. It stops with an error. Which change fixes it?",
+          "code": [
+            "command = \"hi\"",
+            "match command:",
+            "    case _:",
+            "        print(\"unknown\")",
+            "    case \"hi\":",
+            "        print(\"hello\")"
+          ],
+          "options": [
+            "Move `case _:` and its print line to the end",
+            "Line 3: `case else:`",
+            "Line 5: `case hi:`",
+            "Line 2: `match _:`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "command = \"hi\"",
+            "match command:",
+            "    case \"hi\":",
+            "        print(\"hello\")",
+            "    case _:",
+            "        print(\"unknown\")"
+          ],
+          "output": [
+            "hello"
+          ],
+          "error": "SyntaxError",
+          "hint": "`_` fits anything. So can Python ever reach the case below it?",
+          "explain": "`case _:` must come last. Python stops with an error if other cases follow it."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write the part of an agent that decides what to do with an event.",
+          "1. Make `event`, a dictionary: `\"type\"` is `\"message\"` and `\"text\"` is `\"hi\"`.",
+          "2. Use `match` to make `action`.",
+          "3. Type `\"message\"` with a `\"text\"` key: `action` is reply to: hi. Use the text from the event.",
+          "4. Type `\"tool_call\"` with a `\"name\"` key: `action` is run search, if the name is `\"search\"`. Use the name from the event.",
+          "5. Type `\"error\"` with a `\"code\"` of 429 or 503: `action` is wait and retry.",
+          "6. Anything else, also other error codes: `action` is ignore.",
+          "7. Print `action`."
+        ],
+        "starter": "",
+        "solution": [
+          "event = {\"type\": \"message\", \"text\": \"hi\"}",
+          "match event:",
+          "    case {\"type\": \"message\", \"text\": text}:",
+          "        action = f\"reply to: {text}\"",
+          "    case {\"type\": \"tool_call\", \"name\": name}:",
+          "        action = f\"run {name}\"",
+          "    case {\"type\": \"error\", \"code\": 429 | 503}:",
+          "        action = \"wait and retry\"",
+          "    case _:",
+          "        action = \"ignore\"",
+          "print(action)"
+        ],
+        "wrong_solutions": [
+          [
+            "event = {\"type\": \"message\", \"text\": \"hi\"}",
+            "match event:",
+            "    case {\"type\": \"message\", \"text\": text}:",
+            "        action = f\"reply to: {text}\"",
+            "    case {\"type\": \"tool_call\", \"name\": name}:",
+            "        action = f\"run {name}\"",
+            "    case {\"type\": \"error\"}:",
+            "        action = \"wait and retry\"",
+            "    case _:",
+            "        action = \"ignore\"",
+            "print(action)"
+          ],
+          [
+            "event = {\"type\": \"message\", \"text\": \"hi\"}",
+            "match event:",
+            "    case {\"type\": \"message\"}:",
+            "        action = \"reply to: hi\"",
+            "    case {\"type\": \"tool_call\"}:",
+            "        action = \"run search\"",
+            "    case {\"type\": \"error\", \"code\": 429 | 503}:",
+            "        action = \"wait and retry\"",
+            "    case _:",
+            "        action = \"ignore\"",
+            "print(action)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "A message gets a reply, using match",
+            "code": [
+              "import ast",
+              "check(any(isinstance(node, ast.Match) for node in ast.walk(ast.parse(source))), \"Use a match block in your code.\")",
+              "check(var(\"action\") == \"reply to: hi\", f\"action should be 'reply to: hi'. Yours is {var('action')!r}.\")",
+              "check(out == \"reply to: hi\", f\"The code should print only: reply to: hi. It printed: {out!r}.\")"
+            ]
+          },
+          {
+            "name": "It uses the text from the event",
+            "code": [
+              "again = run_with(event={\"type\": \"message\", \"text\": \"price?\"})",
+              "check(again.var(\"action\") == \"reply to: price?\", f\"For the text 'price?' action should be 'reply to: price?'. Yours is {again.var('action')!r}.\")"
+            ]
+          },
+          {
+            "name": "A tool call runs the named tool",
+            "code": [
+              "for name in (\"search\", \"calendar\"):",
+              "    again = run_with(event={\"type\": \"tool_call\", \"name\": name})",
+              "    check(again.var(\"action\") == f\"run {name}\", f\"For the tool '{name}' action should be 'run {name}'. Yours is {again.var('action')!r}.\")"
+            ]
+          },
+          {
+            "name": "Errors 429 and 503 wait and retry",
+            "code": [
+              "for code in (429, 503):",
+              "    again = run_with(event={\"type\": \"error\", \"code\": code})",
+              "    check(again.var(\"action\") == \"wait and retry\", f\"For error {code} action should be 'wait and retry'. Yours is {again.var('action')!r}.\")"
+            ]
+          },
+          {
+            "name": "Everything else is ignored",
+            "code": [
+              "for other in ({\"type\": \"error\", \"code\": 401}, {\"type\": \"typing\"}):",
+              "    again = run_with(event=other)",
+              "    check(again.var(\"action\") == \"ignore\", f\"For {other} action should be 'ignore'. Yours is {again.var('action')!r}.\")"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
