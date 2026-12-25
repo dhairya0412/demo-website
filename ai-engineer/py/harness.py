@@ -180,7 +180,8 @@ def run_tests(source, tests):
         }
         item = {"name": test["name"], "passed": True, "message": ""}
         try:
-            exec(compile(test["code"], "<hidden test>", "exec"), tools)
+            with redirect_stdout(_Output()):
+                exec(compile(test["code"], "<hidden test>", "exec"), tools)
         except Fail as problem:
             item.update(passed=False, message=str(problem))
         except Exception as problem:

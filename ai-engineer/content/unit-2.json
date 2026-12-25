@@ -2864,6 +2864,3905 @@
           }
         ]
       }
+    },
+    {
+      "id": "2.10",
+      "title": "Recursion",
+      "why": "LLM data is often nested: replies inside replies, folders inside folders. Recursion reads any depth.",
+      "concept": {
+        "text": [
+          "A function can call itself. This is called recursion. It fits data that holds smaller data of the same kind, like a list inside a list.",
+          "Every recursive function needs two parts. The first is a stop rule: a case where it gives an answer without calling itself. The second is a smaller step: it calls itself with a smaller part of the data.",
+          "Use the result of the inner call. Add it, or return it. If you forget this, the result is lost.",
+          "`isinstance(item, list)` is `True` if `item` is a list. You need this to see if you must go deeper.",
+          "Without a stop rule, Python stops with a `RecursionError` after about 1000 calls. For flat data, a normal loop is simpler."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "def count_files(folder):",
+          "    total = 0",
+          "    for item in folder:",
+          "        if isinstance(item, list):",
+          "            total += count_files(item)",
+          "        else:",
+          "            total += 1",
+          "    return total",
+          "",
+          "print(count_files([\"a\", [\"b\", \"c\", [\"d\"]]]))",
+          "",
+          "def countdown(n):",
+          "    if n == 0:",
+          "        return \"go\"",
+          "    print(n)",
+          "    return countdown(n - 1)",
+          "",
+          "print(countdown(2))"
+        ],
+        "output": [
+          "4",
+          "2",
+          "1",
+          "go"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.10-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What must every recursive function have?",
+          "options": [
+            "A case where it stops calling itself",
+            "A `for` loop around the call",
+            "A list as its parameter",
+            "A global counter for the calls"
+          ],
+          "answer": 0,
+          "hint": "What happens if the calls never end?",
+          "explain": "Without a stop rule, the function calls itself until Python gives a `RecursionError`."
+        },
+        {
+          "id": "2.10-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def add_up(n):",
+            "    if n == 0:",
+            "        return 0",
+            "    return n + add_up(n - 1)",
+            "",
+            "print(add_up(3))"
+          ],
+          "answer": [
+            "6"
+          ],
+          "hint": "Write it out: 3 + add_up(2), and so on.",
+          "explain": "It is 3 + 2 + 1 + 0. The stop rule gives the 0."
+        },
+        {
+          "id": "2.10-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 6. It stops with an error. Which change fixes it?",
+          "code": [
+            "def times(n):",
+            "    if n == 1:",
+            "        return 1",
+            "    return n * times(n)",
+            "",
+            "print(times(3))"
+          ],
+          "options": [
+            "Line 4: `return n * times(n - 1)`",
+            "Line 2: `if n == 3:`",
+            "Line 4: `return n * n`",
+            "Line 6: `print(times(1))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def times(n):",
+            "    if n == 1:",
+            "        return 1",
+            "    return n * times(n - 1)",
+            "",
+            "print(times(3))"
+          ],
+          "output": [
+            "6"
+          ],
+          "error": "RecursionError",
+          "hint": "Does the number get smaller with each call?",
+          "explain": "Each call must get a smaller value. With `times(n)` the value never changes, so it never stops."
+        },
+        {
+          "id": "2.10-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to check if the item is a list.",
+          "code": [
+            "def depth(item):",
+            "    if not ____(item, list):",
+            "        return 0",
+            "    return 1 + depth(item[0])",
+            "",
+            "print(depth([[\"a\"]]))"
+          ],
+          "answer": "isinstance",
+          "accept": [],
+          "output": [
+            "2"
+          ],
+          "hint": "It asks: is this an instance of that type?",
+          "explain": "`isinstance(item, list)` is `True` for a list. The text `a` is not a list, so the function stops there."
+        },
+        {
+          "id": "2.10-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def show(items, level):",
+            "    for item in items:",
+            "        if isinstance(item, list):",
+            "            show(item, level + 1)",
+            "        else:",
+            "            print(level, item)",
+            "",
+            "show([\"a\", [\"b\", [\"c\"]], \"d\"], 0)"
+          ],
+          "answer": [
+            "0 a",
+            "1 b",
+            "2 c",
+            "0 d"
+          ],
+          "hint": "`level` goes up by 1 for each inner list. What is it after the inner list ends?",
+          "explain": "Each call has its own `level`. After the inner list, the first call goes on with level 0."
+        },
+        {
+          "id": "2.10-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "When is a normal loop better than recursion?",
+          "options": [
+            "When the data is one flat list",
+            "When a list holds other lists",
+            "When folders hold other folders",
+            "When comments hold other comments"
+          ],
+          "answer": 0,
+          "hint": "In which case is there nothing to go into?",
+          "explain": "A flat list has no inner levels. A loop is shorter and easier to read."
+        },
+        {
+          "id": "2.10-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so the function uses the result of the inner call.",
+          "code": [
+            "def total(items):",
+            "    result = 0",
+            "    for item in items:",
+            "        if isinstance(item, list):",
+            "            result += ____(item)",
+            "        else:",
+            "            result += item",
+            "    return result",
+            "",
+            "print(total([1, [2, 3]]))"
+          ],
+          "answer": "total",
+          "accept": [],
+          "output": [
+            "6"
+          ],
+          "hint": "A recursive function calls itself. What is its name?",
+          "explain": "The function calls itself for the inner list and adds the result."
+        },
+        {
+          "id": "2.10-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 3. It prints 1. Which change fixes it?",
+          "code": [
+            "def count(items):",
+            "    found = 0",
+            "    for item in items:",
+            "        if isinstance(item, list):",
+            "            count(item)",
+            "        else:",
+            "            found += 1",
+            "    return found",
+            "",
+            "print(count([\"a\", [\"b\", \"c\"]]))"
+          ],
+          "options": [
+            "Line 5: `found += count(item)`",
+            "Line 5: `return count(item)`",
+            "Line 2: `found = 2`",
+            "Line 7: `found += len(items)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def count(items):",
+            "    found = 0",
+            "    for item in items:",
+            "        if isinstance(item, list):",
+            "            found += count(item)",
+            "        else:",
+            "            found += 1",
+            "    return found",
+            "",
+            "print(count([\"a\", [\"b\", \"c\"]]))"
+          ],
+          "output": [
+            "3"
+          ],
+          "error": null,
+          "hint": "The inner call works out a number. What happens to that number?",
+          "explain": "The inner result was lost. Add it to `found`."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "A support forum has comments with replies, and replies to replies. Prepare them for an LLM.",
+          "1. Write `count_comments(comment)`. A comment is a dictionary with `\"text\"`. It can also have `\"replies\"`, a list of comments of the same kind.",
+          "2. It gives back the number of comments: this one and all replies at every depth. The key `\"replies\"` may be missing.",
+          "3. Write `flatten(items)`. It takes a list that can hold lists inside lists. It gives back one flat list with all items in the same order.",
+          "4. `flatten` must not change the list that was given.",
+          "Example: `flatten([\"a\", [\"b\", [\"c\"]]])` gives `[\"a\", \"b\", \"c\"]`."
+        ],
+        "starter": "",
+        "solution": [
+          "def count_comments(comment):",
+          "    total = 1",
+          "    for reply in comment.get(\"replies\", []):",
+          "        total += count_comments(reply)",
+          "    return total",
+          "",
+          "def flatten(items):",
+          "    flat = []",
+          "    for item in items:",
+          "        if isinstance(item, list):",
+          "            for inner in flatten(item):",
+          "                flat.append(inner)",
+          "        else:",
+          "            flat.append(item)",
+          "    return flat"
+        ],
+        "wrong_solutions": [
+          [
+            "def count_comments(comment):",
+            "    return 1 + len(comment.get(\"replies\", []))",
+            "",
+            "def flatten(items):",
+            "    flat = []",
+            "    for item in items:",
+            "        if isinstance(item, list):",
+            "            for inner in item:",
+            "                flat.append(inner)",
+            "        else:",
+            "            flat.append(item)",
+            "    return flat"
+          ],
+          [
+            "def count_comments(comment):",
+            "    total = 1",
+            "    for reply in comment[\"replies\"]:",
+            "        total += count_comments(reply)",
+            "    return total",
+            "",
+            "def flatten(items):",
+            "    flat = []",
+            "    for item in items:",
+            "        if isinstance(item, list):",
+            "            flat.append(flatten(item))",
+            "        else:",
+            "            flat.append(item)",
+            "    return flat"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "count_comments works for one comment",
+            "code": [
+              "got = call(\"count_comments\", {\"text\": \"Hi\"})",
+              "check(got == 1, f\"One comment without replies should give 1. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "count_comments goes to every depth",
+            "code": [
+              "thread = {\"text\": \"a\", \"replies\": [{\"text\": \"b\", \"replies\": [{\"text\": \"c\"}, {\"text\": \"d\", \"replies\": []}]}, {\"text\": \"e\"}]}",
+              "got = call(\"count_comments\", thread)",
+              "check(got == 5, f\"This thread has 5 comments in 3 levels. Yours gave {got!r}. Call the function for each reply and add the result.\")"
+            ]
+          },
+          {
+            "name": "flatten opens inner lists",
+            "code": [
+              "got = call(\"flatten\", [\"a\", [\"b\", \"c\"], \"d\"])",
+              "check(got == [\"a\", \"b\", \"c\", \"d\"], f\"Expected ['a', 'b', 'c', 'd']. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "flatten goes to every depth",
+            "code": [
+              "got = call(\"flatten\", [1, [2, [3, [4]]], [], 5])",
+              "check(got == [1, 2, 3, 4, 5], f\"Expected [1, 2, 3, 4, 5]. Yours gave {got!r}. An inner list can hold more lists.\")"
+            ]
+          },
+          {
+            "name": "The given list does not change",
+            "code": [
+              "items = [\"a\", [\"b\", [\"c\"]]]",
+              "got = call(\"flatten\", items)",
+              "check(got == [\"a\", \"b\", \"c\"], f\"Expected ['a', 'b', 'c']. Yours gave {got!r}.\")",
+              "check(items == [\"a\", [\"b\", [\"c\"]]], f\"Your function changed the given list. It is now {items!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.11",
+      "title": "Raise, finally and custom errors",
+      "why": "Good AI code stops early with a clear error, before a bad request costs money.",
+      "concept": {
+        "text": [
+          "You can start an error yourself: `raise ValueError(\"prompt is empty\")`. The function ends there. Use this when the input is wrong and the function cannot do its job.",
+          "You can make your own error type in two lines: `class BadReply(Exception):` and below it `pass`. `pass` means: nothing more here. Now other code can catch exactly this problem with `except BadReply:`.",
+          "`finally` runs at the end in every case: after success, after an error, and even after `return`. Use it to clean up.",
+          "`else` runs only if there was no error in `try`.",
+          "Inside `except`, the word `raise` alone sends the same error on. Do this if you only want to log it.",
+          "An error that nobody catches goes up through all functions and stops the program."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "class BadReply(Exception):",
+          "    pass",
+          "",
+          "def read(reply):",
+          "    if not reply:",
+          "        raise BadReply(\"reply is empty\")",
+          "    return reply.upper()",
+          "",
+          "for reply in [\"ok\", \"\"]:",
+          "    try:",
+          "        print(read(reply))",
+          "    except BadReply as error:",
+          "        print(f\"Problem: {error}\")",
+          "    finally:",
+          "        print(\"checked\")"
+        ],
+        "output": [
+          "OK",
+          "checked",
+          "Problem: reply is empty",
+          "checked"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.11-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "When does the `finally` block run?",
+          "options": [
+            "In every case, with or without an error",
+            "Only when there was an error",
+            "Only when there was no error",
+            "Only when no `except` fits"
+          ],
+          "answer": 0,
+          "hint": "Think of closing a file. When must that happen?",
+          "explain": "`finally` always runs. That is why you use it to clean up."
+        },
+        {
+          "id": "2.11-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def check(age):",
+            "    if age < 0:",
+            "        raise ValueError(\"too low\")",
+            "    return \"fine\"",
+            "",
+            "try:",
+            "    print(check(5))",
+            "    print(check(-1))",
+            "    print(\"end\")",
+            "except ValueError as error:",
+            "    print(error)"
+          ],
+          "answer": [
+            "fine",
+            "too low"
+          ],
+          "hint": "Does the code after the failed call run?",
+          "explain": "The second call raises the error. Python jumps to `except`, so `end` is not printed."
+        },
+        {
+          "id": "2.11-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print empty. It stops with an error. Which change fixes it?",
+          "code": [
+            "class EmptyPrompt(Exception):",
+            "    pass",
+            "",
+            "try:",
+            "    raise EmptyPrompt(\"empty\")",
+            "except ValueError as error:",
+            "    print(error)"
+          ],
+          "options": [
+            "Line 6: `except EmptyPrompt as error:`",
+            "Line 6: `except KeyError as error:`",
+            "Line 5: `return EmptyPrompt(\"empty\")`",
+            "Line 1: `class EmptyPrompt:`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class EmptyPrompt(Exception):",
+            "    pass",
+            "",
+            "try:",
+            "    raise EmptyPrompt(\"empty\")",
+            "except EmptyPrompt as error:",
+            "    print(error)"
+          ],
+          "output": [
+            "empty"
+          ],
+          "error": "EmptyPrompt",
+          "hint": "Which error type is raised? Which type is caught?",
+          "explain": "`except` catches only the type that you name. Name your own error type."
+        },
+        {
+          "id": "2.11-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to start an error.",
+          "code": [
+            "def ask(prompt):",
+            "    if not prompt:",
+            "        ____ ValueError(\"no prompt\")",
+            "    return \"ok\"",
+            "",
+            "try:",
+            "    ask(\"\")",
+            "except ValueError as error:",
+            "    print(error)"
+          ],
+          "answer": "raise",
+          "accept": [],
+          "output": [
+            "no prompt"
+          ],
+          "hint": "It means to lift something up.",
+          "explain": "`raise` starts the error and ends the function."
+        },
+        {
+          "id": "2.11-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def work():",
+            "    try:",
+            "        return \"result\"",
+            "    finally:",
+            "        print(\"clean up\")",
+            "",
+            "print(work())"
+          ],
+          "answer": [
+            "clean up",
+            "result"
+          ],
+          "hint": "`finally` runs even after `return`. When is the result printed?",
+          "explain": "`finally` runs before the function really ends. Then the result is printed outside."
+        },
+        {
+          "id": "2.11-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Why do you make your own error type?",
+          "options": [
+            "Other code can catch exactly this problem",
+            "Your code then runs faster",
+            "Python then repairs the problem",
+            "It hides the error from the user"
+          ],
+          "answer": 0,
+          "hint": "Compare `except BadReply:` with `except Exception:`.",
+          "explain": "With an own type, you can handle this problem in one way and all other errors in another."
+        },
+        {
+          "id": "2.11-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank with the block that runs in every case.",
+          "code": [
+            "try:",
+            "    print(\"work\")",
+            "____:",
+            "    print(\"close\")"
+          ],
+          "answer": "finally",
+          "accept": [],
+          "output": [
+            "work",
+            "close"
+          ],
+          "hint": "The word means: at last.",
+          "explain": "`finally` runs with or without an error."
+        },
+        {
+          "id": "2.11-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print too long. It prints None. Which change fixes it?",
+          "code": [
+            "def check(text):",
+            "    if len(text) > 3:",
+            "        ValueError(\"too long\")",
+            "",
+            "try:",
+            "    print(check(\"hello\"))",
+            "except ValueError as error:",
+            "    print(error)"
+          ],
+          "options": [
+            "Line 3: `raise ValueError(\"too long\")`",
+            "Line 3: `except ValueError(\"too long\")`",
+            "Line 2: `if len(text) < 3:`",
+            "Line 7: `except Exception as error:`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def check(text):",
+            "    if len(text) > 3:",
+            "        raise ValueError(\"too long\")",
+            "",
+            "try:",
+            "    print(check(\"hello\"))",
+            "except ValueError as error:",
+            "    print(error)"
+          ],
+          "output": [
+            "too long"
+          ],
+          "error": null,
+          "hint": "Line 3 makes an error object. Does it start the error?",
+          "explain": "Without `raise`, the error object is made and then forgotten."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Check a request before you pay for the LLM call. Then run a step safely.",
+          "1. Make your own error type `BudgetError`.",
+          "2. Write `check_request(prompt, max_tokens=100)`. If the prompt is empty or only spaces, raise a `ValueError`.",
+          "3. If `max_tokens` is more than 4000, raise a `BudgetError`. If all is fine, give back `{\"prompt\": prompt, \"max_tokens\": max_tokens}`.",
+          "4. Write `run_step(step, log)`. `step` is a function without parameters. Call it and give back its result.",
+          "5. If the step raises a `BudgetError`, give back `\"too expensive\"`. Do not catch other errors.",
+          "6. In every case, also after an error, add the text `\"finished\"` to the list `log`."
+        ],
+        "starter": "",
+        "solution": [
+          "class BudgetError(Exception):",
+          "    pass",
+          "",
+          "def check_request(prompt, max_tokens=100):",
+          "    if not prompt.strip():",
+          "        raise ValueError(\"prompt is empty\")",
+          "    if max_tokens > 4000:",
+          "        raise BudgetError(\"max_tokens is over 4000\")",
+          "    return {\"prompt\": prompt, \"max_tokens\": max_tokens}",
+          "",
+          "def run_step(step, log):",
+          "    try:",
+          "        return step()",
+          "    except BudgetError:",
+          "        return \"too expensive\"",
+          "    finally:",
+          "        log.append(\"finished\")"
+        ],
+        "wrong_solutions": [
+          [
+            "class BudgetError(Exception):",
+            "    pass",
+            "",
+            "def check_request(prompt, max_tokens=100):",
+            "    if not prompt.strip():",
+            "        return ValueError(\"prompt is empty\")",
+            "    if max_tokens > 4000:",
+            "        raise BudgetError(\"max_tokens is over 4000\")",
+            "    return {\"prompt\": prompt, \"max_tokens\": max_tokens}",
+            "",
+            "def run_step(step, log):",
+            "    try:",
+            "        return step()",
+            "    except Exception:",
+            "        return \"too expensive\"",
+            "    finally:",
+            "        log.append(\"finished\")"
+          ],
+          [
+            "class BudgetError(Exception):",
+            "    pass",
+            "",
+            "def check_request(prompt, max_tokens=100):",
+            "    if not prompt.strip():",
+            "        raise ValueError(\"prompt is empty\")",
+            "    if max_tokens > 4000:",
+            "        raise BudgetError(\"max_tokens is over 4000\")",
+            "    return {\"prompt\": prompt, \"max_tokens\": max_tokens}",
+            "",
+            "def run_step(step, log):",
+            "    try:",
+            "        result = step()",
+            "        log.append(\"finished\")",
+            "        return result",
+            "    except BudgetError:",
+            "        return \"too expensive\""
+          ]
+        ],
+        "tests": [
+          {
+            "name": "A good request is given back",
+            "code": [
+              "got = call(\"check_request\", \"Hi\", max_tokens=4000)",
+              "check(got == {\"prompt\": \"Hi\", \"max_tokens\": 4000}, f\"check_request('Hi', max_tokens=4000) should give the dictionary. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "An empty prompt raises ValueError",
+            "code": [
+              "for prompt in (\"\", \"   \"):",
+              "    try:",
+              "        got = var(\"check_request\")(prompt)",
+              "    except ValueError:",
+              "        continue",
+              "    check(False, f\"check_request({prompt!r}) should raise a ValueError. Yours gave back {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Too many tokens raise BudgetError",
+            "code": [
+              "kind = var(\"BudgetError\")",
+              "check(isinstance(kind, type) and issubclass(kind, Exception), \"BudgetError should be your own error type: class BudgetError(Exception).\")",
+              "try:",
+              "    got = var(\"check_request\")(\"Hi\", 4001)",
+              "except kind:",
+              "    got = \"raised\"",
+              "check(got == \"raised\", f\"check_request('Hi', 4001) should raise a BudgetError. Yours gave back {got!r}.\")"
+            ]
+          },
+          {
+            "name": "run_step gives the result or the message",
+            "code": [
+              "kind = var(\"BudgetError\")",
+              "def costly():",
+              "    raise kind(\"x\")",
+              "log = []",
+              "got = [call(\"run_step\", lambda: 42, log), call(\"run_step\", costly, log)]",
+              "check(got == [42, \"too expensive\"], f\"Expected 42 and 'too expensive'. Yours gave {got!r}.\")",
+              "check(log == [\"finished\", \"finished\"], f\"After 2 steps, the log should have 'finished' 2 times. Yours is {log!r}. Use finally.\")"
+            ]
+          },
+          {
+            "name": "run_step does not hide other errors",
+            "code": [
+              "def broken():",
+              "    raise KeyError(\"x\")",
+              "log = []",
+              "try:",
+              "    got = var(\"run_step\")(broken, log)",
+              "except KeyError:",
+              "    got = \"raised\"",
+              "check(got == \"raised\", f\"A KeyError in the step should go on. Yours gave back {got!r}. Catch only BudgetError.\")",
+              "check(log == [\"finished\"], f\"The log should have 'finished' after a KeyError too. Yours is {log!r}. Use finally.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.12",
+      "title": "Inheritance",
+      "why": "Agent libraries give you a base class like Tool. You write your own tool by adding to it.",
+      "concept": {
+        "text": [
+          "A class can build on another class: `class Search(Tool):`. `Tool` is the parent. `Search` is the child. The child gets all methods of the parent.",
+          "If the child has a method with the same name, the child's method is used. This is called overriding.",
+          "If the child has its own `__init__`, the parent's `__init__` does not run by itself. Call it: `super().__init__(\"search\")`. `super()` means the parent.",
+          "`isinstance(obj, Tool)` is `True` for objects of `Tool` and of all its children.",
+          "Use inheritance only when the child really is a kind of the parent: a search tool is a tool. If an object only needs another object, save it as an attribute instead."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "class Tool:",
+          "    def __init__(self, name):",
+          "        self.name = name",
+          "",
+          "    def label(self):",
+          "        return f\"Tool: {self.name}\"",
+          "",
+          "    def run(self, text):",
+          "        return text",
+          "",
+          "class Shout(Tool):",
+          "    def run(self, text):",
+          "        return text.upper()",
+          "",
+          "tool = Shout(\"shout\")",
+          "print(tool.label())",
+          "print(tool.run(\"hi\"))",
+          "print(isinstance(tool, Tool))"
+        ],
+        "output": [
+          "Tool: shout",
+          "HI",
+          "True"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.12-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "The parent and the child both have a method `run`. You call `run` on a child object. Which one runs?",
+          "options": [
+            "The method of the child",
+            "The method of the parent",
+            "Both, the parent first",
+            "Neither, Python gives an error"
+          ],
+          "answer": 0,
+          "hint": "Python looks in the nearest class first.",
+          "explain": "The child's method overrides the parent's. Python looks in the child first."
+        },
+        {
+          "id": "2.12-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "class Bot:",
+            "    def greet(self):",
+            "        return \"Hello\"",
+            "",
+            "    def talk(self):",
+            "        return self.greet() + \"!\"",
+            "",
+            "class HindiBot(Bot):",
+            "    def greet(self):",
+            "        return \"Namaste\"",
+            "",
+            "print(Bot().talk())",
+            "print(HindiBot().talk())"
+          ],
+          "answer": [
+            "Hello!",
+            "Namaste!"
+          ],
+          "hint": "In `talk`, what is `self` for the second object?",
+          "explain": "`self` is the `HindiBot` object. So `self.greet()` uses the child's method."
+        },
+        {
+          "id": "2.12-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print search. It stops with an error. Which change fixes it?",
+          "code": [
+            "class Tool:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "class Search(Tool):",
+            "    def __init__(self, limit):",
+            "        self.limit = limit",
+            "",
+            "print(Search(5).name)"
+          ],
+          "options": [
+            "Line 7: add `super().__init__(\"search\")` below it",
+            "Line 9: `print(Search(\"search\").name)`",
+            "Line 5: `class Search:`",
+            "Line 7: `self.name = limit`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class Tool:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "class Search(Tool):",
+            "    def __init__(self, limit):",
+            "        self.limit = limit",
+            "        super().__init__(\"search\")",
+            "",
+            "print(Search(5).name)"
+          ],
+          "output": [
+            "search"
+          ],
+          "error": "AttributeError",
+          "hint": "Which `__init__` saves the name? Does it run?",
+          "explain": "The child has its own `__init__`, so the parent's does not run by itself. Call it with `super()`."
+        },
+        {
+          "id": "2.12-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to call the method of the parent.",
+          "code": [
+            "class Tool:",
+            "    def info(self):",
+            "        return \"tool\"",
+            "",
+            "class Search(Tool):",
+            "    def info(self):",
+            "        return \"search \" + ____().info()",
+            "",
+            "print(Search().info())"
+          ],
+          "answer": "super",
+          "accept": [],
+          "output": [
+            "search tool"
+          ],
+          "hint": "It is a short word that also means great.",
+          "explain": "`super()` gives you the methods of the parent."
+        },
+        {
+          "id": "2.12-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "class Tool:",
+            "    pass",
+            "",
+            "class Search(Tool):",
+            "    pass",
+            "",
+            "print(isinstance(Search(), Tool))",
+            "print(isinstance(Tool(), Search))"
+          ],
+          "answer": [
+            "True",
+            "False"
+          ],
+          "hint": "Every search tool is a tool. Is every tool a search tool?",
+          "explain": "A child object also counts as the parent type. The other way round is not true."
+        },
+        {
+          "id": "2.12-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which pair fits inheritance best?",
+          "options": [
+            "`EmailTool` is a kind of `Tool`",
+            "`Chat` has a list of messages",
+            "`Lead` has a phone number",
+            "`Report` uses a date"
+          ],
+          "answer": 0,
+          "hint": "Look for: is a kind of.",
+          "explain": "A child must be a kind of the parent. For has or uses, save the other thing as an attribute."
+        },
+        {
+          "id": "2.12-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so Search builds on Tool.",
+          "code": [
+            "class Tool:",
+            "    def label(self):",
+            "        return \"I am a tool\"",
+            "",
+            "class Search(____):",
+            "    pass",
+            "",
+            "print(Search().label())"
+          ],
+          "answer": "Tool",
+          "accept": [],
+          "output": [
+            "I am a tool"
+          ],
+          "hint": "Which class has the method `label`?",
+          "explain": "The parent goes in brackets after the class name."
+        },
+        {
+          "id": "2.12-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 2. It prints the text. Which change fixes it?",
+          "code": [
+            "class Tool:",
+            "    def run(self, text):",
+            "        return text",
+            "",
+            "class Counter(Tool):",
+            "    def Run(self, text):",
+            "        return len(text.split())",
+            "",
+            "print(Counter().run(\"hello there\"))"
+          ],
+          "options": [
+            "Line 6: `def run(self, text):`",
+            "Line 5: `class Counter:`",
+            "Line 7: `return text.split()`",
+            "Line 9: `print(Tool().run(\"hello there\"))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class Tool:",
+            "    def run(self, text):",
+            "        return text",
+            "",
+            "class Counter(Tool):",
+            "    def run(self, text):",
+            "        return len(text.split())",
+            "",
+            "print(Counter().run(\"hello there\"))"
+          ],
+          "output": [
+            "2"
+          ],
+          "error": null,
+          "hint": "Do the two methods have exactly the same name?",
+          "explain": "`Run` and `run` are different names. So the parent's method was used."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Build small text tools for an agent. All of them share one parent.",
+          "1. Write the class `Tool`. `Tool(name)` saves `name`. The method `describe()` gives back `Tool: ` and the name. The method `run(text)` gives back the text unchanged.",
+          "2. Write `WordCounter`, a child of `Tool`. You make it without arguments: `WordCounter()`. Its name is `\"counter\"`. Its `run(text)` gives back the number of words.",
+          "3. Write `Shortener`, a child of `Tool`. `Shortener(5)` saves the number in `limit`. Its name is `\"shortener\"`. Its `run(text)` gives back the first `limit` characters.",
+          "4. Do not write `describe` again in the children.",
+          "5. Write `run_all(tools, text)`. It runs every tool on the text and gives back a dictionary: tool name and result."
+        ],
+        "starter": "",
+        "solution": [
+          "class Tool:",
+          "    def __init__(self, name):",
+          "        self.name = name",
+          "",
+          "    def describe(self):",
+          "        return f\"Tool: {self.name}\"",
+          "",
+          "    def run(self, text):",
+          "        return text",
+          "",
+          "class WordCounter(Tool):",
+          "    def __init__(self):",
+          "        super().__init__(\"counter\")",
+          "",
+          "    def run(self, text):",
+          "        return len(text.split())",
+          "",
+          "class Shortener(Tool):",
+          "    def __init__(self, limit):",
+          "        super().__init__(\"shortener\")",
+          "        self.limit = limit",
+          "",
+          "    def run(self, text):",
+          "        return text[:self.limit]",
+          "",
+          "def run_all(tools, text):",
+          "    results = {}",
+          "    for tool in tools:",
+          "        results[tool.name] = tool.run(text)",
+          "    return results"
+        ],
+        "wrong_solutions": [
+          [
+            "class Tool:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "    def describe(self):",
+            "        return f\"Tool: {self.name}\"",
+            "",
+            "    def run(self, text):",
+            "        return text",
+            "",
+            "class WordCounter(Tool):",
+            "    def run(self, text):",
+            "        return len(text.split())",
+            "",
+            "class Shortener(Tool):",
+            "    def __init__(self, limit):",
+            "        self.limit = limit",
+            "",
+            "    def run(self, text):",
+            "        return text[:self.limit]",
+            "",
+            "def run_all(tools, text):",
+            "    results = {}",
+            "    for tool in tools:",
+            "        results[tool.name] = tool.run(text)",
+            "    return results"
+          ],
+          [
+            "class Tool:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "    def describe(self):",
+            "        return f\"Tool: {self.name}\"",
+            "",
+            "    def run(self, text):",
+            "        return text",
+            "",
+            "class WordCounter:",
+            "    def __init__(self):",
+            "        self.name = \"counter\"",
+            "",
+            "    def run(self, text):",
+            "        return len(text)",
+            "",
+            "class Shortener(Tool):",
+            "    def __init__(self, limit):",
+            "        super().__init__(\"shortener\")",
+            "        self.limit = limit",
+            "",
+            "    def run(self, text):",
+            "        return text[:self.limit]",
+            "",
+            "def run_all(tools, text):",
+            "    results = {}",
+            "    for tool in tools:",
+            "        results[tool.name] = tool.run(text)",
+            "    return results"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "Tool works alone",
+            "code": [
+              "tool = call(\"Tool\", \"echo\")",
+              "got = (tool.name, tool.describe(), tool.run(\"Hi\"))",
+              "check(got == (\"echo\", \"Tool: echo\", \"Hi\"), f\"For Tool('echo'), expected 'echo', 'Tool: echo' and 'Hi'. Yours gave {got}.\")"
+            ]
+          },
+          {
+            "name": "WordCounter counts words",
+            "code": [
+              "tool = call(\"WordCounter\")",
+              "got = tool.run(\"book a slot today\")",
+              "check(got == 4, f\"WordCounter().run('book a slot today') should give 4. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Shortener cuts the text",
+            "code": [
+              "tool = call(\"Shortener\", 5)",
+              "got = (tool.limit, tool.run(\"hello there\"))",
+              "check(got == (5, \"hello\"), f\"Shortener(5) should have limit 5 and give 'hello'. Yours gave {got}.\")"
+            ]
+          },
+          {
+            "name": "The children use the parent",
+            "code": [
+              "parent = var(\"Tool\")",
+              "for kind, args, name in ((\"WordCounter\", (), \"counter\"), (\"Shortener\", (3,), \"shortener\")):",
+              "    tool = call(kind, *args)",
+              "    check(isinstance(tool, parent), f\"{kind} should be a child of Tool: class {kind}(Tool).\")",
+              "    got = tool.describe()",
+              "    check(got == f\"Tool: {name}\", f\"{kind} should describe itself as 'Tool: {name}'. Yours gave {got!r}.\")",
+              "    check(\"describe\" not in vars(var(kind)), f\"Do not write describe again in {kind}. It comes from Tool.\")"
+            ]
+          },
+          {
+            "name": "run_all uses every tool",
+            "code": [
+              "tools = [call(\"WordCounter\"), call(\"Shortener\", 3), call(\"Tool\", \"echo\")]",
+              "got = call(\"run_all\", tools, \"hi all\")",
+              "wanted = {\"counter\": 2, \"shortener\": \"hi \", \"echo\": \"hi all\"}",
+              "check(got == wanted, f\"Expected {wanted}. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.13",
+      "title": "Special methods and properties",
+      "why": "Library objects work with len(), print() and ==. Special methods make your own classes do the same.",
+      "concept": {
+        "text": [
+          "Names with two underscores on each side are special methods. You write them, and Python calls them for you.",
+          "`__len__` runs for `len(chat)`. `__eq__` runs for `a == b`.",
+          "`__str__` runs for `print(chat)` and f-strings. It is text for users. `__repr__` is text for developers. You see it when an object is inside a list.",
+          "Without `__eq__`, two objects are equal only if they are the same object. In `__eq__`, first check the type of the other value with `isinstance`.",
+          "Write `@property` on the line above a method. Then you read it like data, without brackets: `chat.last`. Python works out the value each time, so it is never old. Use it for values that come from other data."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "class Chat:",
+          "    def __init__(self, messages):",
+          "        self.messages = messages",
+          "",
+          "    def __len__(self):",
+          "        return len(self.messages)",
+          "",
+          "    def __str__(self):",
+          "        return f\"Chat with {len(self)} messages\"",
+          "",
+          "    @property",
+          "    def last(self):",
+          "        return self.messages[-1]",
+          "",
+          "chat = Chat([\"Hi\", \"Price?\"])",
+          "print(len(chat))",
+          "print(chat)",
+          "print(chat.last)"
+        ],
+        "output": [
+          "2",
+          "Chat with 2 messages",
+          "Price?"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.13-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "`words` is a method with `@property` above it. How do you read it?",
+          "options": [
+            "`chat.words`",
+            "`chat.words()`",
+            "`words(chat)`",
+            "`chat[\"words\"]`"
+          ],
+          "answer": 0,
+          "hint": "A property looks like data, not like a call.",
+          "explain": "With `@property`, you read the value without brackets."
+        },
+        {
+          "id": "2.13-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "class Lead:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "    def __str__(self):",
+            "        return f\"Lead {self.name}\"",
+            "",
+            "    def __repr__(self):",
+            "        return f\"Lead({self.name!r})\"",
+            "",
+            "lead = Lead(\"Asha\")",
+            "print(lead)",
+            "print([lead])"
+          ],
+          "answer": [
+            "Lead Asha",
+            "[Lead('Asha')]"
+          ],
+          "hint": "Which method is used inside a list? `!r` adds quotes to text.",
+          "explain": "`print` uses `__str__`. Inside a list, Python uses `__repr__`."
+        },
+        {
+          "id": "2.13-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 2. It stops with an error. Which change fixes it?",
+          "code": [
+            "class Chat:",
+            "    def __init__(self):",
+            "        self.messages = [\"a\", \"b\"]",
+            "",
+            "    def len(self):",
+            "        return len(self.messages)",
+            "",
+            "print(len(Chat()))"
+          ],
+          "options": [
+            "Line 5: `def __len__(self):`",
+            "Line 5: `def _len(self):`",
+            "Line 6: `return self.messages`",
+            "Line 5: `def length(self):`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class Chat:",
+            "    def __init__(self):",
+            "        self.messages = [\"a\", \"b\"]",
+            "",
+            "    def __len__(self):",
+            "        return len(self.messages)",
+            "",
+            "print(len(Chat()))"
+          ],
+          "output": [
+            "2"
+          ],
+          "error": "TypeError",
+          "hint": "Which name does Python look for when you use `len()`?",
+          "explain": "`len(chat)` calls the special method `__len__`, with two underscores on each side."
+        },
+        {
+          "id": "2.13-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank so the method reads like data.",
+          "code": [
+            "class Cart:",
+            "    def __init__(self, prices):",
+            "        self.prices = prices",
+            "",
+            "    @____",
+            "    def total(self):",
+            "        return sum(self.prices)",
+            "",
+            "print(Cart([5, 7]).total)"
+          ],
+          "answer": "property",
+          "accept": [],
+          "output": [
+            "12"
+          ],
+          "hint": "It is the word for something that belongs to an object.",
+          "explain": "`@property` lets you write `cart.total` without brackets."
+        },
+        {
+          "id": "2.13-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "class A:",
+            "    def __init__(self, n):",
+            "        self.n = n",
+            "",
+            "class B:",
+            "    def __init__(self, n):",
+            "        self.n = n",
+            "",
+            "    def __eq__(self, other):",
+            "        return isinstance(other, B) and self.n == other.n",
+            "",
+            "print(A(1) == A(1))",
+            "print(B(1) == B(1))",
+            "print(B(1) == 1)"
+          ],
+          "answer": [
+            "False",
+            "True",
+            "False"
+          ],
+          "hint": "`A` has no `__eq__`. What does Python compare then?",
+          "explain": "Without `__eq__`, two different objects are not equal. `B` compares the number, but only for other `B` objects."
+        },
+        {
+          "id": "2.13-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which special method runs for `print(chat)`?",
+          "options": [
+            "`__str__`",
+            "`__len__`",
+            "`__eq__`",
+            "`__init__`"
+          ],
+          "answer": 0,
+          "hint": "`print` needs text.",
+          "explain": "`__str__` gives the text for users."
+        },
+        {
+          "id": "2.13-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so == compares the names.",
+          "code": [
+            "class Tag:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "    def ____(self, other):",
+            "        return self.name == other.name",
+            "",
+            "print(Tag(\"vip\") == Tag(\"vip\"))"
+          ],
+          "answer": "__eq__",
+          "accept": [],
+          "output": [
+            "True"
+          ],
+          "hint": "It is short for equal, with two underscores on each side.",
+          "explain": "`a == b` calls `__eq__`."
+        },
+        {
+          "id": "2.13-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 10. It stops with an error. Which change fixes it?",
+          "code": [
+            "class Usage:",
+            "    def __init__(self, tokens):",
+            "        self.tokens = tokens",
+            "",
+            "    @property",
+            "    def cost(self):",
+            "        return self.tokens * 2",
+            "",
+            "print(Usage(5).cost())"
+          ],
+          "options": [
+            "Line 9: `print(Usage(5).cost)`",
+            "Line 9: `print(Usage.cost(5))`",
+            "Line 7: `return self.tokens() * 2`",
+            "Line 6: `def cost():`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class Usage:",
+            "    def __init__(self, tokens):",
+            "        self.tokens = tokens",
+            "",
+            "    @property",
+            "    def cost(self):",
+            "        return self.tokens * 2",
+            "",
+            "print(Usage(5).cost)"
+          ],
+          "output": [
+            "10"
+          ],
+          "error": "TypeError",
+          "hint": "`cost` is a property. Does it need brackets?",
+          "explain": "`cost` already gives the number 10. The brackets then try to call a number."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write a chat history that works like a normal Python object.",
+          "1. Write the class `Chat`. `Chat()` starts with an empty list called `messages`.",
+          "2. The method `add(role, text)` adds a dictionary with the keys `\"role\"` and `\"text\"`.",
+          "3. `len(chat)` gives the number of messages.",
+          "4. `print(chat)` shows `Chat: 2 messages`. For exactly 1 message it shows `Chat: 1 message`.",
+          "5. `chat.last` is a property. It gives the text of the last message, or `None` if there are no messages.",
+          "6. Two chats are equal if their messages are equal. A chat is never equal to a value of another type."
+        ],
+        "starter": "",
+        "solution": [
+          "class Chat:",
+          "    def __init__(self):",
+          "        self.messages = []",
+          "",
+          "    def add(self, role, text):",
+          "        self.messages.append({\"role\": role, \"text\": text})",
+          "",
+          "    def __len__(self):",
+          "        return len(self.messages)",
+          "",
+          "    def __str__(self):",
+          "        word = \"message\" if len(self) == 1 else \"messages\"",
+          "        return f\"Chat: {len(self)} {word}\"",
+          "",
+          "    def __eq__(self, other):",
+          "        return isinstance(other, Chat) and self.messages == other.messages",
+          "",
+          "    @property",
+          "    def last(self):",
+          "        if not self.messages:",
+          "            return None",
+          "        return self.messages[-1][\"text\"]"
+        ],
+        "wrong_solutions": [
+          [
+            "class Chat:",
+            "    def __init__(self):",
+            "        self.messages = []",
+            "",
+            "    def add(self, role, text):",
+            "        self.messages.append({\"role\": role, \"text\": text})",
+            "",
+            "    def __len__(self):",
+            "        return len(self.messages)",
+            "",
+            "    def __str__(self):",
+            "        return f\"Chat: {len(self)} messages\"",
+            "",
+            "    def __eq__(self, other):",
+            "        return self.messages == other.messages",
+            "",
+            "    def last(self):",
+            "        return self.messages[-1][\"text\"]"
+          ],
+          [
+            "class Chat:",
+            "    def __init__(self):",
+            "        self.messages = []",
+            "        self.last = None",
+            "",
+            "    def add(self, role, text):",
+            "        self.messages.append({\"role\": role, \"text\": text})",
+            "        self.last = text",
+            "",
+            "    def __len__(self):",
+            "        return len(self.messages)",
+            "",
+            "    def __str__(self):",
+            "        word = \"message\" if len(self) == 1 else \"messages\"",
+            "        return f\"Chat: {len(self)} {word}\""
+          ]
+        ],
+        "tests": [
+          {
+            "name": "add and len work together",
+            "code": [
+              "chat = call(\"Chat\")",
+              "check(len(chat) == 0, f\"A new chat should have len 0. Yours has {len(chat)}.\")",
+              "chat.add(\"user\", \"Hi\")",
+              "chat.add(\"assistant\", \"Hello\")",
+              "check(len(chat) == 2, f\"After 2 messages, len should be 2. Yours is {len(chat)}.\")",
+              "check(chat.messages[0] == {\"role\": \"user\", \"text\": \"Hi\"}, f\"The first message should be a dictionary with role and text. Yours is {chat.messages[0]!r}.\")"
+            ]
+          },
+          {
+            "name": "print shows a short text",
+            "code": [
+              "chat = call(\"Chat\")",
+              "seen = [str(chat)]",
+              "for text in (\"a\", \"b\"):",
+              "    chat.add(\"user\", text)",
+              "    seen.append(str(chat))",
+              "wanted = [\"Chat: 0 messages\", \"Chat: 1 message\", \"Chat: 2 messages\"]",
+              "check(seen == wanted, f\"With 0, 1 and 2 messages, expected {wanted}. Yours gave {seen}. Use __str__.\")"
+            ]
+          },
+          {
+            "name": "last is a property",
+            "code": [
+              "kind = var(\"Chat\")",
+              "check(isinstance(vars(kind).get(\"last\"), property), \"last should be a method with @property above it.\")",
+              "chat = call(\"Chat\")",
+              "chat.add(\"user\", \"Hi\")",
+              "chat.add(\"assistant\", \"Hello\")",
+              "check(chat.last == \"Hello\", f\"chat.last should be 'Hello'. Yours is {chat.last!r}.\")"
+            ]
+          },
+          {
+            "name": "last is None for an empty chat",
+            "code": [
+              "got = call(\"Chat\").last",
+              "check(got is None, f\"For an empty chat, last should be None. Yours is {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Equal chats are equal",
+            "code": [
+              "a, b, c = call(\"Chat\"), call(\"Chat\"), call(\"Chat\")",
+              "a.add(\"user\", \"Hi\")",
+              "b.add(\"user\", \"Hi\")",
+              "c.add(\"user\", \"Bye\")",
+              "check(a == b, \"Two chats with the same messages should be equal. Use __eq__.\")",
+              "check(not a == c, \"Two chats with different messages should not be equal.\")",
+              "check(not a == \"Hi\", \"A chat should not be equal to text. Check the type with isinstance().\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.14",
+      "title": "Dataclasses and enums",
+      "why": "Agents pass structured data between steps. Pydantic models, used for LLM output, look almost the same.",
+      "concept": {
+        "text": [
+          "A dataclass writes `__init__`, `__repr__` and `__eq__` for you. Load it: `from dataclasses import dataclass, field`. Write `@dataclass` above the class and list the fields with their types: `name: str`. Fields with a default come last.",
+          "For a list, write `tags: list[str] = field(default_factory=list)`. Then each object gets its own list.",
+          "Types are not checked here either.",
+          "An enum is a fixed set of names: `class Status(Enum):` with lines like `NEW = \"new\"`. A spelling mistake gives an error at once, not a silent bug.",
+          "`Status.NEW.value` is `\"new\"`. `Status(\"new\")` turns text into the enum. For unknown text, it raises a `ValueError`.",
+          "`Status.NEW` is not equal to the text `\"new\"`."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "from dataclasses import dataclass, field",
+          "from enum import Enum",
+          "",
+          "class Status(Enum):",
+          "    NEW = \"new\"",
+          "    WON = \"won\"",
+          "",
+          "@dataclass",
+          "class Lead:",
+          "    name: str",
+          "    status: Status = Status.NEW",
+          "    tags: list[str] = field(default_factory=list)",
+          "",
+          "lead = Lead(\"Asha\")",
+          "lead.tags.append(\"vip\")",
+          "print(lead.name, lead.status.value, lead.tags)",
+          "print(Lead(\"Asha\") == Lead(\"Asha\"))",
+          "print(Status(\"won\") == Status.WON)"
+        ],
+        "output": [
+          "Asha new ['vip']",
+          "True",
+          "True"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.14-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `@dataclass` write for you?",
+          "options": [
+            "`__init__`, `__repr__` and `__eq__`",
+            "A check of all types",
+            "A database table",
+            "A copy of every object"
+          ],
+          "answer": 0,
+          "hint": "Which methods did you write by hand in the last lessons?",
+          "explain": "It writes the usual methods from your list of fields. It does not check types."
+        },
+        {
+          "id": "2.14-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from dataclasses import dataclass",
+            "",
+            "@dataclass",
+            "class Doc:",
+            "    title: str",
+            "    pages: int = 1",
+            "",
+            "print(Doc(\"FAQ\"))",
+            "print(Doc(\"FAQ\") == Doc(\"FAQ\", 1))"
+          ],
+          "answer": [
+            "Doc(title='FAQ', pages=1)",
+            "True"
+          ],
+          "hint": "The dataclass shows all fields with their names. The second line compares the fields.",
+          "explain": "`__repr__` shows each field. `__eq__` compares all fields, and both have 1 page."
+        },
+        {
+          "id": "2.14-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print []. It stops with an error. Which change fixes it?",
+          "code": [
+            "from dataclasses import dataclass, field",
+            "",
+            "@dataclass",
+            "class Lead:",
+            "    name: str",
+            "    tags: list[str] = []",
+            "",
+            "print(Lead(\"Asha\").tags)"
+          ],
+          "options": [
+            "Line 6: `tags: list[str] = field(default_factory=list)`",
+            "Line 6: `tags: list[str] = list`",
+            "Line 6: `tags = list[str]`",
+            "Line 3: `@dataclass(list)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from dataclasses import dataclass, field",
+            "",
+            "@dataclass",
+            "class Lead:",
+            "    name: str",
+            "    tags: list[str] = field(default_factory=list)",
+            "",
+            "print(Lead(\"Asha\").tags)"
+          ],
+          "output": [
+            "[]"
+          ],
+          "error": "ValueError",
+          "hint": "All objects would share one list. How does each object get a new one?",
+          "explain": "`default_factory=list` makes a new list for every object."
+        },
+        {
+          "id": "2.14-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to get the text of the enum member.",
+          "code": [
+            "from enum import Enum",
+            "",
+            "class Status(Enum):",
+            "    OPEN = \"open\"",
+            "    DONE = \"done\"",
+            "",
+            "print(Status.DONE.____)"
+          ],
+          "answer": "value",
+          "accept": [],
+          "output": [
+            "done"
+          ],
+          "hint": "You want what stands to the right of the equals sign.",
+          "explain": "`.value` gives the saved value of the member."
+        },
+        {
+          "id": "2.14-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from enum import Enum",
+            "",
+            "class Route(Enum):",
+            "    SALES = \"sales\"",
+            "    HELP = \"help\"",
+            "",
+            "print(Route(\"help\") == Route.HELP)",
+            "print(Route.HELP == \"help\")",
+            "for route in Route:",
+            "    print(route.value)"
+          ],
+          "answer": [
+            "True",
+            "False",
+            "sales",
+            "help"
+          ],
+          "hint": "An enum member and a text are different things. A loop goes through all members.",
+          "explain": "`Route(\"help\")` finds the member. The member itself is not equal to its text."
+        },
+        {
+          "id": "2.14-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Why is `Status.WON` safer than the text `\"won\"`?",
+          "options": [
+            "A spelling mistake gives an error at once",
+            "It uses less memory in lists",
+            "It can change its value later",
+            "It works without an import"
+          ],
+          "answer": 0,
+          "hint": "What happens with `status == \"wno\"`?",
+          "explain": "`Status.WNO` gives an error. The text `\"wno\"` is only false, and you do not see the bug."
+        },
+        {
+          "id": "2.14-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to turn the class into a dataclass.",
+          "code": [
+            "from dataclasses import dataclass",
+            "",
+            "@____",
+            "class Point:",
+            "    x: int",
+            "    y: int",
+            "",
+            "print(Point(1, 2))"
+          ],
+          "answer": "dataclass",
+          "accept": [],
+          "output": [
+            "Point(x=1, y=2)"
+          ],
+          "hint": "Look at the import line.",
+          "explain": "`@dataclass` above the class writes the methods for you."
+        },
+        {
+          "id": "2.14-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print Lead(name='Asha', score=5). It stops with an error. Which change fixes it?",
+          "code": [
+            "from dataclasses import dataclass",
+            "",
+            "@dataclass",
+            "class Lead:",
+            "    score: int = 0",
+            "    name: str",
+            "",
+            "print(Lead(name=\"Asha\", score=5))"
+          ],
+          "options": [
+            "Put `name: str` above `score: int = 0`",
+            "Line 6: `name = str`",
+            "Line 5: `score: int == 0`",
+            "Line 3: `@dataclass()`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from dataclasses import dataclass",
+            "",
+            "@dataclass",
+            "class Lead:",
+            "    name: str",
+            "    score: int = 0",
+            "",
+            "print(Lead(name=\"Asha\", score=5))"
+          ],
+          "output": [
+            "Lead(name='Asha', score=5)"
+          ],
+          "error": "TypeError",
+          "hint": "It is the same rule as for function parameters.",
+          "explain": "Fields without a default must come before fields with a default."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Model the leads of a small sales pipeline.",
+          "1. Make the enum `Status` with three members: `NEW` is `\"new\"`, `WON` is `\"won\"` and `LOST` is `\"lost\"`.",
+          "2. Make the dataclass `Lead` with these fields in this order: `name` (text), `score` (whole number, default 0), `status` (a `Status`, default `Status.NEW`) and `tags` (a list of texts, empty by default).",
+          "3. Write `read_status(text)`. It gives back the right `Status`. Outside spaces and capital letters must not matter. For unknown text, it gives back `Status.NEW`.",
+          "4. Write `win_rate(leads)`. It gives back the share of leads with `Status.WON`, rounded to 2 decimal places. For an empty list, it gives back `0`."
+        ],
+        "starter": "",
+        "solution": [
+          "from dataclasses import dataclass, field",
+          "from enum import Enum",
+          "",
+          "class Status(Enum):",
+          "    NEW = \"new\"",
+          "    WON = \"won\"",
+          "    LOST = \"lost\"",
+          "",
+          "@dataclass",
+          "class Lead:",
+          "    name: str",
+          "    score: int = 0",
+          "    status: Status = Status.NEW",
+          "    tags: list[str] = field(default_factory=list)",
+          "",
+          "def read_status(text):",
+          "    try:",
+          "        return Status(text.strip().lower())",
+          "    except ValueError:",
+          "        return Status.NEW",
+          "",
+          "def win_rate(leads):",
+          "    if not leads:",
+          "        return 0",
+          "    won = 0",
+          "    for lead in leads:",
+          "        if lead.status == Status.WON:",
+          "            won += 1",
+          "    return round(won / len(leads), 2)"
+        ],
+        "wrong_solutions": [
+          [
+            "from dataclasses import dataclass, field",
+            "from enum import Enum",
+            "",
+            "class Status(Enum):",
+            "    NEW = \"new\"",
+            "    WON = \"won\"",
+            "    LOST = \"lost\"",
+            "",
+            "@dataclass",
+            "class Lead:",
+            "    name: str",
+            "    score: int = 0",
+            "    status: Status = Status.NEW",
+            "    tags: list[str] = field(default_factory=list)",
+            "",
+            "def read_status(text):",
+            "    return Status(text)",
+            "",
+            "def win_rate(leads):",
+            "    if not leads:",
+            "        return 0",
+            "    won = 0",
+            "    for lead in leads:",
+            "        if lead.status == \"won\":",
+            "            won += 1",
+            "    return round(won / len(leads), 2)"
+          ],
+          [
+            "from enum import Enum",
+            "",
+            "class Status(Enum):",
+            "    NEW = \"new\"",
+            "    WON = \"won\"",
+            "    LOST = \"lost\"",
+            "",
+            "class Lead:",
+            "    def __init__(self, name, score=0, status=Status.NEW, tags=[]):",
+            "        self.name = name",
+            "        self.score = score",
+            "        self.status = status",
+            "        self.tags = tags",
+            "",
+            "def read_status(text):",
+            "    for status in Status:",
+            "        if status.value == text.strip().lower():",
+            "            return status",
+            "",
+            "def win_rate(leads):",
+            "    won = 0",
+            "    for lead in leads:",
+            "        if lead.status == Status.WON:",
+            "            won += 1",
+            "    return won / len(leads)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "Status has three members",
+            "code": [
+              "kind = var(\"Status\")",
+              "got = {name: getattr(getattr(kind, name, None), \"value\", None) for name in (\"NEW\", \"WON\", \"LOST\")}",
+              "check(got == {\"NEW\": \"new\", \"WON\": \"won\", \"LOST\": \"lost\"}, f\"Status should have NEW, WON and LOST with the texts new, won and lost. Yours: {got}.\")"
+            ]
+          },
+          {
+            "name": "Lead is a dataclass with defaults",
+            "code": [
+              "from dataclasses import is_dataclass",
+              "check(is_dataclass(var(\"Lead\")), \"Write @dataclass above the class Lead.\")",
+              "lead = call(\"Lead\", \"Asha\")",
+              "got = (lead.name, lead.score, lead.status, lead.tags)",
+              "check(got == (\"Asha\", 0, var(\"Status\").NEW, []), f\"Lead('Asha') should have score 0, Status.NEW and an empty list. Yours: {got}.\")"
+            ]
+          },
+          {
+            "name": "Leads do not share tags",
+            "code": [
+              "a, b = call(\"Lead\", \"Asha\"), call(\"Lead\", \"Ravi\")",
+              "a.tags.append(\"vip\")",
+              "check(b.tags == [], f\"A tag on one lead must not show on another. Yours shows {b.tags!r}. Use field(default_factory=list).\")"
+            ]
+          },
+          {
+            "name": "read_status is safe",
+            "code": [
+              "status = var(\"Status\")",
+              "for text, wanted in ((\"won\", status.WON), (\"  Lost \", status.LOST), (\"NEW\", status.NEW), (\"maybe\", status.NEW)):",
+              "    got = call(\"read_status\", text)",
+              "    check(got == wanted, f\"read_status({text!r}) should give {wanted}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "win_rate is right",
+            "code": [
+              "status = var(\"Status\")",
+              "leads = [call(\"Lead\", \"a\", 1, status.WON), call(\"Lead\", \"b\", 1, status.LOST), call(\"Lead\", \"c\")]",
+              "got = call(\"win_rate\", leads)",
+              "check(got == 0.33, f\"With 1 of 3 leads won, expected 0.33. Yours gave {got!r}. Compare with Status.WON.\")",
+              "got = call(\"win_rate\", [])",
+              "check(got == 0, f\"win_rate([]) should give 0. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.15",
+      "title": "Iterators and generators",
+      "why": "LLM replies stream in small pieces. A generator gives you each piece as soon as it is ready.",
+      "concept": {
+        "text": [
+          "A function with `yield` is a generator. `yield` gives one value and pauses. The function goes on from there when the next value is needed.",
+          "Calling it runs no code yet. You get a generator object. A `for` loop, `list()` or `next()` then takes the values.",
+          "`next(gen)` takes one value. When nothing is left, it raises `StopIteration`. A `for` loop handles this for you.",
+          "You can use a generator only once. After the end it is empty.",
+          "It keeps only one value in memory, not the full list. So it can read a huge file, or run without an end.",
+          "An iterator is any object that works with `next()`. Generators are the easy way to make one. `iter([1, 2])` makes one from a list."
+        ],
+        "make": "This is like an iterator module. It sends out one item at a time."
+      },
+      "example": {
+        "code": [
+          "def stream(text):",
+          "    print(\"start\")",
+          "    for word in text.split():",
+          "        yield word",
+          "",
+          "words = stream(\"Hi there Asha\")",
+          "print(\"made\")",
+          "print(next(words))",
+          "for word in words:",
+          "    print(word)",
+          "print(list(words))"
+        ],
+        "output": [
+          "made",
+          "start",
+          "Hi",
+          "there",
+          "Asha",
+          "[]"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.15-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `yield` do?",
+          "options": [
+            "It gives one value and pauses the function",
+            "It gives one value and ends the function",
+            "It collects all values in a list",
+            "It prints the value on the screen"
+          ],
+          "answer": 0,
+          "hint": "Compare it with `return`.",
+          "explain": "After `yield`, the function waits. It goes on from the same place for the next value."
+        },
+        {
+          "id": "2.15-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def numbers():",
+            "    yield 1",
+            "    yield 2",
+            "",
+            "gen = numbers()",
+            "print(sum(gen))",
+            "print(sum(gen))"
+          ],
+          "answer": [
+            "3",
+            "0"
+          ],
+          "hint": "How often can you use one generator?",
+          "explain": "The first `sum` takes all values. After that, the generator is empty."
+        },
+        {
+          "id": "2.15-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print [2, 4]. It prints 2. Which change fixes it?",
+          "code": [
+            "def double(items):",
+            "    for item in items:",
+            "        return item * 2",
+            "",
+            "result = double([1, 2])",
+            "print(result)"
+          ],
+          "options": [
+            "Line 3: `yield item * 2`, and line 6: `print(list(result))`",
+            "Line 3: `print(item * 2)`",
+            "Line 6: `print(list(result))`",
+            "Line 3: `yield items * 2`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def double(items):",
+            "    for item in items:",
+            "        yield item * 2",
+            "",
+            "result = double([1, 2])",
+            "print(list(result))"
+          ],
+          "output": [
+            "[2, 4]"
+          ],
+          "error": null,
+          "hint": "`return` ends the function at the first item. What does not end it?",
+          "explain": "`yield` gives every item. `list()` then collects them."
+        },
+        {
+          "id": "2.15-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to take one value from the generator.",
+          "code": [
+            "def letters():",
+            "    yield \"a\"",
+            "    yield \"b\"",
+            "",
+            "gen = letters()",
+            "____(gen)",
+            "print(next(gen))"
+          ],
+          "answer": "next",
+          "accept": [],
+          "output": [
+            "b"
+          ],
+          "hint": "You use the same word in the line below.",
+          "explain": "Each `next()` takes one value. The first one took `a`."
+        },
+        {
+          "id": "2.15-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def ids():",
+            "    n = 1",
+            "    while True:",
+            "        yield f\"m{n}\"",
+            "        n += 1",
+            "",
+            "gen = ids()",
+            "print(next(gen))",
+            "print(next(gen))",
+            "print(next(ids()))"
+          ],
+          "answer": [
+            "m1",
+            "m2",
+            "m1"
+          ],
+          "hint": "The loop has no end, but it waits after each value. Does the last line use the same generator?",
+          "explain": "`gen` goes on from m1 to m2. The last line makes a new generator, so it starts again."
+        },
+        {
+          "id": "2.15-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "A log file has 10 million lines. Why do you read it with a generator?",
+          "options": [
+            "Only one line is in memory at a time",
+            "The file gets smaller on the disk",
+            "All lines are read at the same time",
+            "The lines are sorted for you"
+          ],
+          "answer": 0,
+          "hint": "How much must fit in memory with a list?",
+          "explain": "A list holds all lines. A generator holds only the one you work on."
+        },
+        {
+          "id": "2.15-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to give each word one by one.",
+          "code": [
+            "def words(text):",
+            "    for word in text.split():",
+            "        ____ word",
+            "",
+            "for word in words(\"a b\"):",
+            "    print(word)"
+          ],
+          "answer": "yield",
+          "accept": [],
+          "output": [
+            "a",
+            "b"
+          ],
+          "hint": "It is not `return`, because the function must go on.",
+          "explain": "`yield` gives the word and waits for the next step."
+        },
+        {
+          "id": "2.15-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print a and then b. It prints two generator objects. Which change fixes it?",
+          "code": [
+            "def letters():",
+            "    yield \"a\"",
+            "    yield \"b\"",
+            "",
+            "print(letters())",
+            "print(letters())"
+          ],
+          "options": [
+            "Make `gen = letters()` once, and print `next(gen)` two times",
+            "Print `next(letters())` two times",
+            "Lines 2 and 3: use `return`",
+            "Print `list(letters())` two times"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def letters():",
+            "    yield \"a\"",
+            "    yield \"b\"",
+            "",
+            "gen = letters()",
+            "print(next(gen))",
+            "print(next(gen))"
+          ],
+          "output": [
+            "a",
+            "b"
+          ],
+          "error": null,
+          "hint": "Each call of `letters()` makes a new generator that starts at the beginning.",
+          "explain": "Keep one generator in a variable. Then `next()` goes on where it stopped."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write generators for an LLM pipeline. Use `yield` in all of them.",
+          "1. Write `message_ids(start=1)`. It gives `\"msg-1\"`, `\"msg-2\"` and so on, without an end. It begins with the number `start`.",
+          "2. Write `clean_lines(lines)`. It gives each line without outside spaces. It skips lines that are empty after that.",
+          "3. Write `batches(items, size)`. It gives lists of `size` items. The last list can be shorter. No list may be empty.",
+          "4. `items` can be a generator too. So use a `for` loop, not `len()`."
+        ],
+        "starter": "",
+        "solution": [
+          "def message_ids(start=1):",
+          "    number = start",
+          "    while True:",
+          "        yield f\"msg-{number}\"",
+          "        number += 1",
+          "",
+          "def clean_lines(lines):",
+          "    for line in lines:",
+          "        line = line.strip()",
+          "        if line:",
+          "            yield line",
+          "",
+          "def batches(items, size):",
+          "    batch = []",
+          "    for item in items:",
+          "        batch.append(item)",
+          "        if len(batch) == size:",
+          "            yield batch",
+          "            batch = []",
+          "    if batch:",
+          "        yield batch"
+        ],
+        "wrong_solutions": [
+          [
+            "def message_ids(start=1):",
+            "    number = start",
+            "    while True:",
+            "        yield f\"msg-{number}\"",
+            "        number += 1",
+            "",
+            "def clean_lines(lines):",
+            "    result = []",
+            "    for line in lines:",
+            "        if line.strip():",
+            "            result.append(line.strip())",
+            "    return result",
+            "",
+            "def batches(items, size):",
+            "    batch = []",
+            "    for item in items:",
+            "        batch.append(item)",
+            "        if len(batch) == size:",
+            "            yield batch",
+            "            batch = []"
+          ],
+          [
+            "def message_ids(start=1):",
+            "    for number in range(1, 100):",
+            "        yield f\"msg-{number}\"",
+            "",
+            "def clean_lines(lines):",
+            "    for line in lines:",
+            "        if line:",
+            "            yield line.strip()",
+            "",
+            "def batches(items, size):",
+            "    for start in range(0, len(items), size):",
+            "        yield items[start:start + size]"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "message_ids counts up",
+            "code": [
+              "gen = call(\"message_ids\")",
+              "check(hasattr(gen, \"__next__\"), f\"message_ids() should give back a generator. Yours gave {type(gen).__name__}. Use yield.\")",
+              "got = [next(gen), next(gen), next(gen)]",
+              "check(got == [\"msg-1\", \"msg-2\", \"msg-3\"], f\"Expected msg-1, msg-2, msg-3. Yours gave {got}.\")"
+            ]
+          },
+          {
+            "name": "message_ids can start anywhere and does not end",
+            "code": [
+              "gen = call(\"message_ids\", start=500)",
+              "got = \"\"",
+              "for _ in range(300):",
+              "    got = next(gen, \"the end\")",
+              "check(got == \"msg-799\", f\"With start=500, value number 300 should be msg-799. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "clean_lines skips empty lines",
+            "code": [
+              "got = list(call(\"clean_lines\", [\"  Hi \", \"\", \"   \", \"Price?\\n\"]))",
+              "check(got == [\"Hi\", \"Price?\"], f\"Expected ['Hi', 'Price?']. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "clean_lines gives one line at a time",
+            "code": [
+              "taken = []",
+              "def source_lines():",
+              "    for line in (\"a\", \"b\", \"c\"):",
+              "        taken.append(line)",
+              "        yield line",
+              "gen = call(\"clean_lines\", source_lines())",
+              "check(hasattr(gen, \"__next__\"), f\"clean_lines should give back a generator. Yours gave {type(gen).__name__}. Use yield.\")",
+              "next(gen)",
+              "check(taken == [\"a\"], f\"For the first result, only 1 line should be read. Yours read {len(taken)} lines.\")"
+            ]
+          },
+          {
+            "name": "batches makes groups",
+            "code": [
+              "got = list(call(\"batches\", [1, 2, 3, 4, 5], 2))",
+              "check(got == [[1, 2], [3, 4], [5]], f\"Expected [[1, 2], [3, 4], [5]]. Yours gave {got!r}. Do not lose the last group.\")",
+              "got = list(call(\"batches\", [1, 2], 2))",
+              "check(got == [[1, 2]], f\"For 2 items and size 2, expected [[1, 2]]. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "batches works with a generator",
+            "code": [
+              "def numbers():",
+              "    yield 1",
+              "    yield 2",
+              "    yield 3",
+              "try:",
+              "    got = list(call(\"batches\", numbers(), 2))",
+              "except TypeError as problem:",
+              "    got = f\"an error: {problem}\"",
+              "check(got == [[1, 2], [3]], f\"With a generator as items, expected [[1, 2], [3]]. Yours gave {got}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.16",
+      "title": "Decorators",
+      "why": "FastAPI routes, agent tools and retry helpers all use the @ sign above a function.",
+      "concept": {
+        "text": [
+          "A decorator takes a function and gives back a new one that does something extra. It is a closure: an inner function, often called `wrapper`, calls the old one.",
+          "`@shout` above `def greet` means the same as `greet = shout(greet)`.",
+          "Write the wrapper as `def wrapper(*args, **kwargs):`. Then it fits any function. Give back the result of `func(*args, **kwargs)`, or the caller gets `None`.",
+          "Add `@wraps(func)` from `functools` above the wrapper. It keeps the name of the old function.",
+          "The decorator itself runs once, when Python reads the `def`. The wrapper runs at every call.",
+          "A decorator with a value, like `@tag(\"vip\")`, needs one more level: `tag(\"vip\")` runs first and gives back the real decorator."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "from functools import wraps",
+          "",
+          "def log_calls(func):",
+          "    @wraps(func)",
+          "    def wrapper(*args, **kwargs):",
+          "        print(f\"call {func.__name__}\")",
+          "        result = func(*args, **kwargs)",
+          "        print(\"done\")",
+          "        return result",
+          "    return wrapper",
+          "",
+          "@log_calls",
+          "def ask(prompt, model=\"small\"):",
+          "    return f\"{model}: {prompt}\"",
+          "",
+          "print(ask(\"Hi\", model=\"large\"))",
+          "print(ask.__name__)"
+        ],
+        "output": [
+          "call ask",
+          "done",
+          "large: Hi",
+          "ask"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.16-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What is the same as writing `@log` above `def ask():`?",
+          "options": [
+            "`ask = log(ask)`",
+            "`log = ask(log)`",
+            "`ask = log()`",
+            "`log(ask())`"
+          ],
+          "answer": 0,
+          "hint": "The decorator gets the function itself, not its result.",
+          "explain": "The decorator takes the function `ask`. The new function gets the same name."
+        },
+        {
+          "id": "2.16-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def twice(func):",
+            "    def wrapper(n):",
+            "        return func(func(n))",
+            "    return wrapper",
+            "",
+            "@twice",
+            "def add_one(n):",
+            "    return n + 1",
+            "",
+            "print(add_one(5))"
+          ],
+          "answer": [
+            "7"
+          ],
+          "hint": "How many times does the wrapper call the old function?",
+          "explain": "The wrapper calls it two times: 5 becomes 6, then 7."
+        },
+        {
+          "id": "2.16-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print HI. It prints None. Which change fixes it?",
+          "code": [
+            "def upper(func):",
+            "    def wrapper():",
+            "        func().upper()",
+            "    return wrapper",
+            "",
+            "@upper",
+            "def greet():",
+            "    return \"hi\"",
+            "",
+            "print(greet())"
+          ],
+          "options": [
+            "Line 3: `return func().upper()`",
+            "Line 4: `return wrapper()`",
+            "Line 10: `print(greet)`",
+            "Line 8: `print(\"hi\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def upper(func):",
+            "    def wrapper():",
+            "        return func().upper()",
+            "    return wrapper",
+            "",
+            "@upper",
+            "def greet():",
+            "    return \"hi\"",
+            "",
+            "print(greet())"
+          ],
+          "output": [
+            "HI"
+          ],
+          "error": null,
+          "hint": "The wrapper works out the text. Does it give it back?",
+          "explain": "A wrapper without `return` gives back `None`."
+        },
+        {
+          "id": "2.16-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to keep the name of the old function.",
+          "code": [
+            "from functools import wraps",
+            "",
+            "def log(func):",
+            "    @____(func)",
+            "    def wrapper():",
+            "        return func()",
+            "    return wrapper",
+            "",
+            "@log",
+            "def ask():",
+            "    return \"hi\"",
+            "",
+            "print(ask.__name__)"
+          ],
+          "answer": "wraps",
+          "accept": [],
+          "output": [
+            "ask"
+          ],
+          "hint": "Look at the import line.",
+          "explain": "Without `@wraps(func)`, the name would be `wrapper`."
+        },
+        {
+          "id": "2.16-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def tag(label):",
+            "    def decorator(func):",
+            "        def wrapper():",
+            "            return f\"[{label}] {func()}\"",
+            "        return wrapper",
+            "    return decorator",
+            "",
+            "@tag(\"vip\")",
+            "def name():",
+            "    return \"Asha\"",
+            "",
+            "print(name())"
+          ],
+          "answer": [
+            "[vip] Asha"
+          ],
+          "hint": "`tag(\"vip\")` runs first and gives back the real decorator.",
+          "explain": "The wrapper remembers the label and puts it before the result."
+        },
+        {
+          "id": "2.16-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Why does a wrapper use `*args, **kwargs`?",
+          "options": [
+            "It then fits a function with any arguments",
+            "It makes the function run faster",
+            "It turns all arguments into text",
+            "Python needs it for every inner function"
+          ],
+          "answer": 0,
+          "hint": "Do you know which function will be decorated?",
+          "explain": "It takes all arguments and passes them on. So one decorator works for many functions."
+        },
+        {
+          "id": "2.16-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to use the decorator.",
+          "code": [
+            "def loud(func):",
+            "    def wrapper():",
+            "        return func() + \"!\"",
+            "    return wrapper",
+            "",
+            "____",
+            "def greet():",
+            "    return \"hi\"",
+            "",
+            "print(greet())"
+          ],
+          "answer": "@loud",
+          "accept": [],
+          "output": [
+            "hi!"
+          ],
+          "hint": "Start with the sign for a decorator, then the name.",
+          "explain": "`@loud` above the function puts the wrapper around it."
+        },
+        {
+          "id": "2.16-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 3. It stops with an error. Which change fixes it?",
+          "code": [
+            "def log(func):",
+            "    def wrapper():",
+            "        return func()",
+            "    return wrapper",
+            "",
+            "@log",
+            "def add(a, b):",
+            "    return a + b",
+            "",
+            "print(add(1, 2))"
+          ],
+          "options": [
+            "Use `*args` in line 2 and in line 3: `def wrapper(*args):` and `func(*args)`",
+            "Line 2: `def wrapper(func):`",
+            "Line 4: `return wrapper()`",
+            "Line 10: `print(add())`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def log(func):",
+            "    def wrapper(*args):",
+            "        return func(*args)",
+            "    return wrapper",
+            "",
+            "@log",
+            "def add(a, b):",
+            "    return a + b",
+            "",
+            "print(add(1, 2))"
+          ],
+          "output": [
+            "3"
+          ],
+          "error": "TypeError",
+          "hint": "The call gives two values. How many does the wrapper take?",
+          "explain": "The wrapper must take the arguments and pass them on."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write two decorators that real LLM apps use: one saves money, one handles errors.",
+          "1. Write the decorator `cached`. The first call with some arguments runs the function and saves the result. A later call with the same arguments gives back the saved result and does not run the function.",
+          "2. `cached` needs to work only for positional arguments. Tip: `args` is a tuple, so it can be a dictionary key.",
+          "3. Each decorated function has its own saved results.",
+          "4. Write the decorator `retry`. It calls the function. If the function raises an error, it tries again, up to 3 tries in total. It gives back the first good result.",
+          "5. If try number 3 fails too, `retry` lets that error go on.",
+          "6. Both keep the name of the function with `wraps`, and work with any number of arguments. `retry` also passes on named arguments."
+        ],
+        "starter": "",
+        "solution": [
+          "from functools import wraps",
+          "",
+          "def cached(func):",
+          "    saved = {}",
+          "",
+          "    @wraps(func)",
+          "    def wrapper(*args):",
+          "        if args not in saved:",
+          "            saved[args] = func(*args)",
+          "        return saved[args]",
+          "    return wrapper",
+          "",
+          "def retry(func):",
+          "    @wraps(func)",
+          "    def wrapper(*args, **kwargs):",
+          "        for attempt in range(1, 4):",
+          "            try:",
+          "                return func(*args, **kwargs)",
+          "            except Exception:",
+          "                if attempt == 3:",
+          "                    raise",
+          "    return wrapper"
+        ],
+        "wrong_solutions": [
+          [
+            "from functools import wraps",
+            "",
+            "saved = {}",
+            "",
+            "def cached(func):",
+            "    @wraps(func)",
+            "    def wrapper(*args):",
+            "        if args not in saved:",
+            "            saved[args] = func(*args)",
+            "        return saved[args]",
+            "    return wrapper",
+            "",
+            "def retry(func):",
+            "    @wraps(func)",
+            "    def wrapper(*args, **kwargs):",
+            "        for attempt in range(1, 4):",
+            "            try:",
+            "                return func(*args, **kwargs)",
+            "            except Exception:",
+            "                print(\"again\")",
+            "    return wrapper"
+          ],
+          [
+            "def cached(func):",
+            "    saved = {}",
+            "",
+            "    def wrapper(*args):",
+            "        saved[args] = func(*args)",
+            "        return saved[args]",
+            "    return wrapper",
+            "",
+            "def retry(func):",
+            "    def wrapper(*args, **kwargs):",
+            "        try:",
+            "            return func(*args, **kwargs)",
+            "        except Exception:",
+            "            return func(*args, **kwargs)",
+            "    return wrapper"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "cached runs the function once",
+            "code": [
+              "runs = []",
+              "def ask(prompt, model):",
+              "    runs.append(prompt)",
+              "    return f\"{model}: {prompt}\"",
+              "ask = call(\"cached\", ask)",
+              "check(callable(ask), f\"cached should give back a function. Yours gave {ask!r}. Return the wrapper.\")",
+              "got = [ask(\"Hi\", \"small\"), ask(\"Hi\", \"small\"), ask(\"Bye\", \"small\")]",
+              "check(got == [\"small: Hi\", \"small: Hi\", \"small: Bye\"], f\"The results should be the same as without the decorator. Yours gave {got}.\")",
+              "check(runs == [\"Hi\", \"Bye\"], f\"Three calls with 2 different prompts should run the function 2 times. Yours ran it {len(runs)} times.\")"
+            ]
+          },
+          {
+            "name": "Functions do not share saved results",
+            "code": [
+              "a = call(\"cached\", lambda x: f\"a{x}\")",
+              "b = call(\"cached\", lambda x: f\"b{x}\")",
+              "got = [a(1), b(1)]",
+              "check(got == [\"a1\", \"b1\"], f\"Two functions should give a1 and b1. Yours gave {got}. Make the dictionary inside cached.\")"
+            ]
+          },
+          {
+            "name": "retry gives the first good result",
+            "code": [
+              "tries = []",
+              "def shaky(text, end=\"\"):",
+              "    tries.append(1)",
+              "    if len(tries) < 3:",
+              "        raise ValueError(\"busy\")",
+              "    return text + end",
+              "wrapped = call(\"retry\", shaky)",
+              "check(callable(wrapped), f\"retry should give back a function. Yours gave {wrapped!r}. Return the wrapper.\")",
+              "try:",
+              "    got = wrapped(\"ok\", end=\"!\")",
+              "except ValueError:",
+              "    got = \"an error\"",
+              "check(got == \"ok!\", f\"The function works at try 3. Expected 'ok!'. Yours gave {got}.\")",
+              "check(len(tries) == 3, f\"Expected 3 tries. Yours made {len(tries)}.\")"
+            ]
+          },
+          {
+            "name": "retry lets the last error go on",
+            "code": [
+              "tries = []",
+              "def broken():",
+              "    tries.append(1)",
+              "    raise KeyError(\"always\")",
+              "wrapped = call(\"retry\", broken)",
+              "try:",
+              "    got = f\"gave back {wrapped()!r}\"",
+              "except KeyError:",
+              "    got = \"raised\"",
+              "check(got == \"raised\", f\"If all 3 tries fail, the error should go on. Yours {got}.\")",
+              "check(len(tries) == 3, f\"Expected exactly 3 tries. Yours made {len(tries)}.\")"
+            ]
+          },
+          {
+            "name": "The name stays the same",
+            "code": [
+              "def ask():",
+              "    return 1",
+              "for name in (\"cached\", \"retry\"):",
+              "    got = call(name, ask).__name__",
+              "    check(got == \"ask\", f\"After @{name}, the name should still be 'ask'. Yours is {got!r}. Use @wraps(func).\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.17",
+      "title": "Context managers and with",
+      "why": "Files, database connections and streamed LLM replies must be closed. The with block does it for you.",
+      "concept": {
+        "text": [
+          "`with` does something at the start of a block and cleans up at the end, even after an error. You will use it for files: `with open(...) as file:`.",
+          "You can write your own with a class. `__enter__` runs at the start. What it returns goes into the name after `as`. `__exit__` runs at the end.",
+          "`__exit__` gets three values about the error: type, value and traceback. Without an error, all three are `None`. If it returns `True`, the error is hidden. So normally return nothing.",
+          "The short way is a generator with `@contextmanager` from `contextlib`. The code before `yield` is the start. The code after it is the end. Put `yield` in `try` and the end in `finally`. Then the end also runs after an error."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "from contextlib import contextmanager",
+          "",
+          "@contextmanager",
+          "def session(name):",
+          "    print(\"open\", name)",
+          "    try:",
+          "        yield name.upper()",
+          "    finally:",
+          "        print(\"close\", name)",
+          "",
+          "with session(\"db\") as label:",
+          "    print(\"work\", label)",
+          "",
+          "try:",
+          "    with session(\"api\"):",
+          "        raise ValueError(\"lost\")",
+          "except ValueError as error:",
+          "    print(\"error:\", error)"
+        ],
+        "output": [
+          "open db",
+          "work DB",
+          "close db",
+          "open api",
+          "close api",
+          "error: lost"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.17-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What is the main reason to use `with`?",
+          "options": [
+            "The clean-up runs even after an error",
+            "The code in the block runs faster",
+            "Errors in the block are always hidden",
+            "The block runs again after an error"
+          ],
+          "answer": 0,
+          "hint": "Think of `finally`.",
+          "explain": "`with` always runs the clean-up at the end. The error itself still goes on."
+        },
+        {
+          "id": "2.17-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "class Door:",
+            "    def __enter__(self):",
+            "        print(\"in\")",
+            "        return \"key\"",
+            "",
+            "    def __exit__(self, kind, value, trace):",
+            "        print(\"out\")",
+            "",
+            "with Door() as item:",
+            "    print(item)",
+            "print(\"end\")"
+          ],
+          "answer": [
+            "in",
+            "key",
+            "out",
+            "end"
+          ],
+          "hint": "What does `__enter__` return? That goes into `item`.",
+          "explain": "`__enter__` runs first. Its return value is `item`. `__exit__` runs when the block ends."
+        },
+        {
+          "id": "2.17-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print hello. It stops with an error. Which change fixes it?",
+          "code": [
+            "class Chat:",
+            "    def __enter__(self):",
+            "        self.text = \"hello\"",
+            "",
+            "    def __exit__(self, kind, value, trace):",
+            "        pass",
+            "",
+            "with Chat() as chat:",
+            "    print(chat.text)"
+          ],
+          "options": [
+            "Add `return self` at the end of `__enter__`",
+            "Add `return self` at the end of `__exit__`",
+            "Line 8: `with Chat as chat:`",
+            "Line 9: `print(chat)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class Chat:",
+            "    def __enter__(self):",
+            "        self.text = \"hello\"",
+            "        return self",
+            "",
+            "    def __exit__(self, kind, value, trace):",
+            "        pass",
+            "",
+            "with Chat() as chat:",
+            "    print(chat.text)"
+          ],
+          "output": [
+            "hello"
+          ],
+          "error": "AttributeError",
+          "hint": "`chat` is what `__enter__` gives back. What does it give back now?",
+          "explain": "Without `return`, `chat` is `None`. `return self` gives the object."
+        },
+        {
+          "id": "2.17-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to start the block.",
+          "code": [
+            "class Box:",
+            "    def __enter__(self):",
+            "        return \"open\"",
+            "",
+            "    def __exit__(self, kind, value, trace):",
+            "        print(\"closed\")",
+            "",
+            "____ Box() as state:",
+            "    print(state)"
+          ],
+          "answer": "with",
+          "accept": [],
+          "output": [
+            "open",
+            "closed"
+          ],
+          "hint": "The word is in the title of this lesson.",
+          "explain": "`with` calls `__enter__` at the start and `__exit__` at the end."
+        },
+        {
+          "id": "2.17-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from contextlib import contextmanager",
+            "",
+            "@contextmanager",
+            "def step(name):",
+            "    print(\"start\")",
+            "    yield",
+            "    print(\"end\")",
+            "",
+            "with step(\"a\"):",
+            "    print(\"work\")"
+          ],
+          "answer": [
+            "start",
+            "work",
+            "end"
+          ],
+          "hint": "The function pauses at `yield`. What runs in the pause?",
+          "explain": "The code before `yield` runs first, then the block, then the code after `yield`."
+        },
+        {
+          "id": "2.17-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What happens if `__exit__` returns `True`?",
+          "options": [
+            "An error from the block is hidden",
+            "The block runs one more time",
+            "The object is deleted",
+            "The program stops at once"
+          ],
+          "answer": 0,
+          "hint": "It tells Python: I have handled it.",
+          "explain": "`True` means the error is handled. Use this only if you are sure."
+        },
+        {
+          "id": "2.17-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to split the start from the end.",
+          "code": [
+            "from contextlib import contextmanager",
+            "",
+            "@contextmanager",
+            "def line():",
+            "    print(\"(\")",
+            "    ____",
+            "    print(\")\")",
+            "",
+            "with line():",
+            "    print(\"text\")"
+          ],
+          "answer": "yield",
+          "accept": [],
+          "output": [
+            "(",
+            "text",
+            ")"
+          ],
+          "hint": "The function must pause here while the block runs.",
+          "explain": "`yield` marks the place where the block runs."
+        },
+        {
+          "id": "2.17-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print open, close and failed. It does not print close. Which change fixes it?",
+          "code": [
+            "from contextlib import contextmanager",
+            "",
+            "@contextmanager",
+            "def session():",
+            "    print(\"open\")",
+            "    yield",
+            "    print(\"close\")",
+            "",
+            "try:",
+            "    with session():",
+            "        raise ValueError(\"x\")",
+            "except ValueError:",
+            "    print(\"failed\")"
+          ],
+          "options": [
+            "Put `yield` in a `try` block and `print(\"close\")` in `finally`",
+            "Put `print(\"close\")` before `yield`",
+            "Use `return` in place of `yield`",
+            "Line 12: `except Exception:`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from contextlib import contextmanager",
+            "",
+            "@contextmanager",
+            "def session():",
+            "    print(\"open\")",
+            "    try:",
+            "        yield",
+            "    finally:",
+            "        print(\"close\")",
+            "",
+            "try:",
+            "    with session():",
+            "        raise ValueError(\"x\")",
+            "except ValueError:",
+            "    print(\"failed\")"
+          ],
+          "output": [
+            "open",
+            "close",
+            "failed"
+          ],
+          "error": null,
+          "hint": "The error comes out at the `yield` line. Which block runs in every case?",
+          "explain": "The error skips the line after `yield`. In `finally`, the line always runs."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write two context managers for an agent: one keeps a log, one changes a setting for a short time.",
+          "1. Write the class `Step`. `Step(name, log)` saves the name and the list `log`.",
+          "2. At the start of the block, it adds `\"start: \"` and the name to the log. `with Step(\"search\", log) as step:` puts the object itself in `step`.",
+          "3. At the end, it adds `\"done: \"` and the name. If there was an error in the block, it adds `\"failed: \"` and the name instead.",
+          "4. `Step` does not hide the error.",
+          "5. Write `temporary(settings, key, value)` with `@contextmanager`. `settings` is a dictionary. It has the key already. In the block, the key has the new value.",
+          "6. After the block, the old value is back, even after an error."
+        ],
+        "starter": "",
+        "solution": [
+          "from contextlib import contextmanager",
+          "",
+          "class Step:",
+          "    def __init__(self, name, log):",
+          "        self.name = name",
+          "        self.log = log",
+          "",
+          "    def __enter__(self):",
+          "        self.log.append(f\"start: {self.name}\")",
+          "        return self",
+          "",
+          "    def __exit__(self, kind, value, trace):",
+          "        if kind is None:",
+          "            self.log.append(f\"done: {self.name}\")",
+          "        else:",
+          "            self.log.append(f\"failed: {self.name}\")",
+          "",
+          "@contextmanager",
+          "def temporary(settings, key, value):",
+          "    old = settings[key]",
+          "    settings[key] = value",
+          "    try:",
+          "        yield",
+          "    finally:",
+          "        settings[key] = old"
+        ],
+        "wrong_solutions": [
+          [
+            "from contextlib import contextmanager",
+            "",
+            "class Step:",
+            "    def __init__(self, name, log):",
+            "        self.name = name",
+            "        self.log = log",
+            "",
+            "    def __enter__(self):",
+            "        self.log.append(f\"start: {self.name}\")",
+            "",
+            "    def __exit__(self, kind, value, trace):",
+            "        self.log.append(f\"done: {self.name}\")",
+            "        return True",
+            "",
+            "@contextmanager",
+            "def temporary(settings, key, value):",
+            "    old = settings[key]",
+            "    settings[key] = value",
+            "    yield",
+            "    settings[key] = old"
+          ],
+          [
+            "from contextlib import contextmanager",
+            "",
+            "class Step:",
+            "    def __init__(self, name, log):",
+            "        self.name = name",
+            "        self.log = log",
+            "",
+            "    def __enter__(self):",
+            "        self.log.append(f\"start: {self.name}\")",
+            "        return self",
+            "",
+            "    def __exit__(self, kind, value, trace):",
+            "        if kind is None:",
+            "            self.log.append(f\"done: {self.name}\")",
+            "        else:",
+            "            self.log.append(f\"failed: {self.name}\")",
+            "        return True",
+            "",
+            "@contextmanager",
+            "def temporary(settings, key, value):",
+            "    settings[key] = value",
+            "    yield"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "Step logs the start and the end",
+            "code": [
+              "log = []",
+              "with call(\"Step\", \"search\", log):",
+              "    check(log == [\"start: search\"], f\"Inside the block, the log should be ['start: search']. Yours is {log!r}.\")",
+              "check(log == [\"start: search\", \"done: search\"], f\"After the block, expected 'start: search' and 'done: search'. Yours is {log!r}.\")"
+            ]
+          },
+          {
+            "name": "as gives you the Step object",
+            "code": [
+              "made = call(\"Step\", \"search\", [])",
+              "with made as step:",
+              "    pass",
+              "check(step is made, f\"The name after as should be the Step object. Yours is {step!r}. Return self in __enter__.\")"
+            ]
+          },
+          {
+            "name": "Step logs a failure and lets the error go on",
+            "code": [
+              "log = []",
+              "hidden = True",
+              "try:",
+              "    with call(\"Step\", \"search\", log):",
+              "        raise ValueError(\"x\")",
+              "except ValueError:",
+              "    hidden = False",
+              "check(log == [\"start: search\", \"failed: search\"], f\"After an error, expected 'failed: search' at the end. Yours is {log!r}.\")",
+              "check(not hidden, \"Your Step hides the error. Do not return True in __exit__.\")"
+            ]
+          },
+          {
+            "name": "temporary changes the value and puts it back",
+            "code": [
+              "settings = {\"model\": \"small\", \"limit\": 5}",
+              "with call(\"temporary\", settings, \"model\", \"large\"):",
+              "    check(settings[\"model\"] == \"large\", f\"In the block, model should be 'large'. Yours is {settings['model']!r}.\")",
+              "check(settings == {\"model\": \"small\", \"limit\": 5}, f\"After the block, the old settings should be back. Yours are {settings!r}.\")"
+            ]
+          },
+          {
+            "name": "temporary puts the value back after an error",
+            "code": [
+              "settings = {\"model\": \"small\"}",
+              "hidden = True",
+              "try:",
+              "    with call(\"temporary\", settings, \"model\", \"large\"):",
+              "        raise ValueError(\"x\")",
+              "except ValueError:",
+              "    hidden = False",
+              "check(settings[\"model\"] == \"small\", f\"After an error, model should be 'small' again. Yours is {settings['model']!r}. Use try and finally.\")",
+              "check(not hidden, \"Your temporary hides the error. Use finally, not except.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.18",
+      "title": "Abstract classes and protocols",
+      "why": "You want to change the LLM company, or test with a fake LLM, without changing the rest of your code.",
+      "concept": {
+        "text": [
+          "An abstract class is a plan that others must fill in. Import `ABC` and `abstractmethod` from `abc`. Write `class LLM(ABC):` and put `@abstractmethod` above each method that every child must write. The `...` in place of code means: nothing here.",
+          "You cannot make an object from `LLM` itself, or from a child that misses such a method. Python gives a `TypeError` at once. Normal methods in the abstract class are shared by all children.",
+          "A protocol describes what an object can do: `class Searcher(Protocol):` from `typing`. Any class with the right methods fits. It does not need to be a child. Editors check it, but Python does not check it when the code runs.",
+          "Use an abstract class for your own family of classes with shared code. Use a protocol for objects from other libraries."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "from abc import ABC, abstractmethod",
+          "",
+          "class LLM(ABC):",
+          "    @abstractmethod",
+          "    def ask(self, prompt): ...",
+          "",
+          "    def ask_politely(self, prompt):",
+          "        return self.ask(f\"Please: {prompt}\")",
+          "",
+          "class FakeLLM(LLM):",
+          "    def ask(self, prompt):",
+          "        return f\"fake reply to {prompt}\"",
+          "",
+          "print(FakeLLM().ask_politely(\"Hi\"))",
+          "try:",
+          "    LLM()",
+          "except TypeError:",
+          "    print(\"LLM is only a plan\")"
+        ],
+        "output": [
+          "fake reply to Please: Hi",
+          "LLM is only a plan"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.18-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `@abstractmethod` tell Python?",
+          "options": [
+            "Every child class must write this method",
+            "This method can never be called",
+            "This method is hidden from other files",
+            "This method runs before all others"
+          ],
+          "answer": 0,
+          "hint": "It is a plan. Who fills it in?",
+          "explain": "A child without this method cannot make objects. You see the mistake at once."
+        },
+        {
+          "id": "2.18-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class Tool(ABC):",
+            "    @abstractmethod",
+            "    def run(self): ...",
+            "",
+            "    def show(self):",
+            "        return f\"result: {self.run()}\"",
+            "",
+            "class Clock(Tool):",
+            "    def run(self):",
+            "        return \"10:30\"",
+            "",
+            "print(Clock().show())"
+          ],
+          "answer": [
+            "result: 10:30"
+          ],
+          "hint": "`show` is in the parent. Which `run` does it call?",
+          "explain": "`Clock` gets `show` from the parent. `self.run()` uses the method of `Clock`."
+        },
+        {
+          "id": "2.18-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print done. It stops with an error. Which change fixes it?",
+          "code": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class Tool(ABC):",
+            "    @abstractmethod",
+            "    def run(self): ...",
+            "",
+            "class Search(Tool):",
+            "    def start(self):",
+            "        return \"done\"",
+            "",
+            "print(Search().run())"
+          ],
+          "options": [
+            "Line 8: `def run(self):`",
+            "Line 7: `class Search(ABC):`",
+            "Line 11: `print(Tool().run())`",
+            "Line 8: `def start():`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class Tool(ABC):",
+            "    @abstractmethod",
+            "    def run(self): ...",
+            "",
+            "class Search(Tool):",
+            "    def run(self):",
+            "        return \"done\"",
+            "",
+            "print(Search().run())"
+          ],
+          "output": [
+            "done"
+          ],
+          "error": "TypeError",
+          "hint": "Which method must every child of `Tool` have?",
+          "explain": "`Search` did not write `run`, so Python makes no object. The names must match."
+        },
+        {
+          "id": "2.18-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to make the class abstract.",
+          "code": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class LLM(____):",
+            "    @abstractmethod",
+            "    def ask(self): ...",
+            "",
+            "class Fake(LLM):",
+            "    def ask(self):",
+            "        return \"hi\"",
+            "",
+            "print(Fake().ask())"
+          ],
+          "answer": "ABC",
+          "accept": [],
+          "output": [
+            "hi"
+          ],
+          "hint": "Three capital letters from the import line.",
+          "explain": "An abstract class is a child of `ABC`."
+        },
+        {
+          "id": "2.18-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from typing import Protocol",
+            "",
+            "class Searcher(Protocol):",
+            "    def find(self, query: str) -> str: ...",
+            "",
+            "class Notes:",
+            "    def find(self, query: str) -> str:",
+            "        return f\"note about {query}\"",
+            "",
+            "def answer(searcher: Searcher, query: str) -> str:",
+            "    return searcher.find(query)",
+            "",
+            "print(answer(Notes(), \"price\"))",
+            "print(isinstance(Notes(), object))"
+          ],
+          "answer": [
+            "note about price",
+            "True"
+          ],
+          "hint": "`Notes` is not a child of `Searcher`. Does it have the right method?",
+          "explain": "For a protocol, the right method is enough. And every value in Python is an `object`."
+        },
+        {
+          "id": "2.18-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "How is a protocol different from an abstract class?",
+          "options": [
+            "A class fits without being a child of it",
+            "It can hold only numbers",
+            "It makes objects by itself",
+            "Python checks it at every call"
+          ],
+          "answer": 0,
+          "hint": "Must `Notes` name `Searcher` in brackets?",
+          "explain": "A protocol looks only at the methods. An abstract class needs real children."
+        },
+        {
+          "id": "2.18-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to mark the method that each child must write.",
+          "code": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class Tool(ABC):",
+            "    @____",
+            "    def run(self): ...",
+            "",
+            "class Echo(Tool):",
+            "    def run(self):",
+            "        return \"echo\"",
+            "",
+            "print(Echo().run())"
+          ],
+          "answer": "abstractmethod",
+          "accept": [],
+          "output": [
+            "echo"
+          ],
+          "hint": "Look at the import line.",
+          "explain": "`@abstractmethod` marks a method that has no code yet."
+        },
+        {
+          "id": "2.18-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print hi. It stops with an error. Which change fixes it?",
+          "code": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class LLM(ABC):",
+            "    @abstractmethod",
+            "    def ask(self): ...",
+            "",
+            "class Fake(LLM):",
+            "    def ask(self):",
+            "        return \"hi\"",
+            "",
+            "print(LLM().ask())"
+          ],
+          "options": [
+            "Line 11: `print(Fake().ask())`",
+            "Line 11: `print(LLM.ask())`",
+            "Line 7: `class Fake:`",
+            "Line 8: `def ask():`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class LLM(ABC):",
+            "    @abstractmethod",
+            "    def ask(self): ...",
+            "",
+            "class Fake(LLM):",
+            "    def ask(self):",
+            "        return \"hi\"",
+            "",
+            "print(Fake().ask())"
+          ],
+          "output": [
+            "hi"
+          ],
+          "error": "TypeError",
+          "hint": "Can you make an object from a plan?",
+          "explain": "`LLM` is abstract. Make an object from the child `Fake`."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Build the core of a RAG app that works with any LLM and any search. The fake LLM lets you test it for free.",
+          "1. Write the abstract class `LLM` with the abstract method `ask(prompt)`.",
+          "2. `LLM` also has a normal method `ask_many(prompts)`. It asks each prompt and gives back a list of the replies.",
+          "3. Write `FakeLLM`, a child of `LLM`. `FakeLLM(reply)` saves the reply and starts an empty list `prompts`. Its `ask` adds the prompt to `prompts` and gives back the reply.",
+          "4. Write the protocol `Searcher` with the method `find(query: str) -> list[str]`.",
+          "5. Write `answer(llm, searcher, question)`. It gets the texts from `searcher.find(question)`. If there are no texts, it gives back `\"I do not know.\"` and does not ask the LLM.",
+          "6. If there are texts, it asks the LLM and gives back the reply. The prompt has each text on its own line, and the question on the last line."
+        ],
+        "starter": "",
+        "solution": [
+          "from abc import ABC, abstractmethod",
+          "from typing import Protocol",
+          "",
+          "class LLM(ABC):",
+          "    @abstractmethod",
+          "    def ask(self, prompt): ...",
+          "",
+          "    def ask_many(self, prompts):",
+          "        replies = []",
+          "        for prompt in prompts:",
+          "            replies.append(self.ask(prompt))",
+          "        return replies",
+          "",
+          "class FakeLLM(LLM):",
+          "    def __init__(self, reply):",
+          "        self.reply = reply",
+          "        self.prompts = []",
+          "",
+          "    def ask(self, prompt):",
+          "        self.prompts.append(prompt)",
+          "        return self.reply",
+          "",
+          "class Searcher(Protocol):",
+          "    def find(self, query: str) -> list[str]: ...",
+          "",
+          "def answer(llm: LLM, searcher: Searcher, question: str) -> str:",
+          "    texts = searcher.find(question)",
+          "    if not texts:",
+          "        return \"I do not know.\"",
+          "    prompt = \"\\n\".join(texts) + \"\\n\" + question",
+          "    return llm.ask(prompt)"
+        ],
+        "wrong_solutions": [
+          [
+            "class LLM:",
+            "    def ask(self, prompt):",
+            "        return \"\"",
+            "",
+            "    def ask_many(self, prompts):",
+            "        replies = []",
+            "        for prompt in prompts:",
+            "            replies.append(self.ask(prompt))",
+            "        return replies",
+            "",
+            "class FakeLLM(LLM):",
+            "    def __init__(self, reply):",
+            "        self.reply = reply",
+            "        self.prompts = []",
+            "",
+            "    def ask(self, prompt):",
+            "        self.prompts.append(prompt)",
+            "        return self.reply",
+            "",
+            "class Searcher:",
+            "    def find(self, query):",
+            "        return []",
+            "",
+            "def answer(llm, searcher, question):",
+            "    texts = searcher.find(question)",
+            "    if not texts:",
+            "        return \"I do not know.\"",
+            "    return llm.ask(\"\\n\".join(texts) + \"\\n\" + question)"
+          ],
+          [
+            "from abc import ABC, abstractmethod",
+            "from typing import Protocol",
+            "",
+            "class LLM(ABC):",
+            "    @abstractmethod",
+            "    def ask(self, prompt): ...",
+            "",
+            "    def ask_many(self, prompts):",
+            "        return self.ask(prompts)",
+            "",
+            "class FakeLLM(LLM):",
+            "    def __init__(self, reply):",
+            "        self.reply = reply",
+            "        self.prompts = []",
+            "",
+            "    def ask(self, prompt):",
+            "        self.prompts.append(prompt)",
+            "        return self.reply",
+            "",
+            "class Searcher(Protocol):",
+            "    def find(self, query: str) -> list[str]: ...",
+            "",
+            "def answer(llm, searcher, question):",
+            "    texts = searcher.find(question)",
+            "    return llm.ask(\" \".join(texts) + \" \" + question)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "LLM is abstract",
+            "code": [
+              "try:",
+              "    var(\"LLM\")()",
+              "    made = True",
+              "except TypeError:",
+              "    made = False",
+              "check(not made, \"LLM() should give a TypeError. Use ABC and put @abstractmethod above ask.\")"
+            ]
+          },
+          {
+            "name": "FakeLLM saves prompts and replies",
+            "code": [
+              "llm = call(\"FakeLLM\", \"ok\")",
+              "check(isinstance(llm, var(\"LLM\")), \"FakeLLM should be a child of LLM: class FakeLLM(LLM).\")",
+              "got = llm.ask(\"Hi\")",
+              "check(got == \"ok\", f\"FakeLLM('ok').ask('Hi') should give 'ok'. Yours gave {got!r}.\")",
+              "check(llm.prompts == [\"Hi\"], f\"prompts should be ['Hi']. Yours is {llm.prompts!r}.\")"
+            ]
+          },
+          {
+            "name": "ask_many comes from LLM",
+            "code": [
+              "class Upper(var(\"LLM\")):",
+              "    def ask(self, prompt):",
+              "        return prompt.upper()",
+              "got = Upper().ask_many([\"a\", \"b\"])",
+              "check(got == [\"A\", \"B\"], f\"For a child that gives capital letters, ask_many(['a', 'b']) should give ['A', 'B']. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Searcher is a protocol",
+            "code": [
+              "kind = var(\"Searcher\")",
+              "check(getattr(kind, \"_is_protocol\", False), \"Searcher should be a protocol: class Searcher(Protocol).\")",
+              "check(callable(getattr(kind, \"find\", None)), \"Searcher needs the method find.\")"
+            ]
+          },
+          {
+            "name": "answer builds the prompt",
+            "code": [
+              "class Notes:",
+              "    def find(self, query):",
+              "        return [\"Open 10 to 7.\", \"Closed on Monday.\"]",
+              "llm = call(\"FakeLLM\", \"We open at 10.\")",
+              "got = call(\"answer\", llm, Notes(), \"When do you open?\")",
+              "check(got == \"We open at 10.\", f\"answer should give back the reply of the LLM. Yours gave {got!r}.\")",
+              "wanted = \"Open 10 to 7.\\nClosed on Monday.\\nWhen do you open?\"",
+              "check(llm.prompts == [wanted], f\"The LLM should get one prompt: {wanted!r}. Yours: {llm.prompts!r}.\")"
+            ]
+          },
+          {
+            "name": "Without texts, the LLM is not asked",
+            "code": [
+              "class Empty:",
+              "    def find(self, query):",
+              "        return []",
+              "llm = call(\"FakeLLM\", \"made up\")",
+              "got = call(\"answer\", llm, Empty(), \"Price?\")",
+              "check(got == \"I do not know.\", f\"Without texts, expected 'I do not know.' Yours gave {got!r}.\")",
+              "check(llm.prompts == [], \"Without texts, do not ask the LLM. It would make something up.\")"
+            ]
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "project": {
+    "title": "Lead scorer with a fake LLM",
+    "prompt": [
+      "An LLM scores sales leads. Its replies are not always good. Build reusable code that handles this. `FakeLLM` is already in the editor, so every test is free. Write the rest below it.",
+      "1. Make the error type `BadReply`.",
+      "2. Make the dataclass `Lead` with the fields `name`, `message` and `score`. `score` is a whole number or `None`, and `None` by default.",
+      "3. Write `parse_score(reply)`. A good reply looks like `Score: 80`. Capital letters and extra spaces do not matter. Give back the whole number. If the word `score:` or the number is missing, or the number is not from 0 to 100, raise `BadReply`.",
+      "4. Write the class `LeadScorer`. `LeadScorer(llm, tries=3)` saves both values. `failed` starts at 0.",
+      "5. Its method `score(lead)` sends `lead.message` to `llm.ask`. It saves the number in `lead.score`. After a `BadReply`, it asks again, up to `tries` times in total. If all tries fail, `lead.score` stays `None` and `failed` goes up by 1.",
+      "6. Write the generator `score_all(scorer, leads)`. It scores one lead, yields it, and then goes on.",
+      "7. Write `top_leads(leads, minimum=50)`. It gives back the names of the leads with at least this score. The highest score comes first. Equal scores go from A to Z. Skip leads without a score."
+    ],
+    "starter": [
+      "class FakeLLM:",
+      "    \"\"\"Gives back the saved replies, one after the other. No internet, no cost.\"\"\"",
+      "    def __init__(self, replies):",
+      "        self.replies = list(replies)",
+      "        self.prompts = []",
+      "",
+      "    def ask(self, prompt):",
+      "        self.prompts.append(prompt)",
+      "        return self.replies[len(self.prompts) - 1]"
+    ],
+    "solution": [
+      "class FakeLLM:",
+      "    \"\"\"Gives back the saved replies, one after the other. No internet, no cost.\"\"\"",
+      "    def __init__(self, replies):",
+      "        self.replies = list(replies)",
+      "        self.prompts = []",
+      "",
+      "    def ask(self, prompt):",
+      "        self.prompts.append(prompt)",
+      "        return self.replies[len(self.prompts) - 1]",
+      "",
+      "from collections.abc import Iterator",
+      "from dataclasses import dataclass",
+      "",
+      "class BadReply(Exception):",
+      "    pass",
+      "",
+      "@dataclass",
+      "class Lead:",
+      "    name: str",
+      "    message: str",
+      "    score: int | None = None",
+      "",
+      "def parse_score(reply: str) -> int:",
+      "    parts = reply.lower().split(\"score:\")",
+      "    if len(parts) != 2:",
+      "        raise BadReply(f\"no score in: {reply}\")",
+      "    try:",
+      "        score = int(parts[1])",
+      "    except ValueError:",
+      "        raise BadReply(f\"not a number: {reply}\")",
+      "    if score < 0 or score > 100:",
+      "        raise BadReply(f\"out of range: {reply}\")",
+      "    return score",
+      "",
+      "class LeadScorer:",
+      "    def __init__(self, llm, tries: int = 3):",
+      "        self.llm = llm",
+      "        self.tries = tries",
+      "        self.failed = 0",
+      "",
+      "    def score(self, lead: Lead) -> None:",
+      "        for attempt in range(self.tries):",
+      "            reply = self.llm.ask(lead.message)",
+      "            try:",
+      "                lead.score = parse_score(reply)",
+      "                return",
+      "            except BadReply:",
+      "                continue",
+      "        self.failed += 1",
+      "",
+      "def score_all(scorer: LeadScorer, leads: list[Lead]) -> Iterator[Lead]:",
+      "    for lead in leads:",
+      "        scorer.score(lead)",
+      "        yield lead",
+      "",
+      "def top_leads(leads: list[Lead], minimum: int = 50) -> list[str]:",
+      "    good = []",
+      "    for lead in leads:",
+      "        if lead.score is not None and lead.score >= minimum:",
+      "            good.append(lead)",
+      "    names = []",
+      "    for lead in sorted(good, key=lambda lead: (-lead.score, lead.name)):",
+      "        names.append(lead.name)",
+      "    return names"
+    ],
+    "wrong_solutions": [
+      [
+        "class FakeLLM:",
+        "    \"\"\"Gives back the saved replies, one after the other. No internet, no cost.\"\"\"",
+        "    def __init__(self, replies):",
+        "        self.replies = list(replies)",
+        "        self.prompts = []",
+        "",
+        "    def ask(self, prompt):",
+        "        self.prompts.append(prompt)",
+        "        return self.replies[len(self.prompts) - 1]",
+        "",
+        "from collections.abc import Iterator",
+        "from dataclasses import dataclass",
+        "",
+        "class BadReply(Exception):",
+        "    pass",
+        "",
+        "@dataclass",
+        "class Lead:",
+        "    name: str",
+        "    message: str",
+        "    score: int | None = None",
+        "",
+        "def parse_score(reply: str) -> int:",
+        "    parts = reply.lower().split(\"score:\")",
+        "    if len(parts) != 2:",
+        "        raise BadReply(f\"no score in: {reply}\")",
+        "    try:",
+        "        score = int(parts[1])",
+        "    except ValueError:",
+        "        raise BadReply(f\"not a number: {reply}\")",
+        "    return score",
+        "",
+        "class LeadScorer:",
+        "    def __init__(self, llm, tries: int = 3):",
+        "        self.llm = llm",
+        "        self.tries = tries",
+        "        self.failed = 0",
+        "",
+        "    def score(self, lead: Lead) -> None:",
+        "        for attempt in range(self.tries):",
+        "            reply = self.llm.ask(lead.message)",
+        "            try:",
+        "                lead.score = parse_score(reply)",
+        "                return",
+        "            except BadReply:",
+        "                continue",
+        "        self.failed += 1",
+        "",
+        "def score_all(scorer: LeadScorer, leads: list[Lead]) -> Iterator[Lead]:",
+        "    for lead in leads:",
+        "        scorer.score(lead)",
+        "        yield lead",
+        "",
+        "def top_leads(leads: list[Lead], minimum: int = 50) -> list[str]:",
+        "    good = []",
+        "    for lead in leads:",
+        "        if lead.score >= minimum:",
+        "            good.append(lead)",
+        "    names = []",
+        "    for lead in sorted(good, key=lambda lead: (-lead.score, lead.name)):",
+        "        names.append(lead.name)",
+        "    return names"
+      ],
+      [
+        "class FakeLLM:",
+        "    \"\"\"Gives back the saved replies, one after the other. No internet, no cost.\"\"\"",
+        "    def __init__(self, replies):",
+        "        self.replies = list(replies)",
+        "        self.prompts = []",
+        "",
+        "    def ask(self, prompt):",
+        "        self.prompts.append(prompt)",
+        "        return self.replies[len(self.prompts) - 1]",
+        "",
+        "from collections.abc import Iterator",
+        "from dataclasses import dataclass",
+        "",
+        "class BadReply(Exception):",
+        "    pass",
+        "",
+        "@dataclass",
+        "class Lead:",
+        "    name: str",
+        "    message: str",
+        "    score: int | None = None",
+        "",
+        "def parse_score(reply: str) -> int:",
+        "    parts = reply.lower().split(\"score:\")",
+        "    if len(parts) != 2:",
+        "        raise BadReply(f\"no score in: {reply}\")",
+        "    try:",
+        "        score = int(parts[1])",
+        "    except ValueError:",
+        "        raise BadReply(f\"not a number: {reply}\")",
+        "    if score < 0 or score > 100:",
+        "        raise BadReply(f\"out of range: {reply}\")",
+        "    return score",
+        "",
+        "class LeadScorer:",
+        "    def __init__(self, llm, tries: int = 3):",
+        "        self.llm = llm",
+        "        self.tries = tries",
+        "        self.failed = 0",
+        "",
+        "    def score(self, lead: Lead) -> None:",
+        "        for attempt in range(self.tries):",
+        "            reply = self.llm.ask(lead.message)",
+        "            try:",
+        "                lead.score = parse_score(reply)",
+        "            except BadReply:",
+        "                continue",
+        "",
+        "def score_all(scorer: LeadScorer, leads: list[Lead]) -> Iterator[Lead]:",
+        "    for lead in leads:",
+        "        scorer.score(lead)",
+        "        yield lead",
+        "",
+        "def top_leads(leads: list[Lead], minimum: int = 50) -> list[str]:",
+        "    good = []",
+        "    for lead in leads:",
+        "        if lead.score is not None and lead.score >= minimum:",
+        "            good.append(lead)",
+        "    names = []",
+        "    for lead in sorted(good, key=lambda lead: (-lead.score, lead.name)):",
+        "        names.append(lead.name)",
+        "    return names"
+      ],
+      [
+        "class FakeLLM:",
+        "    \"\"\"Gives back the saved replies, one after the other. No internet, no cost.\"\"\"",
+        "    def __init__(self, replies):",
+        "        self.replies = list(replies)",
+        "        self.prompts = []",
+        "",
+        "    def ask(self, prompt):",
+        "        self.prompts.append(prompt)",
+        "        return self.replies[len(self.prompts) - 1]",
+        "",
+        "from collections.abc import Iterator",
+        "from dataclasses import dataclass",
+        "",
+        "class BadReply(Exception):",
+        "    pass",
+        "",
+        "@dataclass",
+        "class Lead:",
+        "    name: str",
+        "    message: str",
+        "    score: int | None = None",
+        "",
+        "def parse_score(reply: str) -> int:",
+        "    parts = reply.lower().split(\"score:\")",
+        "    if len(parts) != 2:",
+        "        raise BadReply(f\"no score in: {reply}\")",
+        "    try:",
+        "        score = int(parts[1])",
+        "    except ValueError:",
+        "        raise BadReply(f\"not a number: {reply}\")",
+        "    if score < 0 or score > 100:",
+        "        raise BadReply(f\"out of range: {reply}\")",
+        "    return score",
+        "",
+        "class LeadScorer:",
+        "    def __init__(self, llm, tries: int = 3):",
+        "        self.llm = llm",
+        "        self.tries = tries",
+        "        self.failed = 0",
+        "",
+        "    def score(self, lead: Lead) -> None:",
+        "        for attempt in range(self.tries):",
+        "            reply = self.llm.ask(lead.message)",
+        "            try:",
+        "                lead.score = parse_score(reply)",
+        "                return",
+        "            except BadReply:",
+        "                continue",
+        "        self.failed += 1",
+        "",
+        "def score_all(scorer: LeadScorer, leads: list[Lead]) -> Iterator[Lead]:",
+        "    for lead in leads:",
+        "        scorer.score(lead)",
+        "    return leads",
+        "",
+        "def top_leads(leads: list[Lead], minimum: int = 50) -> list[str]:",
+        "    good = []",
+        "    for lead in leads:",
+        "        if lead.score is not None and lead.score >= minimum:",
+        "            good.append(lead)",
+        "    names = []",
+        "    for lead in sorted(good, key=lambda lead: lead.score):",
+        "        names.append(lead.name)",
+        "    return names"
+      ]
+    ],
+    "tests": [
+      {
+        "name": "parse_score reads good replies",
+        "code": [
+          "for reply, wanted in ((\"Score: 80\", 80), (\"  score:   7 \", 7), (\"SCORE: 0\", 0), (\"score:100\", 100)):",
+          "    got = call(\"parse_score\", reply)",
+          "    check(got == wanted, f\"parse_score({reply!r}) should give {wanted}. Yours gave {got!r}.\")"
+        ]
+      },
+      {
+        "name": "parse_score raises BadReply",
+        "code": [
+          "kind = var(\"BadReply\")",
+          "for reply in (\"80\", \"Score: high\", \"Score: 101\", \"Score: -5\", \"\"):",
+          "    try:",
+          "        got = f\"gave back {var('parse_score')(reply)!r}\"",
+          "    except kind:",
+          "        continue",
+          "    except Exception as problem:",
+          "        got = f\"raised {type(problem).__name__}\"",
+          "    check(False, f\"parse_score({reply!r}) should raise BadReply. Yours {got}.\")"
+        ]
+      },
+      {
+        "name": "Lead is a dataclass",
+        "code": [
+          "from dataclasses import is_dataclass",
+          "check(is_dataclass(var(\"Lead\")), \"Write @dataclass above the class Lead.\")",
+          "lead = call(\"Lead\", \"Asha\", \"I need a bot\")",
+          "got = (lead.name, lead.message, lead.score)",
+          "check(got == (\"Asha\", \"I need a bot\", None), f\"Lead('Asha', 'I need a bot') should have the score None. Yours: {got}.\")"
+        ]
+      },
+      {
+        "name": "LeadScorer asks again after a bad reply",
+        "code": [
+          "llm = call(\"FakeLLM\", [\"hello\", \"Score: lots\", \"Score: 65\", \"Score: 1\"])",
+          "scorer = call(\"LeadScorer\", llm)",
+          "lead = call(\"Lead\", \"Asha\", \"I need a bot\")",
+          "scorer.score(lead)",
+          "check(lead.score == 65, f\"Reply number 3 is good. The score should be 65. Yours is {lead.score!r}.\")",
+          "check(llm.prompts == [\"I need a bot\"] * 3, f\"The LLM should get the message 3 times, then stop. Yours sent {llm.prompts!r}.\")",
+          "check(scorer.failed == 0, f\"failed should stay 0 after a good reply. Yours is {scorer.failed!r}.\")"
+        ]
+      },
+      {
+        "name": "LeadScorer gives up after all tries",
+        "code": [
+          "llm = call(\"FakeLLM\", [\"no\", \"no\", \"Score: 90\"])",
+          "scorer = call(\"LeadScorer\", llm, tries=2)",
+          "lead = call(\"Lead\", \"Ravi\", \"Hi\")",
+          "scorer.score(lead)",
+          "check(len(llm.prompts) == 2, f\"With tries=2, expected 2 calls. Yours made {len(llm.prompts)}.\")",
+          "check(lead.score is None, f\"If all tries fail, the score should stay None. Yours is {lead.score!r}.\")",
+          "check(scorer.failed == 1, f\"failed should be 1. Yours is {scorer.failed!r}.\")"
+        ]
+      },
+      {
+        "name": "score_all works one lead at a time",
+        "code": [
+          "llm = call(\"FakeLLM\", [\"Score: 10\", \"Score: 20\", \"Score: 30\", \"Score: 40\", \"Score: 50\", \"Score: 60\"])",
+          "leads = [call(\"Lead\", \"a\", \"1\"), call(\"Lead\", \"b\", \"2\")]",
+          "gen = call(\"score_all\", call(\"LeadScorer\", llm), leads)",
+          "check(hasattr(gen, \"__next__\"), f\"score_all should be a generator. Yours gave {type(gen).__name__}. Use yield.\")",
+          "first = next(gen)",
+          "check((first.name, first.score) == (\"a\", 10), f\"The first lead should be a with score 10. Yours is {first.name!r} with {first.score!r}.\")",
+          "check(len(llm.prompts) == 1, f\"After the first lead, the LLM should have 1 call. Yours has {len(llm.prompts)}.\")",
+          "check([lead.score for lead in gen] == [20], \"The second lead should have score 20.\")"
+        ]
+      },
+      {
+        "name": "top_leads sorts and filters",
+        "code": [
+          "leads = [call(\"Lead\", n, \"\", s) for n, s in ((\"Ravi\", 70), (\"Zoya\", 95), (\"Asha\", 70), (\"Dev\", 20), (\"Meera\", None), (\"Om\", 50))]",
+          "got = call(\"top_leads\", leads)",
+          "check(got == [\"Zoya\", \"Asha\", \"Ravi\", \"Om\"], f\"Expected ['Zoya', 'Asha', 'Ravi', 'Om']. Yours gave {got!r}.\")",
+          "got = call(\"top_leads\", leads, minimum=80)",
+          "check(got == [\"Zoya\"], f\"With minimum=80, expected ['Zoya']. Yours gave {got!r}.\")"
+        ]
+      }
+    ]
+  }
 }

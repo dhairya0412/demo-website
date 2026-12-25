@@ -102,48 +102,39 @@
         },
         {
           "id": "2.10",
-          "title": "Recursion",
-          "todo": true
+          "title": "Recursion"
         },
         {
           "id": "2.11",
-          "title": "Raise, finally and custom errors",
-          "todo": true
+          "title": "Raise, finally and custom errors"
         },
         {
           "id": "2.12",
-          "title": "Inheritance",
-          "todo": true
+          "title": "Inheritance"
         },
         {
           "id": "2.13",
-          "title": "Special methods and properties",
-          "todo": true
+          "title": "Special methods and properties"
         },
         {
           "id": "2.14",
-          "title": "Dataclasses and enums",
-          "todo": true
+          "title": "Dataclasses and enums"
         },
         {
           "id": "2.15",
-          "title": "Iterators and generators",
-          "todo": true
+          "title": "Iterators and generators"
         },
         {
           "id": "2.16",
-          "title": "Decorators",
-          "todo": true
+          "title": "Decorators"
         },
         {
           "id": "2.17",
-          "title": "Context managers and with",
-          "todo": true
+          "title": "Context managers and with"
         },
         {
           "id": "2.18",
-          "title": "Abstract classes and protocols",
-          "todo": true
+          "title": "Abstract classes and protocols"
         }
       ]
     },

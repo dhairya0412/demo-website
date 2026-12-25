@@ -8,9 +8,9 @@ Plain HTML, CSS and JavaScript. No framework, build step, backend, login or paid
 - [x] Phase 1: app shell, Today, Learn, Lesson, Python runner, Backup, Unit 1 lessons 1.1 to 1.6
 - [x] Unit 1 lessons 1.7 to 1.13, added so the course covers the full Python language
 - [x] Phase 2: Review, Tests, placement test, Unit 1 mini project, Career page
-- [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. Unit 2 has 18 lessons, so it takes two sessions.
-  - [x] 2.1 to 2.9
-  - [ ] 2.10 to 2.18 and the Unit 2 mini project. Then remove `todo` in `curriculum.json`.
+- [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. A long unit may take two sessions: mark its missing lessons with `"todo": true` in `curriculum.json`.
+  - [x] Unit 2: 18 lessons and the mini project
+  - [ ] Unit 3: 12 lessons and the mini project
 
 Stop after each phase, and after each unit, so the learner can test. Update this list each time.
 
