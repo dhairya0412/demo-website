@@ -30,7 +30,7 @@ python -c "import http.server as h; h.SimpleHTTPRequestHandler.extensions_map.up
 python scripts/validate.py
 ```
 
-It runs every example, question, solution and blank starter. It needs Python 3.10 or newer, and nothing else.
+It runs every example, question, solution and blank starter. It needs Python 3.10 or newer, and Pydantic: `python -m pip install pydantic`.
 
 ## Host it on GitHub Pages
 
@@ -43,4 +43,4 @@ Progress is saved in one browser on one device. Use the Backup page to export an
 
 ## Libraries in `vendor/`
 
-Pyodide 314.0.8 (MPL-2.0), CodeMirror 6 (MIT), Atkinson Hyperlegible fonts (OFL-1.1). Licences are next to the files.
+Pyodide 314.0.8 (MPL-2.0), Pydantic 2.12.5 and its parts (MIT, typing_extensions PSF-2.0), CodeMirror 6 (MIT), Atkinson Hyperlegible fonts (OFL-1.1). Licences are next to the files.

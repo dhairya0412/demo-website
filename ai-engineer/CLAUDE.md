@@ -11,7 +11,8 @@ Plain HTML, CSS and JavaScript. No framework, build step, backend, login or paid
 - [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. A long unit may take two sessions: mark its missing lessons with `"todo": true` in `curriculum.json`.
   - [x] Unit 2: 18 lessons and the mini project
   - [x] Unit 3: 12 lessons and the mini project
-  - [ ] Unit 4: LLM APIs, and its mini project
+  - [x] Unit 4: 6 lessons and the mini project
+  - [ ] Unit 5, and its mini project
 
 Stop after each phase, and after each unit, so the learner can test. Update this list each time.
 
@@ -21,7 +22,7 @@ Stop after each phase, and after each unit, so the learner can test. Update this
 - No emojis, gradients, fake numbers or sample progress. One accent colour (`--accent`). Right and wrong use words, not red and green.
 - Empty screens say what to do next.
 - Must work at 360px wide, in light and dark mode, and by keyboard.
-- Never ask for or store an API key in the browser. Use `fake_llm()` for LLM lessons.
+- Never ask for or store an API key in the browser. Use `py/fake_llm.py` for LLM lessons.
 - Put user text and content on the page as text (`h()` in `js/dom.js`), never as HTML.
 - Use only relative paths. The app is hosted in a subfolder.
 - Finish the check list at the end of this file before you say work is done. Say clearly what is broken or not tested.
@@ -40,13 +41,15 @@ Stop after each phase, and after each unit, so the learner can test. Update this
 | `js/screens/` | one file for each page |
 | `js/runner.js`, `js/py-worker.js` | Pyodide in a module worker, 10-second limit |
 | `py/harness.py` | runs code and hidden tests. The browser and `validate.py` both use it |
+| `py/fake_llm.py` | free stand-in for the `anthropic` package |
+| `py/fake_web.py` | stand-in for `requests`, with a small site at `https://shop.test` |
 | `js/quiz.js`, `js/write.js`, `js/ask.js`, `js/parts.js` | lesson steps |
 | `content/curriculum.json` | all units and lesson titles. `file` is null until the unit is written. `todo` marks a lesson that is not written yet |
 | `js/laptop.js` | the "Do it on your laptop" part of a lesson |
 | `content/unit-N.json` | lessons and the unit's mini project |
 | `content/career.json` | skills with demand, words and lessons, salary, portfolio |
 | `content/interview.json` | 60 interview questions, 10 for each topic |
-| `vendor/` | Pyodide 314.0.8, CodeMirror 6 bundle, fonts. All local, so it works offline |
+| `vendor/` | Pyodide 314.0.8 with Pydantic 2.12.5, CodeMirror 6 bundle, fonts. All local, so it works offline |
 
 To update CodeMirror, see `scripts/codemirror-entry.js`.
 
@@ -80,7 +83,7 @@ To update CodeMirror, see `scripts/codemirror-entry.js`.
 1. Write `content/unit-N.json` with `lessons` and `project`. Set `file` for the unit in `curriculum.json`. Tests, badges, reviews, placement and skill levels then work without code changes.
 2. The project has the fields of a lesson task and a `title`. Its `starter` may hold data, but it must fail the tests.
 3. The final test opens when all 8 units have a file and all unit tests are passed.
-4. If a unit needs a package outside the standard library (for example NumPy or Pydantic), the browser runner must load it first. That is not built yet.
+4. Pydantic is the only extra package in the browser. `js/py-worker.js` loads it when the code contains the word `pydantic`. To add another (for example NumPy), take the files named in `vendor/pyodide/pyodide-lock.json` from the Pyodide release on GitHub, check their sha256, put them in `vendor/pyodide/` and extend `loadPackages()`.
 
 ## Lesson format
 
@@ -138,6 +141,15 @@ Each test is Python code with these tools:
 Each run starts in its own empty folder, which is deleted afterwards. So lessons may write files and SQLite databases. The hidden tests of one run share a folder, so use a different file name in each test.
 
 The browser Python has no time zone names: `ZoneInfo("Asia/Kolkata")` fails. Use `timezone(timedelta(hours=5, minutes=30))`.
+
+### LLM and web lessons
+
+- In the browser: `from fake_llm import Anthropic` and `import fake_web as requests`. On the laptop only the import line changes. Keep it that way: the fakes must have the names, arguments, errors and reply shape of the real packages.
+- Only the fake has `Anthropic(replies=[...])`, `client.calls` and `reply(text, stop_reason=...)`.
+- The fake was compared with `anthropic` 2.25.0. In this version `create()` has no `temperature` (it raises `TypeError`), a `thinking` block can come before the text, and 429 and 5xx are tried 2 more times by the package.
+- The model in the lessons is `claude-opus-5-6`. The owner has not chosen a company. Claude was a default.
+- No lesson may need a paid key to be finished. Give a free way to complete the laptop task.
+- Prices change. Let functions take the price as an argument.
 
 ### Laptop tasks
 

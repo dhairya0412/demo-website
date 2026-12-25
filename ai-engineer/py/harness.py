@@ -14,6 +14,11 @@ import tempfile
 import traceback
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 
+# Each run has its own folder. This keeps fake_web and fake_llm next to this file importable.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.append(_HERE)
+
 FILENAME = "<your code>"
 MAX_OUTPUT = 20000
 
@@ -30,6 +35,10 @@ HELP = {
     "JSONDecodeError": "This text is not correct JSON. Print it first. Check quotes, commas and extra text around it.",
     "FileNotFoundError": "This file does not exist. Check the name. Each run starts with an empty folder.",
     "OperationalError": "The database cannot run this SQL. Check the table name, the column names and the commas.",
+    "ModuleNotFoundError": "This page has standard Python, pydantic, fake_web and fake_llm. Install other packages on your laptop.",
+    "ValidationError": "The data does not fit your Pydantic model. The message names the field that is wrong.",
+    "APIStatusError": "The API refused the request. The message says what is wrong with it.",
+    "RequestException": "The web request failed. Check the address and the status code.",
     "EOFError": "input() does not work on this page. Put the value in a variable.",
 }
 
@@ -98,6 +107,8 @@ def _execute(source, tree=None):
     old_stdin, sys.stdin = sys.stdin, io.StringIO("")
     error = None
     linecache.cache.pop(FILENAME, None)
+    if "fake_web" in sys.modules:
+        sys.modules["fake_web"].reset()
     try:
         with redirect_stdout(buffer), redirect_stderr(buffer):
             exec(compile(tree or source, FILENAME, "exec"), namespace)
@@ -180,7 +191,7 @@ def _run_tests(source, tests):
             raise Fail(f"Your code stopped when {shown}. {problem['text']}")
         return Result(space, text)
 
-    def call(name, *args, **kwargs):
+    def call(name, /, *args, **kwargs):
         """Call a function or class the learner wrote. What it prints is dropped."""
         target = Result(namespace, output).var(name)
         shown = ", ".join([*map(repr, args), *(f"{k}={v!r}" for k, v in kwargs.items())])

@@ -49,12 +49,19 @@ async function runJob(job) {
       current = null;
       resolve(value);
     };
-    const timer = setTimeout(() => {
-      stop();
-      warmUp();
-      finish(problem("TimeLimit", "Stopped after 10 seconds.", "Your code may have a loop that never ends."));
-    }, LIMIT_MS);
+    let timer;
     current = (data) => {
+      // The time limit starts with the learner's code, not with loading a package.
+      if (data.type === "running" && data.id === id) {
+        timer = setTimeout(() => {
+          stop();
+          warmUp();
+          finish(problem("TimeLimit", "Stopped after 10 seconds.", "Your code may have a loop that never ends."));
+        }, LIMIT_MS);
+      }
+      if (data.type === "no-package" && data.id === id) {
+        finish(problem("LoadError", `Pydantic did not load. ${data.message}`, "Reload the page and try again."));
+      }
       if (data.type === "result" && data.id === id) finish(data.result);
       if (data.type === "crashed") {
         stop();

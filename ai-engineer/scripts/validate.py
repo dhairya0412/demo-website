@@ -3,7 +3,7 @@
     python scripts/validate.py
 
 It runs each example, each checkable question, each solution and each blank
-starter. It needs only standard Python 3.10 or newer.
+starter. It needs Python 3.10 or newer, and Pydantic: pip install pydantic
 """
 import faulthandler
 import json
@@ -16,6 +16,11 @@ sys.path.insert(0, str(ROOT / "py"))
 sys.dont_write_bytecode = True
 
 import harness  # noqa: E402
+
+try:
+    import pydantic  # noqa: E402, F401
+except ModuleNotFoundError:
+    sys.exit("Unit 4 lessons need Pydantic. Run this first: pip install pydantic")
 
 LESSON_FIELDS = ["id", "title", "why", "concept", "example", "questions", "task"]
 LAPTOP_FIELDS = ["steps", "report"]
