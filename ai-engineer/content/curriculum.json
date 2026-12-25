@@ -141,7 +141,7 @@
     {
       "id": 3,
       "title": "Data",
-      "file": null,
+      "file": "content/unit-3.json",
       "lessons": [
         {
           "id": "3.1",

@@ -10,7 +10,8 @@ Plain HTML, CSS and JavaScript. No framework, build step, backend, login or paid
 - [x] Phase 2: Review, Tests, placement test, Unit 1 mini project, Career page
 - [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. A long unit may take two sessions: mark its missing lessons with `"todo": true` in `curriculum.json`.
   - [x] Unit 2: 18 lessons and the mini project
-  - [ ] Unit 3: 12 lessons and the mini project
+  - [x] Unit 3: 12 lessons and the mini project
+  - [ ] Unit 4: LLM APIs, and its mini project
 
 Stop after each phase, and after each unit, so the learner can test. Update this list each time.
 
@@ -133,6 +134,10 @@ Each test is Python code with these tools:
 - `check(condition, "message")`: the message says what was expected and what the code gave
 - `call("name", ...)`: calls a function or class the learner wrote. Use it in tasks about functions. A crash becomes a clear message.
 - `run_with(name=value)`: runs the code again with other starting values. The result has `.var()`, `.out` and `.lines`. Use it in tasks without functions, so fixed answers fail.
+
+Each run starts in its own empty folder, which is deleted afterwards. So lessons may write files and SQLite databases. The hidden tests of one run share a folder, so use a different file name in each test.
+
+The browser Python has no time zone names: `ZoneInfo("Asia/Kolkata")` fails. Use `timezone(timedelta(hours=5, minutes=30))`.
 
 ### Laptop tasks
 

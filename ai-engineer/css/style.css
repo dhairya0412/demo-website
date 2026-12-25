@@ -202,4 +202,4 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
 @media (prefers-reduced-motion: no-preference) { button, a { transition: background-color .12s; } }
 .laptop { margin: 1.5rem 0 2rem; }
 .laptop li { margin-bottom: .75rem; }
-.laptop pre { margin: .4rem 0; }
+.laptop pre { margin: .4rem 0; white-space: pre; overflow-x: auto; overflow-wrap: normal; }

@@ -1,0 +1,4376 @@
+{
+  "unit": 3,
+  "title": "Data",
+  "lessons": [
+    {
+      "id": "3.1",
+      "title": "JSON",
+      "why": "LLM APIs send and receive JSON. You also ask models to answer in JSON, so your code can read the reply.",
+      "concept": {
+        "text": [
+          "JSON is text that holds data. It looks like Python dictionaries and lists, but it is only text until you read it.",
+          "`json.loads(text)` turns JSON text into Python data. `json.dumps(data)` turns Python data into JSON text. The `s` stands for string.",
+          "JSON is strict: only double quotes, no comma after the last item, and `true`, `false` and `null` in place of `True`, `False` and `None`.",
+          "`dumps` has two useful settings. `indent=2` makes the text easy to read. `ensure_ascii=False` keeps letters like हिंदी as they are.",
+          "Broken JSON raises `json.JSONDecodeError`. LLMs often add extra text around the JSON, so always expect this error."
+        ],
+        "make": "This is like the JSON modules: Parse JSON is `loads`, Create JSON is `dumps`."
+      },
+      "example": {
+        "code": [
+          "import json",
+          "",
+          "reply = '{\"name\": \"Asha\", \"vip\": true, \"phone\": null}'",
+          "lead = json.loads(reply)",
+          "print(lead[\"name\"], lead[\"vip\"], lead[\"phone\"])",
+          "",
+          "print(json.dumps({\"ok\": True, \"tags\": [\"new\"]}))",
+          "print(json.dumps({\"city\": \"जयपुर\"}, ensure_ascii=False))",
+          "",
+          "try:",
+          "    json.loads(\"Sure! Here is the JSON: {}\")",
+          "except json.JSONDecodeError:",
+          "    print(\"not clean JSON\")"
+        ],
+        "output": [
+          "Asha True None",
+          "{\"ok\": true, \"tags\": [\"new\"]}",
+          "{\"city\": \"जयपुर\"}",
+          "not clean JSON"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.1-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `json.loads` give you?",
+          "options": [
+            "Python data, made from JSON text",
+            "JSON text, made from Python data",
+            "A file with JSON in it",
+            "A list of all keys in the text"
+          ],
+          "answer": 0,
+          "hint": "The `s` stands for string. Is the string the input or the output?",
+          "explain": "`loads` reads a string and gives back Python data. `dumps` goes the other way."
+        },
+        {
+          "id": "3.1-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import json",
+            "",
+            "data = json.loads('{\"score\": 80, \"done\": false}')",
+            "print(data[\"score\"] + 5)",
+            "print(data[\"done\"])"
+          ],
+          "answer": [
+            "85",
+            "False"
+          ],
+          "hint": "After `loads`, the values are normal Python values. How does Python write `false`?",
+          "explain": "`80` becomes a number, so you can add to it. `false` becomes `False`."
+        },
+        {
+          "id": "3.1-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print Ravi. It stops with an error. Which change fixes it?",
+          "code": [
+            "import json",
+            "",
+            "text = \"{'name': 'Ravi'}\"",
+            "print(json.loads(text)[\"name\"])"
+          ],
+          "options": [
+            "Line 3: use double quotes inside: `'{\"name\": \"Ravi\"}'`",
+            "Line 3: remove the quotes around the text",
+            "Line 4: `json.dumps(text)[\"name\"]`",
+            "Line 4: `json.loads(text).name`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import json",
+            "",
+            "text = '{\"name\": \"Ravi\"}'",
+            "print(json.loads(text)[\"name\"])"
+          ],
+          "output": [
+            "Ravi"
+          ],
+          "error": "JSONDecodeError",
+          "hint": "JSON is strict about one kind of quote.",
+          "explain": "JSON allows only double quotes around keys and texts."
+        },
+        {
+          "id": "3.1-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to turn the dictionary into JSON text.",
+          "code": [
+            "import json",
+            "",
+            "print(json.____({\"ok\": None}))"
+          ],
+          "answer": "dumps",
+          "accept": [],
+          "output": [
+            "{\"ok\": null}"
+          ],
+          "hint": "It is the other direction of `loads`.",
+          "explain": "`dumps` makes text. `None` becomes `null`."
+        },
+        {
+          "id": "3.1-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import json",
+            "",
+            "text = json.dumps({\"id\": 7})",
+            "print(type(text) == str)",
+            "print(json.loads(text) == {\"id\": 7})"
+          ],
+          "answer": [
+            "True",
+            "True"
+          ],
+          "hint": "What type does `dumps` give? What do you get when you read it again?",
+          "explain": "`dumps` gives text. `loads` turns it back into the same dictionary."
+        },
+        {
+          "id": "3.1-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "An LLM replies with JSON, but your code must not crash. What do you do?",
+          "options": [
+            "Put `json.loads` in `try` and catch `JSONDecodeError`",
+            "Use `json.dumps`, because it never fails",
+            "Trust the reply, because you asked for JSON",
+            "Change all double quotes to single quotes"
+          ],
+          "answer": 0,
+          "hint": "Can you be sure that the reply is correct JSON?",
+          "explain": "A model can add text or make a mistake. Catch the error and decide what to do."
+        },
+        {
+          "id": "3.1-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to make the JSON easy to read, with 2 spaces.",
+          "code": [
+            "import json",
+            "",
+            "print(json.dumps({\"a\": 1}, ____=2))"
+          ],
+          "answer": "indent",
+          "accept": [],
+          "output": [
+            "{",
+            "  \"a\": 1",
+            "}"
+          ],
+          "hint": "It is the word for spaces at the start of a line.",
+          "explain": "`indent=2` puts each item on its own line."
+        },
+        {
+          "id": "3.1-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print हाँ inside the JSON. It prints codes like \\u0939. Which change fixes it?",
+          "code": [
+            "import json",
+            "",
+            "print(json.dumps({\"reply\": \"हाँ\"}))"
+          ],
+          "options": [
+            "Line 3: add `ensure_ascii=False`",
+            "Line 3: add `indent=2`",
+            "Line 3: use `json.loads`",
+            "Line 3: use single quotes in the text"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import json",
+            "",
+            "print(json.dumps({\"reply\": \"हाँ\"}, ensure_ascii=False))"
+          ],
+          "output": [
+            "{\"reply\": \"हाँ\"}"
+          ],
+          "error": null,
+          "hint": "One setting decides if letters outside English stay as they are.",
+          "explain": "`ensure_ascii=False` keeps all letters as they are."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Read the JSON that an LLM sends back, even if it added extra text.",
+          "1. Write `parse_reply(reply)`. It takes the reply as text and gives back a dictionary.",
+          "2. The model can write text before and after the JSON. So use only the part from the first `{` to the last `}`.",
+          "Tip: `reply.find(\"{\")` gives the position of the first `{`. `reply.rfind(\"}\")` gives the position of the last `}`.",
+          "3. If the JSON is broken or missing, give back `None`. Do not let the error go on.",
+          "4. Write `to_json(data)`. It gives back JSON text with 2 spaces of indent. Hindi letters stay as they are."
+        ],
+        "starter": "",
+        "solution": [
+          "import json",
+          "",
+          "def parse_reply(reply):",
+          "    start = reply.find(\"{\")",
+          "    end = reply.rfind(\"}\")",
+          "    try:",
+          "        return json.loads(reply[start:end + 1])",
+          "    except json.JSONDecodeError:",
+          "        return None",
+          "",
+          "def to_json(data):",
+          "    return json.dumps(data, indent=2, ensure_ascii=False)"
+        ],
+        "wrong_solutions": [
+          [
+            "import json",
+            "",
+            "def parse_reply(reply):",
+            "    try:",
+            "        return json.loads(reply)",
+            "    except json.JSONDecodeError:",
+            "        return None",
+            "",
+            "def to_json(data):",
+            "    return json.dumps(data, indent=2)"
+          ],
+          [
+            "import json",
+            "",
+            "def parse_reply(reply):",
+            "    start = reply.find(\"{\")",
+            "    end = reply.find(\"}\")",
+            "    return json.loads(reply[start:end + 1])",
+            "",
+            "def to_json(data):",
+            "    return str(data)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "Clean JSON is read",
+            "code": [
+              "got = call(\"parse_reply\", '{\"score\": 80, \"vip\": true}')",
+              "check(got == {\"score\": 80, \"vip\": True}, f\"Expected {{'score': 80, 'vip': True}}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Extra text around the JSON is ignored",
+            "code": [
+              "got = call(\"parse_reply\", 'Sure! Here it is:\\n```json\\n{\"score\": 80}\\n```\\nAnything else?')",
+              "check(got == {\"score\": 80}, f\"With text around the JSON, expected {{'score': 80}}. Yours gave {got!r}. Cut from the first {{ to the last }}.\")"
+            ]
+          },
+          {
+            "name": "Inner brackets work",
+            "code": [
+              "got = call(\"parse_reply\", 'Result: {\"lead\": {\"name\": \"Asha\"}, \"ok\": true} Done.')",
+              "check(got == {\"lead\": {\"name\": \"Asha\"}, \"ok\": True}, f\"With a dictionary inside, expected the full data. Yours gave {got!r}. Use the last }}, not the first.\")"
+            ]
+          },
+          {
+            "name": "Broken replies give None",
+            "code": [
+              "for reply in (\"I cannot do that.\", \"{score: 80}\", \"\", \"} {\"):",
+              "    got = call(\"parse_reply\", reply)",
+              "    check(got is None, f\"parse_reply({reply!r}) should give None. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "to_json is easy to read",
+            "code": [
+              "import json",
+              "data = {\"city\": \"जयपुर\", \"ok\": None}",
+              "got = call(\"to_json\", data)",
+              "check(isinstance(got, str), f\"to_json should give back text. Yours gave {type(got).__name__}.\")",
+              "check(\"जयपुर\" in got, f\"Hindi letters should stay as they are. Yours gave {got!r}. Use ensure_ascii=False.\")",
+              "check(got == json.dumps(data, indent=2, ensure_ascii=False), f\"Expected JSON with indent=2. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2",
+      "title": "Nested data",
+      "why": "An LLM reply comes inside lists and dictionaries, many levels deep. You must take out the right part safely.",
+      "concept": {
+        "text": [
+          "Real data has levels: dictionaries inside lists inside dictionaries. Go in one step at a time, from left to right:",
+          "`response[\"choices\"][0][\"message\"][\"content\"]`",
+          "Text in the brackets is a key of a dictionary. A number is a position in a list.",
+          "Not sure about the shape? Print `type(x)`, and the keys with `list(x)`, at each level.",
+          "Parts can be missing. `data.get(\"user\", {})` gives an empty dictionary if there is no `user`. Then the next `.get()` still works.",
+          "But if the key exists with the value `None`, `.get` gives `None`. Then `(data.get(\"user\") or {})` is safer.",
+          "An empty list has no position 0. Check it before you use `[0]`."
+        ],
+        "make": "This is like a path such as `choices[1].message.content`. Python starts to count at 0."
+      },
+      "example": {
+        "code": [
+          "response = {",
+          "    \"model\": \"small\",",
+          "    \"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"Hi!\"}}],",
+          "    \"usage\": {\"input\": 12, \"output\": 3},",
+          "}",
+          "print(response[\"choices\"][0][\"message\"][\"content\"])",
+          "print(response[\"usage\"][\"input\"] + response[\"usage\"][\"output\"])",
+          "print(response.get(\"error\", {}).get(\"text\", \"no error\"))",
+          "",
+          "for choice in response[\"choices\"]:",
+          "    for key, value in choice[\"message\"].items():",
+          "        print(key, \"=\", value)"
+        ],
+        "output": [
+          "Hi!",
+          "15",
+          "no error",
+          "role = assistant",
+          "content = Hi!"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.2-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "`data = {\"leads\": [{\"name\": \"Asha\"}, {\"name\": \"Ravi\"}]}`. How do you get Ravi?",
+          "options": [
+            "`data[\"leads\"][1][\"name\"]`",
+            "`data[\"leads\"][\"name\"][1]`",
+            "`data[1][\"leads\"][\"name\"]`",
+            "`data[\"leads\"][2][\"name\"]`"
+          ],
+          "answer": 0,
+          "hint": "Go from left to right: dictionary, list, dictionary. Positions start at 0.",
+          "explain": "First the key `leads`, then position 1 in the list, then the key `name`."
+        },
+        {
+          "id": "3.2-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "order = {\"id\": 5, \"items\": [{\"name\": \"spa\", \"price\": 900}, {\"name\": \"cut\", \"price\": 300}]}",
+            "total = 0",
+            "for item in order[\"items\"]:",
+            "    total += item[\"price\"]",
+            "print(total)",
+            "print(order[\"items\"][-1][\"name\"])"
+          ],
+          "answer": [
+            "1200",
+            "cut"
+          ],
+          "hint": "Position -1 is the last item.",
+          "explain": "The loop adds both prices. The last item is the cut."
+        },
+        {
+          "id": "3.2-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print no city. It stops with an error. Which change fixes it?",
+          "code": [
+            "lead = {\"name\": \"Asha\"}",
+            "print(lead[\"profile\"].get(\"city\", \"no city\"))"
+          ],
+          "options": [
+            "Line 2: `lead.get(\"profile\", {}).get(\"city\", \"no city\")`",
+            "Line 2: `lead.get(\"profile\").get(\"city\", \"no city\")`",
+            "Line 2: `lead[\"profile\"][\"city\"]`",
+            "Line 2: `lead.get(\"city\", {})`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "lead = {\"name\": \"Asha\"}",
+            "print(lead.get(\"profile\", {}).get(\"city\", \"no city\"))"
+          ],
+          "output": [
+            "no city"
+          ],
+          "error": "KeyError",
+          "hint": "The first step fails. What can stand in for the missing dictionary?",
+          "explain": "With `{}` as the default, the second `.get()` has a dictionary to look in."
+        },
+        {
+          "id": "3.2-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to go into the first item of the list.",
+          "code": [
+            "reply = {\"choices\": [{\"text\": \"Hello\"}]}",
+            "print(reply[\"choices\"][____][\"text\"])"
+          ],
+          "answer": "0",
+          "accept": [],
+          "output": [
+            "Hello"
+          ],
+          "hint": "How does Python count positions?",
+          "explain": "Lists start at position 0."
+        },
+        {
+          "id": "3.2-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "user = {\"name\": \"Dev\", \"address\": None}",
+            "print(user.get(\"address\", {}))",
+            "print((user.get(\"address\") or {}).get(\"city\", \"?\"))"
+          ],
+          "answer": [
+            "None",
+            "?"
+          ],
+          "hint": "The key `address` exists. Does `.get` use the default then?",
+          "explain": "`.get` uses the default only if the key is missing. `or {}` also handles `None`."
+        },
+        {
+          "id": "3.2-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "`data` is a long API response. You do not know its shape. What do you do first?",
+          "options": [
+            "Print `type(data)` and its keys, one level at a time",
+            "Guess the path until there is no error",
+            "Turn it into text and search with `in`",
+            "Use only the first 100 characters"
+          ],
+          "answer": 0,
+          "hint": "Which way shows you the real shape?",
+          "explain": "Look at one level at a time. Then you know if you need a key or a position."
+        },
+        {
+          "id": "3.2-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so that a missing part does not stop the code.",
+          "code": [
+            "data = {\"id\": 1}",
+            "print(data.get(\"usage\", ____).get(\"tokens\", 0))"
+          ],
+          "answer": "{}",
+          "accept": [],
+          "output": [
+            "0"
+          ],
+          "hint": "The second `.get` needs a dictionary, even an empty one.",
+          "explain": "An empty dictionary has no `tokens`, so you get 0."
+        },
+        {
+          "id": "3.2-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print empty. It stops with an error. Which change fixes it?",
+          "code": [
+            "data = {\"results\": []}",
+            "if data[\"results\"][0]:",
+            "    print(\"found\")",
+            "else:",
+            "    print(\"empty\")"
+          ],
+          "options": [
+            "Line 2: `if data[\"results\"]:`",
+            "Line 2: `if data[\"results\"][1]:`",
+            "Line 2: `if data.get(\"results\")[0]:`",
+            "Line 4: `elif:`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "data = {\"results\": []}",
+            "if data[\"results\"]:",
+            "    print(\"found\")",
+            "else:",
+            "    print(\"empty\")"
+          ],
+          "output": [
+            "empty"
+          ],
+          "error": "IndexError",
+          "hint": "Is there a position 0 in an empty list?",
+          "explain": "An empty list counts as false. So check the list itself before you use a position."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Take the important parts out of LLM API responses. A response can be broken, and your code must not stop.",
+          "1. A good response looks like this: `{\"choices\": [{\"message\": {\"content\": \"Hi\"}}], \"usage\": {\"total_tokens\": 15}}`",
+          "2. Write `get_text(response)`. It gives back the `content` of the first choice.",
+          "3. If any part is missing, if `choices` is empty, or if a part is `None`, give back an empty text `\"\"`.",
+          "4. Write `total_tokens(responses)`. It takes a list of responses and adds up all `total_tokens`. A response without this number counts as 0."
+        ],
+        "starter": "",
+        "solution": [
+          "def get_text(response):",
+          "    choices = response.get(\"choices\") or []",
+          "    if not choices:",
+          "        return \"\"",
+          "    message = choices[0].get(\"message\") or {}",
+          "    return message.get(\"content\") or \"\"",
+          "",
+          "def total_tokens(responses):",
+          "    total = 0",
+          "    for response in responses:",
+          "        usage = response.get(\"usage\") or {}",
+          "        total += usage.get(\"total_tokens\") or 0",
+          "    return total"
+        ],
+        "wrong_solutions": [
+          [
+            "def get_text(response):",
+            "    return response.get(\"choices\", [{}])[0].get(\"message\", {}).get(\"content\", \"\")",
+            "",
+            "def total_tokens(responses):",
+            "    total = 0",
+            "    for response in responses:",
+            "        total += response[\"usage\"][\"total_tokens\"]",
+            "    return total"
+          ],
+          [
+            "def get_text(response):",
+            "    return response[\"choices\"][0][\"message\"][\"content\"]",
+            "",
+            "def total_tokens(responses):",
+            "    for response in responses:",
+            "        total = response.get(\"usage\", {}).get(\"total_tokens\", 0)",
+            "    return total"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "get_text reads a good response",
+            "code": [
+              "got = call(\"get_text\", {\"choices\": [{\"message\": {\"content\": \"Hi\"}}, {\"message\": {\"content\": \"Second\"}}]})",
+              "check(got == \"Hi\", f\"Expected the first content, 'Hi'. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Missing parts give an empty text",
+            "code": [
+              "for response in ({}, {\"choices\": []}, {\"choices\": [{}]}, {\"choices\": [{\"message\": {}}]}):",
+              "    got = call(\"get_text\", response)",
+              "    check(got == \"\", f\"get_text({response}) should give ''. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "None gives an empty text",
+            "code": [
+              "for response in ({\"choices\": None}, {\"choices\": [{\"message\": None}]}, {\"choices\": [{\"message\": {\"content\": None}}]}):",
+              "    got = call(\"get_text\", response)",
+              "    check(got == \"\", f\"get_text({response}) should give ''. Yours gave {got!r}. The key exists, but its value is None.\")"
+            ]
+          },
+          {
+            "name": "total_tokens adds all responses",
+            "code": [
+              "got = call(\"total_tokens\", [{\"usage\": {\"total_tokens\": 15}}, {\"usage\": {\"total_tokens\": 30}}])",
+              "check(got == 45, f\"15 and 30 should give 45. Yours gave {got!r}.\")",
+              "got = call(\"total_tokens\", [])",
+              "check(got == 0, f\"An empty list should give 0. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Responses without usage count as 0",
+            "code": [
+              "got = call(\"total_tokens\", [{\"usage\": {\"total_tokens\": 10}}, {}, {\"usage\": None}, {\"usage\": {}}])",
+              "check(got == 10, f\"Only 1 response has a number: 10. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.3",
+      "title": "Files and CSV",
+      "why": "Client data often comes as a CSV file from Excel or a CRM. You read it, clean it and save the result.",
+      "concept": {
+        "text": [
+          "`open` opens a file. Use it in `with`, so the file is always closed. The second value is the mode: `\"r\"` reads, `\"w\"` writes and deletes the old content, `\"a\"` adds at the end. Always write `encoding=\"utf-8\"`.",
+          "`file.read()` gives the full text. A `for` loop gives one line at a time, with `\\n` at the end.",
+          "A CSV file is a table in text form. `csv.DictReader(file)` gives each row as a dictionary. All values are text, so turn numbers into `int`. `csv.DictWriter` writes dictionaries as rows. For CSV files, add `newline=\"\"` to `open`.",
+          "Do not split CSV lines at the comma yourself. A value can have a comma inside quotes.",
+          "On this page, each run starts with an empty folder."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "import csv",
+          "",
+          "with open(\"leads.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+          "    writer = csv.DictWriter(file, fieldnames=[\"name\", \"budget\"])",
+          "    writer.writeheader()",
+          "    writer.writerow({\"name\": \"Asha, Pune\", \"budget\": 5000})",
+          "    writer.writerow({\"name\": \"Ravi\", \"budget\": 800})",
+          "",
+          "with open(\"leads.csv\", encoding=\"utf-8\", newline=\"\") as file:",
+          "    for row in csv.DictReader(file):",
+          "        print(row[\"name\"], int(row[\"budget\"]) + 1)",
+          "",
+          "with open(\"leads.csv\", encoding=\"utf-8\") as file:",
+          "    print(file.read().splitlines()[1])"
+        ],
+        "output": [
+          "Asha, Pune 5001",
+          "Ravi 801",
+          "\"Asha, Pune\",5000"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.3-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "A file has text in it. You open it with the mode `\"w\"`. What happens?",
+          "options": [
+            "The old text is deleted at once",
+            "New text is added at the end",
+            "You can read the file, but not write",
+            "Python asks if you are sure"
+          ],
+          "answer": 0,
+          "hint": "Which mode adds at the end?",
+          "explain": "`\"w\"` starts with an empty file. Use `\"a\"` to add at the end."
+        },
+        {
+          "id": "3.3-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "with open(\"log.txt\", \"w\", encoding=\"utf-8\") as file:",
+            "    file.write(\"one\\n\")",
+            "with open(\"log.txt\", \"a\", encoding=\"utf-8\") as file:",
+            "    file.write(\"two\\n\")",
+            "with open(\"log.txt\", encoding=\"utf-8\") as file:",
+            "    for line in file:",
+            "        print(line.strip())"
+          ],
+          "answer": [
+            "one",
+            "two"
+          ],
+          "hint": "What does the mode `\"a\"` do?",
+          "explain": "The second block adds a line. So the file has two lines."
+        },
+        {
+          "id": "3.3-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 15. It prints 105. Which change fixes it?",
+          "code": [
+            "import csv",
+            "",
+            "rows = csv.DictReader([\"item,price\", \"spa,10\"])",
+            "for row in rows:",
+            "    print(row[\"price\"] + \"5\")"
+          ],
+          "options": [
+            "Line 5: `print(int(row[\"price\"]) + 5)`",
+            "Line 5: `print(row[\"price\"] + 5)`",
+            "Line 5: `print(row[price] + \"5\")`",
+            "Line 3: `csv.DictWriter([\"item,price\", \"spa,10\"])`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import csv",
+            "",
+            "rows = csv.DictReader([\"item,price\", \"spa,10\"])",
+            "for row in rows:",
+            "    print(int(row[\"price\"]) + 5)"
+          ],
+          "output": [
+            "15"
+          ],
+          "error": null,
+          "hint": "Which type does every CSV value have?",
+          "explain": "CSV values are text. Turn them into numbers before you calculate."
+        },
+        {
+          "id": "3.3-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to read each row as a dictionary.",
+          "code": [
+            "import csv",
+            "",
+            "lines = [\"name,city\", \"Asha,Jaipur\"]",
+            "for row in csv.____(lines):",
+            "    print(row[\"city\"])"
+          ],
+          "answer": "DictReader",
+          "accept": [],
+          "output": [
+            "Jaipur"
+          ],
+          "hint": "The name says it: a dictionary, and a reader.",
+          "explain": "`DictReader` uses the first line as the keys."
+        },
+        {
+          "id": "3.3-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import csv",
+            "",
+            "lines = [\"name,note\", 'Ravi,\"cut, spa\"']",
+            "for row in csv.DictReader(lines):",
+            "    print(row[\"note\"])",
+            "print(lines[1].split(\",\")[1])"
+          ],
+          "answer": [
+            "cut, spa",
+            "\"cut"
+          ],
+          "hint": "The quotes keep the value together. Does `split` know this?",
+          "explain": "The csv module understands the quotes. `split` cuts at every comma, so the value breaks."
+        },
+        {
+          "id": "3.3-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Why do you open files in a `with` block?",
+          "options": [
+            "The file is closed, even after an error",
+            "The file opens much faster",
+            "The file is deleted at the end",
+            "The file cannot be changed by you"
+          ],
+          "answer": 0,
+          "hint": "You learned this in lesson 2.17.",
+          "explain": "`with` closes the file at the end in every case. Then all text is really saved."
+        },
+        {
+          "id": "3.3-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank with the mode that adds text at the end.",
+          "code": [
+            "for word in [\"a\", \"b\"]:",
+            "    with open(\"log.txt\", \"____\", encoding=\"utf-8\") as file:",
+            "        file.write(word)",
+            "with open(\"log.txt\", encoding=\"utf-8\") as file:",
+            "    print(file.read())"
+          ],
+          "answer": "a",
+          "accept": [],
+          "output": [
+            "ab"
+          ],
+          "hint": "It is the first letter of append.",
+          "explain": "`\"a\"` adds at the end. With `\"w\"`, only `b` would be left."
+        },
+        {
+          "id": "3.3-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 2. It stops with an error. Which change fixes it?",
+          "code": [
+            "import csv",
+            "",
+            "with open(\"t.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+            "    file.write(\"n\\n1\\n2\\n\")",
+            "with open(\"t.csv\", encoding=\"utf-8\", newline=\"\") as file:",
+            "    rows = csv.DictReader(file)",
+            "print(len(list(rows)))"
+          ],
+          "options": [
+            "Move `list(rows)` into the second `with` block",
+            "Line 7: `print(len(rows))`",
+            "Line 5: open with the mode `\"w\"`",
+            "Line 6: `rows = csv.DictWriter(file)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import csv",
+            "",
+            "with open(\"t.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+            "    file.write(\"n\\n1\\n2\\n\")",
+            "with open(\"t.csv\", encoding=\"utf-8\", newline=\"\") as file:",
+            "    rows = list(csv.DictReader(file))",
+            "print(len(rows))"
+          ],
+          "output": [
+            "2"
+          ],
+          "error": "ValueError",
+          "hint": "`DictReader` reads one row at a time. Is the file still open in line 7?",
+          "explain": "The file closes at the end of `with`. Read all rows before that."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Save leads in a CSV file, and read a messy CSV file from a client.",
+          "1. Write `save_leads(path, leads)`. `leads` is a list of dictionaries with `\"name\"` and `\"budget\"`. Write a CSV file with the header `name,budget` and one row for each lead.",
+          "2. Write `load_leads(path)`. It reads such a file and gives back a list of dictionaries. `\"budget\"` is a whole number. `\"name\"` has no outside spaces.",
+          "3. If the budget of a row is not a number, skip that row.",
+          "4. Write `add_log(path, text)`. It adds the text as a new line at the end of a text file. The old lines stay.",
+          "5. Use `encoding=\"utf-8\"` everywhere.",
+          "To try it, call your functions with a file name like `\"test.csv\"`."
+        ],
+        "starter": "",
+        "solution": [
+          "import csv",
+          "",
+          "def save_leads(path, leads):",
+          "    with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+          "        writer = csv.DictWriter(file, fieldnames=[\"name\", \"budget\"])",
+          "        writer.writeheader()",
+          "        for lead in leads:",
+          "            writer.writerow(lead)",
+          "",
+          "def load_leads(path):",
+          "    leads = []",
+          "    with open(path, encoding=\"utf-8\", newline=\"\") as file:",
+          "        for row in csv.DictReader(file):",
+          "            try:",
+          "                budget = int(row[\"budget\"])",
+          "            except ValueError:",
+          "                continue",
+          "            leads.append({\"name\": row[\"name\"].strip(), \"budget\": budget})",
+          "    return leads",
+          "",
+          "def add_log(path, text):",
+          "    with open(path, \"a\", encoding=\"utf-8\") as file:",
+          "        file.write(text + \"\\n\")"
+        ],
+        "wrong_solutions": [
+          [
+            "def save_leads(path, leads):",
+            "    with open(path, \"w\", encoding=\"utf-8\") as file:",
+            "        file.write(\"name,budget\\n\")",
+            "        for lead in leads:",
+            "            file.write(f\"{lead['name']},{lead['budget']}\\n\")",
+            "",
+            "def load_leads(path):",
+            "    leads = []",
+            "    with open(path, encoding=\"utf-8\") as file:",
+            "        for line in file.read().splitlines()[1:]:",
+            "            name, budget = line.split(\",\")",
+            "            leads.append({\"name\": name.strip(), \"budget\": int(budget)})",
+            "    return leads",
+            "",
+            "def add_log(path, text):",
+            "    with open(path, \"a\", encoding=\"utf-8\") as file:",
+            "        file.write(text + \"\\n\")"
+          ],
+          [
+            "import csv",
+            "",
+            "def save_leads(path, leads):",
+            "    with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+            "        writer = csv.DictWriter(file, fieldnames=[\"name\", \"budget\"])",
+            "        for lead in leads:",
+            "            writer.writerow(lead)",
+            "",
+            "def load_leads(path):",
+            "    leads = []",
+            "    with open(path, encoding=\"utf-8\", newline=\"\") as file:",
+            "        for row in csv.DictReader(file):",
+            "            if row[\"budget\"]:",
+            "                leads.append(row)",
+            "    return leads",
+            "",
+            "def add_log(path, text):",
+            "    with open(path, \"w\", encoding=\"utf-8\") as file:",
+            "        file.write(text + \"\\n\")"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "save_leads writes the header and the rows",
+            "code": [
+              "import csv",
+              "call(\"save_leads\", \"a.csv\", [{\"name\": \"Asha\", \"budget\": 5000}, {\"name\": \"मीरा\", \"budget\": 10}])",
+              "with open(\"a.csv\", encoding=\"utf-8\", newline=\"\") as file:",
+              "    rows = list(csv.reader(file))",
+              "check(rows == [[\"name\", \"budget\"], [\"Asha\", \"5000\"], [\"मीरा\", \"10\"]], f\"Expected a header and 2 rows. Your file has {rows}.\")"
+            ]
+          },
+          {
+            "name": "A comma in a name is safe",
+            "code": [
+              "import csv",
+              "call(\"save_leads\", \"b.csv\", [{\"name\": \"Asha, Pune\", \"budget\": 1}])",
+              "with open(\"b.csv\", encoding=\"utf-8\", newline=\"\") as file:",
+              "    rows = list(csv.reader(file))",
+              "check(rows[-1] == [\"Asha, Pune\", \"1\"], f\"The row should be ['Asha, Pune', '1']. Yours is {rows[-1]}. Use the csv module.\")"
+            ]
+          },
+          {
+            "name": "load_leads gives numbers and clean names",
+            "code": [
+              "with open(\"c.csv\", \"w\", encoding=\"utf-8\") as file:",
+              "    file.write('name,budget\\n  Ravi ,900\\n\"Shah, Meera\",50\\n')",
+              "got = call(\"load_leads\", \"c.csv\")",
+              "wanted = [{\"name\": \"Ravi\", \"budget\": 900}, {\"name\": \"Shah, Meera\", \"budget\": 50}]",
+              "check(got == wanted, f\"Expected {wanted}. Yours gave {got}.\")"
+            ]
+          },
+          {
+            "name": "load_leads skips bad rows",
+            "code": [
+              "with open(\"d.csv\", \"w\", encoding=\"utf-8\") as file:",
+              "    file.write(\"name,budget\\nA,ask later\\nB,\\nC,70\\n\")",
+              "got = call(\"load_leads\", \"d.csv\")",
+              "check(got == [{\"name\": \"C\", \"budget\": 70}], f\"Only C has a number. Expected 1 lead. Yours gave {got}.\")"
+            ]
+          },
+          {
+            "name": "add_log keeps the old lines",
+            "code": [
+              "call(\"add_log\", \"log.txt\", \"start\")",
+              "call(\"add_log\", \"log.txt\", \"end\")",
+              "with open(\"log.txt\", encoding=\"utf-8\") as file:",
+              "    got = file.read()",
+              "check(got == \"start\\nend\\n\", f\"After 2 calls, the file should have 2 lines. Yours has {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.4",
+      "title": "List comprehensions",
+      "why": "You will use them every day: to clean messages, pick documents and cut text into chunks for RAG.",
+      "concept": {
+        "text": [
+          "A list comprehension makes a new list in one line: `[lead[\"name\"] for lead in leads]`. Read it like this: give me the name, for each lead.",
+          "Add `if` at the end to keep only some items: `[s for s in scores if s >= 50]`.",
+          "To choose between two values, put `if` and `else` in front: `[\"high\" if s >= 50 else \"low\" for s in scores]`. This keeps all items.",
+          "The old list does not change.",
+          "Inside `sum()`, `any()` or `max()`, leave out the square brackets: `sum(len(m) for m in messages)`. This is a generator expression. It makes no list.",
+          "Use a normal loop if you need `try`, many steps or `print`. Clear code is better than short code."
+        ],
+        "make": "This is an iterator, a filter and an array aggregator in one line."
+      },
+      "example": {
+        "code": [
+          "leads = [",
+          "    {\"name\": \"Asha\", \"score\": 80},",
+          "    {\"name\": \"Ravi\", \"score\": 30},",
+          "    {\"name\": \"Meera\", \"score\": 65},",
+          "]",
+          "print([lead[\"name\"] for lead in leads])",
+          "print([lead[\"name\"] for lead in leads if lead[\"score\"] >= 50])",
+          "print([\"high\" if lead[\"score\"] >= 50 else \"low\" for lead in leads])",
+          "print(sum(lead[\"score\"] for lead in leads))",
+          "",
+          "words = \"one two three four five\".split()",
+          "print([words[i:i + 2] for i in range(0, len(words), 2)])"
+        ],
+        "output": [
+          "['Asha', 'Ravi', 'Meera']",
+          "['Asha', 'Meera']",
+          "['high', 'low', 'high']",
+          "175",
+          "[['one', 'two'], ['three', 'four'], ['five']]"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.4-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `[n * 2 for n in [1, 2, 3] if n > 1]` give?",
+          "options": [
+            "`[4, 6]`",
+            "`[2, 4, 6]`",
+            "`[2, 3]`",
+            "`[1, 4, 6]`"
+          ],
+          "answer": 0,
+          "hint": "First keep only some numbers. Then double them.",
+          "explain": "Only 2 and 3 are more than 1. Doubled, they are 4 and 6."
+        },
+        {
+          "id": "3.4-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "texts = [\" Hi \", \"\", \"Price? \"]",
+            "clean = [t.strip() for t in texts if t]",
+            "print(clean)",
+            "print(len(texts))"
+          ],
+          "answer": [
+            "['Hi', 'Price?']",
+            "3"
+          ],
+          "hint": "An empty text counts as false. Does the old list change?",
+          "explain": "The empty text is left out. The old list still has 3 items."
+        },
+        {
+          "id": "3.4-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print ['yes', 'no']. It stops with an error. Which change fixes it?",
+          "code": [
+            "scores = [80, 20]",
+            "print([\"yes\" for s in scores if s > 50 else \"no\"])"
+          ],
+          "options": [
+            "Line 2: `[\"yes\" if s > 50 else \"no\" for s in scores]`",
+            "Line 2: `[\"yes\" for s in scores if s > 50]`",
+            "Line 2: `[\"yes\" else \"no\" for s in scores if s > 50]`",
+            "Line 2: `[if s > 50 \"yes\" else \"no\" for s in scores]`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "scores = [80, 20]",
+            "print([\"yes\" if s > 50 else \"no\" for s in scores])"
+          ],
+          "output": [
+            "['yes', 'no']"
+          ],
+          "error": "SyntaxError",
+          "hint": "`if` with `else` chooses a value. Where does the value stand?",
+          "explain": "An `if` with `else` belongs in front, where the value is. An `if` at the end only filters."
+        },
+        {
+          "id": "3.4-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to go through all leads.",
+          "code": [
+            "leads = [{\"id\": 1}, {\"id\": 2}]",
+            "print([lead[\"id\"] ____ lead in leads])"
+          ],
+          "answer": "for",
+          "accept": [],
+          "output": [
+            "[1, 2]"
+          ],
+          "hint": "It is the same word as in a normal loop.",
+          "explain": "The order is: value, `for`, name, `in`, list."
+        },
+        {
+          "id": "3.4-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "sizes = [len(w) for w in [\"a\", \"bcd\", \"ef\"]]",
+            "print(sizes)",
+            "print(max(sizes))",
+            "print(any(s > 5 for s in sizes))"
+          ],
+          "answer": [
+            "[1, 3, 2]",
+            "3",
+            "False"
+          ],
+          "hint": "`any` asks: is it true for at least one item?",
+          "explain": "The lengths are 1, 3 and 2. None of them is more than 5."
+        },
+        {
+          "id": "3.4-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "When is a normal loop better than a comprehension?",
+          "options": [
+            "When you need `try` and `except` for each item",
+            "When you want only some of the items",
+            "When you want one key of each dictionary",
+            "When you want to change each text to small letters"
+          ],
+          "answer": 0,
+          "hint": "What does not fit in one line?",
+          "explain": "`try` does not work inside a comprehension. The other three jobs fit well."
+        },
+        {
+          "id": "3.4-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to keep only the long words.",
+          "code": [
+            "words = [\"ai\", \"model\", \"to\", \"token\"]",
+            "print([w for w in words ____ len(w) > 2])"
+          ],
+          "answer": "if",
+          "accept": [],
+          "output": [
+            "['model', 'token']"
+          ],
+          "hint": "It checks something.",
+          "explain": "`if` at the end keeps only the items that pass."
+        },
+        {
+          "id": "3.4-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print [2, 3]. It prints [None, None]. Which change fixes it?",
+          "code": [
+            "result = []",
+            "print([result.append(n + 1) for n in [1, 2]])"
+          ],
+          "options": [
+            "Line 2: `print([n + 1 for n in [1, 2]])`",
+            "Line 2: `print([result for n in [1, 2]])`",
+            "Line 1: `result = [None]`",
+            "Line 2: `print(result.append([1, 2]))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "result = []",
+            "print([n + 1 for n in [1, 2]])"
+          ],
+          "output": [
+            "[2, 3]"
+          ],
+          "error": null,
+          "hint": "What does `append` give back?",
+          "explain": "`append` gives back `None`. A comprehension makes the list by itself, so you do not need `append`."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Prepare texts for a RAG app. Use a list comprehension in every function.",
+          "1. Write `clean(messages)`. It gives back all texts without outside spaces and in small letters. Leave out texts that are empty or have only spaces.",
+          "2. Write `hot_leads(leads, minimum=50)`. Each lead is a dictionary with `\"name\"` and `\"score\"`. Give back the names of the leads with at least this score, in the same order.",
+          "3. Write `chunk_text(text, size)`. It cuts the text into chunks of `size` words and gives back a list of texts. The last chunk can be shorter.",
+          "Example: `chunk_text(\"a b c d e\", 2)` gives `[\"a b\", \"c d\", \"e\"]`."
+        ],
+        "starter": "",
+        "solution": [
+          "def clean(messages):",
+          "    return [m.strip().lower() for m in messages if m.strip()]",
+          "",
+          "def hot_leads(leads, minimum=50):",
+          "    return [lead[\"name\"] for lead in leads if lead[\"score\"] >= minimum]",
+          "",
+          "def chunk_text(text, size):",
+          "    words = text.split()",
+          "    return [\" \".join(words[i:i + size]) for i in range(0, len(words), size)]"
+        ],
+        "wrong_solutions": [
+          [
+            "def clean(messages):",
+            "    return [m.strip().lower() for m in messages if m]",
+            "",
+            "def hot_leads(leads, minimum=50):",
+            "    return [lead[\"name\"] for lead in leads if lead[\"score\"] > minimum]",
+            "",
+            "def chunk_text(text, size):",
+            "    return [text[i:i + size] for i in range(0, len(text), size)]"
+          ],
+          [
+            "def clean(messages):",
+            "    result = []",
+            "    for m in messages:",
+            "        if m.strip():",
+            "            result.append(m.strip().lower())",
+            "    return result",
+            "",
+            "def hot_leads(leads, minimum=50):",
+            "    result = []",
+            "    for lead in leads:",
+            "        if lead[\"score\"] >= minimum:",
+            "            result.append(lead[\"name\"])",
+            "    return result",
+            "",
+            "def chunk_text(text, size):",
+            "    words = text.split()",
+            "    return [\" \".join(words[i:i + size]) for i in range(0, len(words), size)]"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "clean tidies the texts",
+            "code": [
+              "got = call(\"clean\", [\"  Hi \", \"PRICE?\", \"ok\"])",
+              "check(got == [\"hi\", \"price?\", \"ok\"], f\"Expected ['hi', 'price?', 'ok']. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "clean leaves out empty texts",
+            "code": [
+              "got = call(\"clean\", [\"\", \"   \", \"Hi\"])",
+              "check(got == [\"hi\"], f\"Expected ['hi']. Yours gave {got!r}. A text with only spaces is empty too.\")"
+            ]
+          },
+          {
+            "name": "hot_leads keeps the right names",
+            "code": [
+              "leads = [{\"name\": \"Asha\", \"score\": 50}, {\"name\": \"Ravi\", \"score\": 49}, {\"name\": \"Dev\", \"score\": 90}]",
+              "got = call(\"hot_leads\", leads)",
+              "check(got == [\"Asha\", \"Dev\"], f\"With at least 50, expected ['Asha', 'Dev']. Yours gave {got!r}.\")",
+              "got = call(\"hot_leads\", leads, minimum=80)",
+              "check(got == [\"Dev\"], f\"With minimum=80, expected ['Dev']. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "chunk_text cuts by words",
+            "code": [
+              "got = call(\"chunk_text\", \"one two three four five\", 2)",
+              "check(got == [\"one two\", \"three four\", \"five\"], f\"Expected ['one two', 'three four', 'five']. Yours gave {got!r}.\")",
+              "got = call(\"chunk_text\", \"\", 3)",
+              "check(got == [], f\"An empty text should give an empty list. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Every function uses a list comprehension",
+            "code": [
+              "import ast",
+              "for part in ast.parse(source).body:",
+              "    if isinstance(part, ast.FunctionDef) and part.name in (\"clean\", \"hot_leads\", \"chunk_text\"):",
+              "        found = any(isinstance(node, ast.ListComp) for node in ast.walk(part))",
+              "        check(found, f\"Use a list comprehension in {part.name}, not a normal loop.\")",
+              "for name in (\"clean\", \"hot_leads\", \"chunk_text\"):",
+              "    var(name)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.5",
+      "title": ".env and API keys",
+      "why": "An API key is like a bank card. If you put it on GitHub, others can use it and you pay.",
+      "concept": {
+        "text": [
+          "Never write a key in your code. Keep it outside, and let the code read it from the environment. The environment is a set of names and texts that the computer gives to your program.",
+          "`os.environ.get(\"NAME\")` reads one value, or gives `None`. `os.environ[\"NAME\"]` stops with a `KeyError` if it is missing.",
+          "On your laptop, keep keys in a file called `.env`. Each line is `NAME=value`. The package `python-dotenv` puts these lines into the environment: call `load_dotenv()` at the start.",
+          "Write `.env` in the file `.gitignore`, so Git never saves it.",
+          "Never print a full key. If a key was public, even for a minute, delete it at the company's website and make a new one. Deleting the commit is not enough.",
+          "Never type a real key on this page."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "import os",
+          "",
+          "os.environ[\"DEMO_KEY\"] = \"demo-1234567890\"",
+          "",
+          "key = os.environ.get(\"DEMO_KEY\")",
+          "print(f\"Key starts with {key[:4]}\")",
+          "print(os.environ.get(\"OTHER_KEY\"))",
+          "print(os.environ.get(\"MODEL\", \"small\"))",
+          "",
+          "line = \"NOTE=a=b\"",
+          "name, value = line.split(\"=\", 1)",
+          "print(name, value)"
+        ],
+        "output": [
+          "Key starts with demo",
+          "None",
+          "small",
+          "NOTE a=b"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.5-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "You pushed a key to a public GitHub repo by mistake. What do you do first?",
+          "options": [
+            "Delete the key at the company's website and make a new one",
+            "Delete the line and push again",
+            "Make the repo private",
+            "Rename the file with the key"
+          ],
+          "answer": 0,
+          "hint": "Bots search GitHub all the time. Is the key still secret?",
+          "explain": "Someone may already have it, and old commits still show it. Only a new key is safe."
+        },
+        {
+          "id": "3.5-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import os",
+            "",
+            "os.environ[\"LIMIT\"] = \"5\"",
+            "limit = os.environ.get(\"LIMIT\")",
+            "print(limit * 2)",
+            "print(int(limit) * 2)"
+          ],
+          "answer": [
+            "55",
+            "10"
+          ],
+          "hint": "Which type do values in the environment have?",
+          "explain": "The environment holds only text. Text times 2 repeats it. Use `int()` for numbers."
+        },
+        {
+          "id": "3.5-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print No key. It stops with an error. Which change fixes it?",
+          "code": [
+            "import os",
+            "",
+            "key = os.environ[\"DEMO_MISSING_KEY\"]",
+            "if not key:",
+            "    print(\"No key\")"
+          ],
+          "options": [
+            "Line 3: `os.environ.get(\"DEMO_MISSING_KEY\")`",
+            "Line 3: `os.environ(\"DEMO_MISSING_KEY\")`",
+            "Line 4: `if key:`",
+            "Line 3: `os.get(\"DEMO_MISSING_KEY\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import os",
+            "",
+            "key = os.environ.get(\"DEMO_MISSING_KEY\")",
+            "if not key:",
+            "    print(\"No key\")"
+          ],
+          "output": [
+            "No key"
+          ],
+          "error": "KeyError",
+          "hint": "It works like a dictionary. Which way gives `None` for a missing key?",
+          "explain": "Square brackets stop with an error. `.get()` gives `None`, so your check can run."
+        },
+        {
+          "id": "3.5-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to cut only at the first equals sign.",
+          "code": [
+            "line = \"URL=https://x.com/?a=1\"",
+            "name, value = line.split(\"=\", ____)",
+            "print(value)"
+          ],
+          "answer": "1",
+          "accept": [],
+          "output": [
+            "https://x.com/?a=1"
+          ],
+          "hint": "How many cuts do you want?",
+          "explain": "The number is the most cuts that `split` makes. One cut keeps the rest together."
+        },
+        {
+          "id": "3.5-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import os",
+            "",
+            "os.environ[\"MODE\"] = \"test\"",
+            "print(os.environ.get(\"MODE\", \"live\"))",
+            "print(os.environ.get(\"DEMO_COLOUR\", \"blue\"))"
+          ],
+          "answer": [
+            "test",
+            "blue"
+          ],
+          "hint": "When does `.get` use the second value?",
+          "explain": "`MODE` exists, so you get its value. `DEMO_COLOUR` does not, so you get the default."
+        },
+        {
+          "id": "3.5-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What is the file `.gitignore` for?",
+          "options": [
+            "It lists files that Git must not save",
+            "It hides files from other programs",
+            "It deletes files before each commit",
+            "It protects files with a password"
+          ],
+          "answer": 0,
+          "hint": "Read the name as two words.",
+          "explain": "Git leaves out the files listed there. So your `.env` does not go to GitHub."
+        },
+        {
+          "id": "3.5-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to read a value from the environment.",
+          "code": [
+            "import os",
+            "",
+            "os.environ[\"CITY\"] = \"Jaipur\"",
+            "print(os.____.get(\"CITY\"))"
+          ],
+          "answer": "environ",
+          "accept": [],
+          "output": [
+            "Jaipur"
+          ],
+          "hint": "It is the start of the word environment.",
+          "explain": "`os.environ` works like a dictionary."
+        },
+        {
+          "id": "3.5-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print sk-t... and not the full key. Which change fixes it?",
+          "code": [
+            "key = \"sk-test-not-real\"",
+            "print(f\"Using key {key}\")"
+          ],
+          "options": [
+            "Line 2: `{key[:4]}...`",
+            "Line 2: `{key[4:]}...`",
+            "Line 2: `{len(key)}...`",
+            "Line 1: remove the quotes"
+          ],
+          "answer": 0,
+          "fixed": [
+            "key = \"sk-test-not-real\"",
+            "print(f\"Using key {key[:4]}...\")"
+          ],
+          "output": [
+            "Using key sk-t..."
+          ],
+          "error": null,
+          "hint": "You need only the first 4 characters.",
+          "explain": "`key[:4]` shows the first 4 characters. That is enough to know which key it is."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write the helpers that read settings safely. All keys here are fake.",
+          "1. Write `read_env(text)`. It takes the text of a `.env` file and gives back a dictionary.",
+          "2. Skip empty lines and lines that start with `#`. Cut each other line at the first `=`. The value can have more `=` signs.",
+          "3. Remove outside spaces from the name and the value. Then remove double quotes around the value: `strip('\"')`.",
+          "4. Write `get_key(settings, name)`. It gives back the value. If it is missing or empty, raise a `RuntimeError`. The message must have the name in it.",
+          "5. Write `mask(key)`. It gives back the first 4 characters and `...`. If the key has fewer than 8 characters, give back only `...`."
+        ],
+        "starter": "",
+        "solution": [
+          "def read_env(text):",
+          "    settings = {}",
+          "    for line in text.splitlines():",
+          "        line = line.strip()",
+          "        if not line or line.startswith(\"#\"):",
+          "            continue",
+          "        name, value = line.split(\"=\", 1)",
+          "        settings[name.strip()] = value.strip().strip('\"')",
+          "    return settings",
+          "",
+          "def get_key(settings, name):",
+          "    value = settings.get(name)",
+          "    if not value:",
+          "        raise RuntimeError(f\"{name} is missing. Add it to your .env file.\")",
+          "    return value",
+          "",
+          "def mask(key):",
+          "    if len(key) < 8:",
+          "        return \"...\"",
+          "    return key[:4] + \"...\""
+        ],
+        "wrong_solutions": [
+          [
+            "def read_env(text):",
+            "    settings = {}",
+            "    for line in text.splitlines():",
+            "        if line:",
+            "            name, value = line.split(\"=\")",
+            "            settings[name] = value",
+            "    return settings",
+            "",
+            "def get_key(settings, name):",
+            "    return settings.get(name)",
+            "",
+            "def mask(key):",
+            "    return key[:4] + \"...\""
+          ],
+          [
+            "def read_env(text):",
+            "    settings = {}",
+            "    for line in text.splitlines():",
+            "        line = line.strip()",
+            "        if not line or line.startswith(\"#\"):",
+            "            continue",
+            "        name, value = line.split(\"=\", 1)",
+            "        settings[name.strip()] = value.strip()",
+            "    return settings",
+            "",
+            "def get_key(settings, name):",
+            "    if name not in settings:",
+            "        raise RuntimeError(\"key is missing\")",
+            "    return settings[name]",
+            "",
+            "def mask(key):",
+            "    if len(key) < 8:",
+            "        return \"...\"",
+            "    return key"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "read_env reads names and values",
+            "code": [
+              "got = call(\"read_env\", 'MODEL=small\\n LIMIT = 5 \\nNAME=\"My bot\"')",
+              "wanted = {\"MODEL\": \"small\", \"LIMIT\": \"5\", \"NAME\": \"My bot\"}",
+              "check(got == wanted, f\"Expected {wanted}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "read_env skips comments and empty lines",
+            "code": [
+              "got = call(\"read_env\", \"# my keys\\n\\nMODEL=small\\n   \\n  # end\")",
+              "check(got == {\"MODEL\": \"small\"}, f\"Expected only MODEL. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Only the first = cuts the line",
+            "code": [
+              "got = call(\"read_env\", \"URL=https://x.com/?a=1&b=2\")",
+              "check(got == {\"URL\": \"https://x.com/?a=1&b=2\"}, f\"The value should keep its = signs. Yours gave {got!r}. Use split('=', 1).\")"
+            ]
+          },
+          {
+            "name": "get_key gives the value or a clear error",
+            "code": [
+              "got = call(\"get_key\", {\"DEMO_KEY\": \"abc\"}, \"DEMO_KEY\")",
+              "check(got == \"abc\", f\"Expected 'abc'. Yours gave {got!r}.\")",
+              "for settings in ({}, {\"DEMO_KEY\": \"\"}):",
+              "    try:",
+              "        got = var(\"get_key\")(settings, \"DEMO_KEY\")",
+              "    except RuntimeError as problem:",
+              "        check(\"DEMO_KEY\" in str(problem), f\"The message should name the missing key. Yours says: {problem}\")",
+              "        continue",
+              "    check(False, f\"For {settings}, raise a RuntimeError. Yours gave back {got!r}.\")"
+            ]
+          },
+          {
+            "name": "mask hides the key",
+            "code": [
+              "got = call(\"mask\", \"demo-1234567890\")",
+              "check(got == \"demo...\", f\"mask('demo-1234567890') should give 'demo...'. Yours gave {got!r}.\")",
+              "got = call(\"mask\", \"short\")",
+              "check(got == \"...\", f\"mask('short') should give '...'. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      },
+      "laptop": {
+        "steps": [
+          {
+            "text": "Open a terminal in your `ai-practice` folder from lesson 2.3. Turn on the venv. On Windows:",
+            "command": ".venv\\Scripts\\Activate.ps1"
+          },
+          {
+            "text": "On Mac or Linux, use this line instead.",
+            "command": "source .venv/bin/activate"
+          },
+          {
+            "text": "Install the package.",
+            "command": "python -m pip install python-dotenv"
+          },
+          {
+            "text": "Make a `.env` file with a fake key.",
+            "command": "python -c \"open('.env', 'w').write('DEMO_KEY=not-a-real-key')\""
+          },
+          {
+            "text": "Tell Git to leave out the key and the venv.",
+            "command": "python -c \"open('.gitignore', 'w').write('.env\\n.venv\\n')\""
+          },
+          {
+            "text": "Read the key with Python. This prints `not-a`.",
+            "command": "python -c \"import os; from dotenv import load_dotenv; load_dotenv(); print(os.environ['DEMO_KEY'][:5])\""
+          },
+          {
+            "text": "Start Git in this folder.",
+            "command": "git init"
+          },
+          {
+            "text": "Look at the files that Git sees. You must see `.gitignore`, but not `.env`.",
+            "command": "git status --short"
+          }
+        ],
+        "report": "Paste the output of the last three steps"
+      }
+    },
+    {
+      "id": "3.6",
+      "title": "SQL with SQLite",
+      "why": "Bots save leads, chats and bookings in a database. SQL is how you ask it questions.",
+      "concept": {
+        "text": [
+          "A database keeps data in tables with rows and columns. SQLite is a database in one file. It comes with Python.",
+          "`db = sqlite3.connect(\"shop.db\")` opens it. `\":memory:\"` makes one only for this run.",
+          "Four commands do most of the work: `CREATE TABLE`, `INSERT INTO`, `SELECT ... FROM ... WHERE ... ORDER BY`, and `UPDATE`.",
+          "Never put values into SQL with an f-string. A user could type SQL and damage your data. Write `?` and give the values as a tuple. For one value: `(city,)`.",
+          "`db.commit()` saves your changes.",
+          "`fetchall()` gives a list of tuples. `fetchone()` gives one tuple or `None`.",
+          "`GROUP BY city` with `COUNT(*)` counts the rows for each city. `JOIN` connects two tables by a shared id."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "import sqlite3",
+          "",
+          "db = sqlite3.connect(\":memory:\")",
+          "db.execute(\"CREATE TABLE leads (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER)\")",
+          "people = [(\"Asha\", \"Jaipur\", 80), (\"Ravi\", \"Pune\", 40), (\"Meera\", \"Jaipur\", 65)]",
+          "for person in people:",
+          "    db.execute(\"INSERT INTO leads (name, city, score) VALUES (?, ?, ?)\", person)",
+          "db.commit()",
+          "",
+          "rows = db.execute(\"SELECT name, score FROM leads WHERE city = ? ORDER BY score DESC\", (\"Jaipur\",))",
+          "print(rows.fetchall())",
+          "counts = db.execute(\"SELECT city, COUNT(*) FROM leads GROUP BY city ORDER BY city\")",
+          "for city, number in counts:",
+          "    print(city, number)",
+          "print(db.execute(\"SELECT MAX(score) FROM leads\").fetchone()[0])"
+        ],
+        "output": [
+          "[('Asha', 80), ('Meera', 65)]",
+          "Jaipur 2",
+          "Pune 1",
+          "80"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.6-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Why do you write `?` in SQL and give the values separately?",
+          "options": [
+            "Text from a user can then never run as SQL",
+            "SQLite does not know f-strings",
+            "The table then takes less space",
+            "The rows are then sorted by themselves"
+          ],
+          "answer": 0,
+          "hint": "What if someone types SQL as their name?",
+          "explain": "With `?`, the database treats the value only as data. This stops SQL injection."
+        },
+        {
+          "id": "3.6-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE items (name TEXT, price INTEGER)\")",
+            "db.execute(\"INSERT INTO items VALUES ('cut', 300), ('spa', 900), ('wash', 100)\")",
+            "rows = db.execute(\"SELECT name FROM items WHERE price > 200 ORDER BY price DESC\")",
+            "print(rows.fetchall())"
+          ],
+          "answer": [
+            "[('spa',), ('cut',)]"
+          ],
+          "hint": "`DESC` means the highest first. Each row is a tuple, even with one column.",
+          "explain": "Only spa and cut cost more than 200. A tuple with one value has a comma."
+        },
+        {
+          "id": "3.6-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 1. It stops with an error. Which change fixes it?",
+          "code": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE leads (city TEXT)\")",
+            "db.execute(\"INSERT INTO leads VALUES (?)\", (\"Pune\"))",
+            "print(len(db.execute(\"SELECT * FROM leads\").fetchall()))"
+          ],
+          "options": [
+            "Line 5: `(\"Pune\",)`",
+            "Line 5: `\"Pune\"`",
+            "Line 5: `VALUES (????)`",
+            "Line 4: `(city INTEGER)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE leads (city TEXT)\")",
+            "db.execute(\"INSERT INTO leads VALUES (?)\", (\"Pune\",))",
+            "print(len(db.execute(\"SELECT * FROM leads\").fetchall()))"
+          ],
+          "output": [
+            "1"
+          ],
+          "error": "ProgrammingError",
+          "hint": "Is `(\"Pune\")` a tuple? Think of lesson 1.8.",
+          "explain": "Without the comma, it is only text, and each letter counts as a value. The comma makes a tuple."
+        },
+        {
+          "id": "3.6-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to filter the rows.",
+          "code": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE t (n INTEGER)\")",
+            "db.execute(\"INSERT INTO t VALUES (1), (2), (3)\")",
+            "print(db.execute(\"SELECT n FROM t ____ n > 1 ORDER BY n\").fetchall())"
+          ],
+          "answer": "WHERE",
+          "accept": [
+            "where"
+          ],
+          "output": [
+            "[(2,), (3,)]"
+          ],
+          "hint": "It is the SQL word for: only the rows where this is true.",
+          "explain": "`WHERE` keeps only the rows that pass the check."
+        },
+        {
+          "id": "3.6-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE chats (user TEXT, tokens INTEGER)\")",
+            "db.execute(\"INSERT INTO chats VALUES ('a', 10), ('b', 5), ('a', 20)\")",
+            "for row in db.execute(\"SELECT user, SUM(tokens) FROM chats GROUP BY user ORDER BY user\"):",
+            "    print(row)"
+          ],
+          "answer": [
+            "('a', 30)",
+            "('b', 5)"
+          ],
+          "hint": "`GROUP BY user` makes one row for each user. `SUM` adds the tokens.",
+          "explain": "User a has 10 and 20, so 30. User b has 5."
+        },
+        {
+          "id": "3.6-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "You insert rows into `shop.db`, but after a new start they are gone. What did you forget?",
+          "options": [
+            "`db.commit()`",
+            "`db.fetchall()`",
+            "`ORDER BY`",
+            "`SELECT *`"
+          ],
+          "answer": 0,
+          "hint": "Which command saves your changes?",
+          "explain": "Without `commit`, the changes are thrown away when the connection closes."
+        },
+        {
+          "id": "3.6-r2",
+          "type": "predict",
+          "use": "reserve",
+          "prompt": "What does this code print?",
+          "code": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE users (id INTEGER, name TEXT)\")",
+            "db.execute(\"CREATE TABLE orders (user_id INTEGER, item TEXT)\")",
+            "db.execute(\"INSERT INTO users VALUES (1, 'Asha'), (2, 'Ravi')\")",
+            "db.execute(\"INSERT INTO orders VALUES (2, 'spa'), (2, 'cut')\")",
+            "rows = db.execute(\"SELECT name, item FROM orders JOIN users ON users.id = orders.user_id ORDER BY item\")",
+            "print(rows.fetchall())"
+          ],
+          "answer": [
+            "[('Ravi', 'cut'), ('Ravi', 'spa')]"
+          ],
+          "hint": "Which user has the id 2? Asha has no orders.",
+          "explain": "`JOIN` puts each order next to the user with the same id. Then the rows are sorted by item."
+        },
+        {
+          "id": "3.6-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print no lead. It stops with an error. Which change fixes it?",
+          "code": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE leads (name TEXT)\")",
+            "row = db.execute(\"SELECT name FROM leads\").fetchone()",
+            "print(row[0] or \"no lead\")"
+          ],
+          "options": [
+            "Line 6: `print(row[0] if row else \"no lead\")`",
+            "Line 6: `print(row[1] or \"no lead\")`",
+            "Line 5: `.fetchone()[0]`",
+            "Line 6: `print(row[\"name\"] or \"no lead\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import sqlite3",
+            "",
+            "db = sqlite3.connect(\":memory:\")",
+            "db.execute(\"CREATE TABLE leads (name TEXT)\")",
+            "row = db.execute(\"SELECT name FROM leads\").fetchone()",
+            "print(row[0] if row else \"no lead\")"
+          ],
+          "output": [
+            "no lead"
+          ],
+          "error": "TypeError",
+          "hint": "The table is empty. What does `fetchone()` give then?",
+          "explain": "Without a row, `fetchone()` gives `None`. Check it before you use `[0]`."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Build the lead database for a sales bot.",
+          "1. Write `open_db(path)`. It connects to the database and makes the table `leads`, if it does not exist yet: `CREATE TABLE IF NOT EXISTS`. The columns are `id INTEGER PRIMARY KEY`, `name TEXT`, `city TEXT` and `score INTEGER`. Give back the connection.",
+          "2. Write `add_lead(db, name, city, score)`. It inserts one row and saves it. Use `?` for the values.",
+          "3. Write `top_leads(db, city, limit=3)`. It gives back a list with only the names from this city. The highest score comes first. Use `LIMIT ?` at the end of the SQL.",
+          "4. Write `city_counts(db)`. It gives back a dictionary: city and number of leads.",
+          "To try it, use `open_db(\":memory:\")`."
+        ],
+        "starter": "",
+        "solution": [
+          "import sqlite3",
+          "",
+          "def open_db(path):",
+          "    db = sqlite3.connect(path)",
+          "    db.execute(\"\"\"CREATE TABLE IF NOT EXISTS leads",
+          "        (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER)\"\"\")",
+          "    return db",
+          "",
+          "def add_lead(db, name, city, score):",
+          "    db.execute(\"INSERT INTO leads (name, city, score) VALUES (?, ?, ?)\", (name, city, score))",
+          "    db.commit()",
+          "",
+          "def top_leads(db, city, limit=3):",
+          "    rows = db.execute(\"SELECT name FROM leads WHERE city = ? ORDER BY score DESC LIMIT ?\", (city, limit))",
+          "    return [row[0] for row in rows]",
+          "",
+          "def city_counts(db):",
+          "    counts = {}",
+          "    for city, number in db.execute(\"SELECT city, COUNT(*) FROM leads GROUP BY city\"):",
+          "        counts[city] = number",
+          "    return counts"
+        ],
+        "wrong_solutions": [
+          [
+            "import sqlite3",
+            "",
+            "def open_db(path):",
+            "    db = sqlite3.connect(path)",
+            "    db.execute(\"CREATE TABLE IF NOT EXISTS leads (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER)\")",
+            "    return db",
+            "",
+            "def add_lead(db, name, city, score):",
+            "    db.execute(f\"INSERT INTO leads (name, city, score) VALUES ('{name}', '{city}', {score})\")",
+            "",
+            "def top_leads(db, city, limit=3):",
+            "    return db.execute(\"SELECT name FROM leads WHERE city = ? ORDER BY score DESC LIMIT ?\", (city, limit)).fetchall()",
+            "",
+            "def city_counts(db):",
+            "    counts = {}",
+            "    for city, number in db.execute(\"SELECT city, COUNT(*) FROM leads GROUP BY city\"):",
+            "        counts[city] = number",
+            "    return counts"
+          ],
+          [
+            "import sqlite3",
+            "",
+            "def open_db(path):",
+            "    db = sqlite3.connect(path)",
+            "    db.execute(\"CREATE TABLE leads (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER)\")",
+            "    return db",
+            "",
+            "def add_lead(db, name, city, score):",
+            "    db.execute(\"INSERT INTO leads (name, city, score) VALUES (?, ?, ?)\", (name, city, score))",
+            "",
+            "def top_leads(db, city, limit=3):",
+            "    rows = db.execute(\"SELECT name FROM leads WHERE city = ? ORDER BY score LIMIT ?\", (city, limit))",
+            "    return [row[0] for row in rows]",
+            "",
+            "def city_counts(db):",
+            "    return db.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "add_lead inserts a row",
+            "code": [
+              "db = call(\"open_db\", \":memory:\")",
+              "call(\"add_lead\", db, \"Asha\", \"Jaipur\", 80)",
+              "rows = db.execute(\"SELECT id, name, city, score FROM leads\").fetchall()",
+              "check(rows == [(1, \"Asha\", \"Jaipur\", 80)], f\"The table should have the row (1, 'Asha', 'Jaipur', 80). Yours has {rows}.\")"
+            ]
+          },
+          {
+            "name": "Text from a user is safe",
+            "code": [
+              "db = call(\"open_db\", \":memory:\")",
+              "for name in (\"O'Brien\", \"x', 'y', 1); DROP TABLE leads; --\"):",
+              "    call(\"add_lead\", db, name, \"Pune\", 1)",
+              "    row = db.execute(\"SELECT name FROM leads ORDER BY id DESC\").fetchone()",
+              "    check(row == (name,), f\"The name {name!r} should be saved as it is. Yours saved {row!r}. Use ? for the values.\")"
+            ]
+          },
+          {
+            "name": "The data is saved in the file",
+            "code": [
+              "import sqlite3",
+              "db = call(\"open_db\", \"leads.db\")",
+              "call(\"add_lead\", db, \"Asha\", \"Jaipur\", 80)",
+              "other = sqlite3.connect(\"leads.db\")",
+              "number = other.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]",
+              "other.close()",
+              "check(number == 1, f\"A second connection should see 1 row. It sees {number}. Use db.commit().\")",
+              "db.close()",
+              "again = call(\"open_db\", \"leads.db\")",
+              "number = again.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]",
+              "again.close()",
+              "check(number == 1, f\"After you open the file again, the row should still be there. Yours has {number} rows.\")"
+            ]
+          },
+          {
+            "name": "top_leads sorts and limits",
+            "code": [
+              "db = call(\"open_db\", \":memory:\")",
+              "for name, city, score in ((\"a\", \"Pune\", 10), (\"b\", \"Pune\", 90), (\"c\", \"Goa\", 99), (\"d\", \"Pune\", 50), (\"e\", \"Pune\", 70)):",
+              "    call(\"add_lead\", db, name, city, score)",
+              "got = call(\"top_leads\", db, \"Pune\")",
+              "check(got == [\"b\", \"e\", \"d\"], f\"Expected the names ['b', 'e', 'd']. Yours gave {got!r}.\")",
+              "got = call(\"top_leads\", db, \"Pune\", limit=1)",
+              "check(got == [\"b\"], f\"With limit=1, expected ['b']. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "city_counts counts each city",
+            "code": [
+              "db = call(\"open_db\", \":memory:\")",
+              "got = call(\"city_counts\", db)",
+              "check(got == {}, f\"For an empty table, expected an empty dictionary. Yours gave {got!r}.\")",
+              "for city in (\"Pune\", \"Goa\", \"Pune\"):",
+              "    call(\"add_lead\", db, \"x\", city, 1)",
+              "got = call(\"city_counts\", db)",
+              "check(got == {\"Pune\": 2, \"Goa\": 1}, f\"Expected {{'Pune': 2, 'Goa': 1}}. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.7",
+      "title": "Dictionary and set comprehensions",
+      "why": "Search by id is fast in a dictionary. You will build such lookups for documents, users and prices.",
+      "concept": {
+        "text": [
+          "The same short form works for dictionaries and sets. Use curly brackets.",
+          "A dictionary: `{doc[\"id\"]: doc[\"text\"] for doc in docs}`. Write the key, a colon and the value.",
+          "A set: `{lead[\"city\"] for lead in leads}`. There is no colon. Double values disappear, and a set has no fixed order. Use `sorted()` before you show it.",
+          "Loop over `.items()` to change or filter a dictionary: `{k: v for k, v in settings.items() if v is not None}`.",
+          "If two items have the same key, the later one wins. The earlier one is lost without an error.",
+          "A dictionary finds a key at once, even with a million items. A list must look at each item."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "docs = [",
+          "    {\"id\": \"d1\", \"text\": \"Open 10 to 7\", \"tag\": \"Time\"},",
+          "    {\"id\": \"d2\", \"text\": \"Spa costs 900\", \"tag\": \"price\"},",
+          "    {\"id\": \"d3\", \"text\": \"Cut costs 300\", \"tag\": \"Price\"},",
+          "]",
+          "by_id = {doc[\"id\"]: doc[\"text\"] for doc in docs}",
+          "print(by_id[\"d2\"])",
+          "",
+          "tags = {doc[\"tag\"].lower() for doc in docs}",
+          "print(sorted(tags))",
+          "",
+          "settings = {\"model\": \"small\", \"limit\": None, \"top\": 0}",
+          "print({key: value for key, value in settings.items() if value is not None})"
+        ],
+        "output": [
+          "Spa costs 900",
+          "['price', 'time']",
+          "{'model': 'small', 'top': 0}"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.7-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `{len(w) for w in [\"a\", \"b\", \"cd\"]}` make?",
+          "options": [
+            "A set with 1 and 2",
+            "A set with 1, 1 and 2",
+            "A dictionary with 3 keys",
+            "A list with 1 and 2"
+          ],
+          "answer": 0,
+          "hint": "Is there a colon? Can a set hold the same value two times?",
+          "explain": "Without a colon it is a set. Two words have the length 1, but a set keeps it once."
+        },
+        {
+          "id": "3.7-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "prices = {\"cut\": 300, \"spa\": 900}",
+            "print({name: price // 100 for name, price in prices.items()})",
+            "print({price: name for name, price in prices.items()}[900])"
+          ],
+          "answer": [
+            "{'cut': 3, 'spa': 9}",
+            "spa"
+          ],
+          "hint": "The second line swaps the key and the value.",
+          "explain": "The first line keeps the keys and changes the values. After the swap, 900 is the key for spa."
+        },
+        {
+          "id": "3.7-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print {'a': 1}. It stops with an error. Which change fixes it?",
+          "code": [
+            "data = {\"a\": 1, \"b\": None}",
+            "print({k: v for k, v in data if v is not None})"
+          ],
+          "options": [
+            "Line 2: `in data.items()`",
+            "Line 2: `in data.values()`",
+            "Line 2: `{k, v for k, v in data`",
+            "Line 2: `for k in data`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "data = {\"a\": 1, \"b\": None}",
+            "print({k: v for k, v in data.items() if v is not None})"
+          ],
+          "output": [
+            "{'a': 1}"
+          ],
+          "error": "ValueError",
+          "hint": "A loop over a dictionary gives only the keys. What gives the key and the value?",
+          "explain": "`.items()` gives pairs. Without it, you get only the key."
+        },
+        {
+          "id": "3.7-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank between the key and the value.",
+          "code": [
+            "users = [{\"id\": 1, \"name\": \"Asha\"}, {\"id\": 2, \"name\": \"Dev\"}]",
+            "print({user[\"id\"]____ user[\"name\"] for user in users})"
+          ],
+          "answer": ":",
+          "accept": [],
+          "output": [
+            "{1: 'Asha', 2: 'Dev'}"
+          ],
+          "hint": "It is the same sign as in a normal dictionary.",
+          "explain": "A colon makes it a dictionary. Without it, you would write a set."
+        },
+        {
+          "id": "3.7-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "rows = [(\"m1\", \"Hi\"), (\"m2\", \"Price?\"), (\"m1\", \"Hello\")]",
+            "latest = {key: text for key, text in rows}",
+            "print(latest)",
+            "print(len(latest))"
+          ],
+          "answer": [
+            "{'m1': 'Hello', 'm2': 'Price?'}",
+            "2"
+          ],
+          "hint": "`m1` comes two times. Which text stays?",
+          "explain": "The later value wins. The key `m1` keeps its first place."
+        },
+        {
+          "id": "3.7-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "You must find users by id 1000 times. The list has 50,000 users. What is best?",
+          "options": [
+            "Make a dictionary with the id as the key, once",
+            "Loop over the list for each search",
+            "Sort the list before each search",
+            "Make a set of all names"
+          ],
+          "answer": 0,
+          "hint": "Which type finds a key at once?",
+          "explain": "You build the dictionary once. After that, each search is a single step."
+        },
+        {
+          "id": "3.7-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to loop over keys and values.",
+          "code": [
+            "scores = {\"Asha\": 80, \"Ravi\": 20}",
+            "print({name for name, score in scores.____() if score > 50})"
+          ],
+          "answer": "items",
+          "accept": [],
+          "output": [
+            "{'Asha'}"
+          ],
+          "hint": "It is the method that gives pairs.",
+          "explain": "`.items()` gives each key with its value."
+        },
+        {
+          "id": "3.7-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print {'top': 0}. It prints {}. Which change fixes it?",
+          "code": [
+            "settings = {\"top\": 0, \"limit\": None}",
+            "print({k: v for k, v in settings.items() if v})"
+          ],
+          "options": [
+            "Line 2: `if v is not None`",
+            "Line 2: `if k`",
+            "Line 2: `if v is None`",
+            "Line 2: `if not v`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "settings = {\"top\": 0, \"limit\": None}",
+            "print({k: v for k, v in settings.items() if v is not None})"
+          ],
+          "output": [
+            "{'top': 0}"
+          ],
+          "error": null,
+          "hint": "0 counts as false. Is 0 the same as no value?",
+          "explain": "`if v` also removes 0 and empty text. To remove only `None`, say so."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write three helpers for an AI app. Use a dictionary or set comprehension in every function.",
+          "1. Write `index_docs(docs)`. Each doc is a dictionary with `\"id\"` and `\"text\"`. Give back a dictionary with the id as the key and the full doc as the value.",
+          "2. Write `clean_settings(settings)`. Give back a new dictionary without the keys that have the value `None`. Values like `0`, `False` and `\"\"` stay. The given dictionary does not change.",
+          "3. Write `shared_tags(first, second)`. Both are lists of texts. Give back a set of the tags that are in both lists. Capital letters and outside spaces must not matter. The result is in small letters."
+        ],
+        "starter": "",
+        "solution": [
+          "def index_docs(docs):",
+          "    return {doc[\"id\"]: doc for doc in docs}",
+          "",
+          "def clean_settings(settings):",
+          "    return {key: value for key, value in settings.items() if value is not None}",
+          "",
+          "def shared_tags(first, second):",
+          "    known = {tag.strip().lower() for tag in second}",
+          "    return {tag.strip().lower() for tag in first if tag.strip().lower() in known}"
+        ],
+        "wrong_solutions": [
+          [
+            "def index_docs(docs):",
+            "    return {doc[\"id\"]: doc[\"text\"] for doc in docs}",
+            "",
+            "def clean_settings(settings):",
+            "    return {key: value for key, value in settings.items() if value}",
+            "",
+            "def shared_tags(first, second):",
+            "    return {tag.lower() for tag in first if tag in second}"
+          ],
+          [
+            "def index_docs(docs):",
+            "    result = {}",
+            "    for doc in docs:",
+            "        result[doc[\"id\"]] = doc",
+            "    return result",
+            "",
+            "def clean_settings(settings):",
+            "    return {key: value for key, value in settings.items() if value is not None}",
+            "",
+            "def shared_tags(first, second):",
+            "    return [tag.strip().lower() for tag in first if tag in second]"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "index_docs finds a doc by id",
+            "code": [
+              "docs = [{\"id\": \"d1\", \"text\": \"a\"}, {\"id\": \"d2\", \"text\": \"b\"}]",
+              "got = call(\"index_docs\", docs)",
+              "check(got == {\"d1\": docs[0], \"d2\": docs[1]}, f\"The keys should be the ids and the values the full docs. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "clean_settings removes only None",
+            "code": [
+              "got = call(\"clean_settings\", {\"a\": None, \"b\": 0, \"c\": \"\", \"d\": False, \"e\": \"x\"})",
+              "wanted = {\"b\": 0, \"c\": \"\", \"d\": False, \"e\": \"x\"}",
+              "check(got == wanted, f\"Expected {wanted}. Yours gave {got!r}. Use 'is not None'.\")"
+            ]
+          },
+          {
+            "name": "clean_settings does not change the given dictionary",
+            "code": [
+              "given = {\"a\": None, \"b\": 1}",
+              "got = call(\"clean_settings\", given)",
+              "check(got == {\"b\": 1}, f\"Expected {{'b': 1}}. Yours gave {got!r}.\")",
+              "check(given == {\"a\": None, \"b\": 1}, f\"The given dictionary changed to {given!r}. Make a new one.\")"
+            ]
+          },
+          {
+            "name": "shared_tags finds the same tags",
+            "code": [
+              "got = call(\"shared_tags\", [\"Price\", \" spa \", \"VIP\"], [\"price\", \"Spa\", \"new\"])",
+              "check(got == {\"price\", \"spa\"}, f\"Expected the set with price and spa. Yours gave {got!r}. Compare in small letters, without spaces.\")",
+              "got = call(\"shared_tags\", [\"a\"], [\"b\"])",
+              "check(got == set(), f\"With no shared tags, expected an empty set. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Every function uses a comprehension",
+            "code": [
+              "import ast",
+              "for name in (\"index_docs\", \"clean_settings\", \"shared_tags\"):",
+              "    var(name)",
+              "for part in ast.parse(source).body:",
+              "    if isinstance(part, ast.FunctionDef) and part.name in (\"index_docs\", \"clean_settings\", \"shared_tags\"):",
+              "        found = any(isinstance(node, (ast.DictComp, ast.SetComp)) for node in ast.walk(part))",
+              "        check(found, f\"Use a dictionary or set comprehension in {part.name}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.8",
+      "title": "Regular expressions",
+      "why": "You hide phone numbers before a text goes to an LLM, and you find emails and order numbers in messages.",
+      "concept": {
+        "text": [
+          "A regular expression, or regex, is a pattern for text. Write it with `r` in front: `r\"\\d+\"`.",
+          "`\\d` is a digit, `\\w` a letter, digit or `_`, `\\s` a space and `.` any character. For a real dot, write `\\.`.",
+          "After it, say how many: `+` one or more, `*` zero or more, `?` zero or one, `{4}` exactly 4.",
+          "`[abc]` is one of these characters. `[^@]` is any character but `@`. `\\b` is the edge of a word.",
+          "`re.findall` gives a list of all matches. `re.search` gives the first match or `None`. `re.sub` replaces matches.",
+          "Round brackets make a group. `match.group(1)` gives its text.",
+          "For simple jobs, `in` and `.replace()` are clearer."
+        ],
+        "make": "This is like the Text parser module."
+      },
+      "example": {
+        "code": [
+          "import re",
+          "",
+          "text = \"Order ORD-1234 and ORD-88. Call 98765 43210 or mail asha@example.com\"",
+          "",
+          "print(re.findall(r\"\\d+\", text))",
+          "print(re.findall(r\"ORD-\\d+\", text))",
+          "",
+          "match = re.search(r\"ORD-(\\d+)\", text)",
+          "print(match.group(0), match.group(1))",
+          "print(re.search(r\"[\\w.]+@[\\w.]+\", text).group(0))",
+          "",
+          "print(re.sub(r\"\\d{5} \\d{5}\", \"[phone]\", \"Call 98765 43210 now\"))",
+          "print(re.search(r\"INV-\\d+\", text))"
+        ],
+        "output": [
+          "['1234', '88', '98765', '43210']",
+          "['ORD-1234', 'ORD-88']",
+          "ORD-1234 1234",
+          "asha@example.com",
+          "Call [phone] now",
+          "None"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.8-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Which pattern finds exactly 4 digits in a row, like `2026`?",
+          "options": [
+            "`\\d{4}`",
+            "`\\d+4`",
+            "`d{4}`",
+            "`\\w{4}`"
+          ],
+          "answer": 0,
+          "hint": "You need the sign for a digit and a number in curly brackets.",
+          "explain": "`\\d` is a digit and `{4}` means exactly 4 times. `\\w{4}` would also find 4 letters."
+        },
+        {
+          "id": "3.8-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import re",
+            "",
+            "print(re.findall(r\"\\d+\", \"3 bots, 12 leads\"))",
+            "print(re.findall(r\"\\d\", \"3 bots, 12 leads\"))"
+          ],
+          "answer": [
+            "['3', '12']",
+            "['3', '1', '2']"
+          ],
+          "hint": "What does the `+` change?",
+          "explain": "With `+`, digits that stand together are one match. Without it, each digit is a match."
+        },
+        {
+          "id": "3.8-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print no match. It stops with an error. Which change fixes it?",
+          "code": [
+            "import re",
+            "",
+            "match = re.search(r\"#(\\d+)\", \"no order here\")",
+            "if match.group(1):",
+            "    print(\"found\")",
+            "else:",
+            "    print(\"no match\")"
+          ],
+          "options": [
+            "Line 4: `if match:`",
+            "Line 4: `if match.group(0):`",
+            "Line 3: `re.findall`",
+            "Line 4: `if match == \"\":`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import re",
+            "",
+            "match = re.search(r\"#(\\d+)\", \"no order here\")",
+            "if match:",
+            "    print(\"found\")",
+            "else:",
+            "    print(\"no match\")"
+          ],
+          "output": [
+            "no match"
+          ],
+          "error": "AttributeError",
+          "hint": "What does `search` give when it finds nothing?",
+          "explain": "`search` gives `None`, and `None` has no `group`. Check the match first."
+        },
+        {
+          "id": "3.8-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to replace all matches.",
+          "code": [
+            "import re",
+            "",
+            "print(re.____(r\"\\d+\", \"#\", \"Room 12, floor 3\"))"
+          ],
+          "answer": "sub",
+          "accept": [],
+          "output": [
+            "Room #, floor #"
+          ],
+          "hint": "It is short for substitute.",
+          "explain": "`re.sub(pattern, new, text)` replaces every match."
+        },
+        {
+          "id": "3.8-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import re",
+            "",
+            "match = re.search(r\"(\\w+)@(\\w+)\", \"mail ravi@shop now\")",
+            "print(match.group(1))",
+            "print(match.group(2))",
+            "print(match.group(0))"
+          ],
+          "answer": [
+            "ravi",
+            "shop",
+            "ravi@shop"
+          ],
+          "hint": "The first pair of brackets is group 1. Group 0 is the full match.",
+          "explain": "Group 1 is before the `@`, group 2 is after it. Group 0 is all of it."
+        },
+        {
+          "id": "3.8-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What is the difference between `.` and `\\.` in a pattern?",
+          "options": [
+            "`.` is any character, `\\.` is a real dot",
+            "`.` is a real dot, `\\.` is any character",
+            "There is no difference",
+            "`\\.` finds two dots"
+          ],
+          "answer": 0,
+          "hint": "The backslash takes away the special meaning.",
+          "explain": "A plain `.` fits any character. So `a.com` would also find `axcom`."
+        },
+        {
+          "id": "3.8-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so that one or more digits fit.",
+          "code": [
+            "import re",
+            "",
+            "print(re.findall(r\"T-\\d____\", \"T-7 T-42\"))"
+          ],
+          "answer": "+",
+          "accept": [],
+          "output": [
+            "['T-7', 'T-42']"
+          ],
+          "hint": "It is a sign from maths.",
+          "explain": "`+` means one or more."
+        },
+        {
+          "id": "3.8-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print ['cat']. It prints ['cat', 'cat']. Which change fixes it?",
+          "code": [
+            "import re",
+            "",
+            "print(re.findall(r\"cat\", \"cat category\"))"
+          ],
+          "options": [
+            "Line 3: `r'\\bcat\\b'`",
+            "Line 3: `r'cat+'`",
+            "Line 3: `r'[cat]'`",
+            "Line 3: `r'\\dcat'`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import re",
+            "",
+            "print(re.findall(r\"\\bcat\\b\", \"cat category\"))"
+          ],
+          "output": [
+            "['cat']"
+          ],
+          "error": null,
+          "hint": "You want the full word only. What is the sign for the edge of a word?",
+          "explain": "`\\b` is the edge of a word. In `category`, the word goes on after `cat`."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Clean messages before they go to an LLM. Personal data must not leave your app.",
+          "1. Write `find_emails(text)`. It gives back a list of all emails, in small letters and in the same order. A good simple pattern is: `[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w`",
+          "2. Each email comes only once in the list.",
+          "3. Write `hide_phones(text)`. It replaces every Indian mobile number with `[phone]`. The number has 10 digits, and the first is 6, 7, 8 or 9. A longer number, like a 12-digit order number, must stay.",
+          "4. Write `order_id(text)`. It finds the first order number like `ORD-1234` and gives back the whole number `1234`. Capital letters must not matter: `ord-1234` works too. If there is none, give back `None`.",
+          "Tip: `re.search(pattern, text, re.IGNORECASE)` does not look at capital letters."
+        ],
+        "starter": "",
+        "solution": [
+          "import re",
+          "",
+          "def find_emails(text):",
+          "    emails = []",
+          "    for email in re.findall(r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w\", text):",
+          "        if email.lower() not in emails:",
+          "            emails.append(email.lower())",
+          "    return emails",
+          "",
+          "def hide_phones(text):",
+          "    return re.sub(r\"\\b[6-9]\\d{9}\\b\", \"[phone]\", text)",
+          "",
+          "def order_id(text):",
+          "    match = re.search(r\"ORD-(\\d+)\", text, re.IGNORECASE)",
+          "    if not match:",
+          "        return None",
+          "    return int(match.group(1))"
+        ],
+        "wrong_solutions": [
+          [
+            "import re",
+            "",
+            "def find_emails(text):",
+            "    return re.findall(r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w\", text)",
+            "",
+            "def hide_phones(text):",
+            "    return re.sub(r\"\\d{10}\", \"[phone]\", text)",
+            "",
+            "def order_id(text):",
+            "    match = re.search(r\"ORD-(\\d+)\", text)",
+            "    if not match:",
+            "        return None",
+            "    return match.group(1)"
+          ],
+          [
+            "import re",
+            "",
+            "def find_emails(text):",
+            "    return list({email.lower() for email in re.findall(r\"\\w+@\\w+\", text)})",
+            "",
+            "def hide_phones(text):",
+            "    return re.sub(r\"\\b\\d{10}\\b\", \"[phone]\", text)",
+            "",
+            "def order_id(text):",
+            "    return int(re.search(r\"ORD-(\\d+)\", text, re.IGNORECASE).group(1))"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "find_emails finds all emails",
+            "code": [
+              "got = call(\"find_emails\", \"Mail Asha.K@Example.com or sales+in@my-shop.co.in. Thanks!\")",
+              "wanted = [\"asha.k@example.com\", \"sales+in@my-shop.co.in\"]",
+              "check(got == wanted, f\"Expected {wanted}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Each email comes once",
+            "code": [
+              "got = call(\"find_emails\", \"b@x.com, a@x.com, B@X.com\")",
+              "check(got == [\"b@x.com\", \"a@x.com\"], f\"Expected ['b@x.com', 'a@x.com']. Yours gave {got!r}.\")",
+              "got = call(\"find_emails\", \"no mail here\")",
+              "check(got == [], f\"Without emails, expected []. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "hide_phones hides mobile numbers",
+            "code": [
+              "got = call(\"hide_phones\", \"Call 9876543210 or 6123456789.\")",
+              "check(got == \"Call [phone] or [phone].\", f\"Expected 'Call [phone] or [phone].' Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "hide_phones leaves other numbers",
+            "code": [
+              "for text in (\"Order 987654321012\", \"Code 1234567890\", \"Price 98765\"):",
+              "    got = call(\"hide_phones\", text)",
+              "    check(got == text, f\"{text!r} has no mobile number and should stay. Yours gave {got!r}. Check the first digit and the word edges.\")"
+            ]
+          },
+          {
+            "name": "order_id gives a number or None",
+            "code": [
+              "for text, wanted in ((\"Where is ORD-1234? Not ORD-9\", 1234), (\"my ord-88\", 88), (\"hello\", None)):",
+              "    got = call(\"order_id\", text)",
+              "    check(got == wanted, f\"order_id({text!r}) should give {wanted!r}. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.9",
+      "title": "Dates and times",
+      "why": "Booking bots and follow-ups depend on dates. A wrong time zone books the wrong hour.",
+      "concept": {
+        "text": [
+          "`date` is a day. `datetime` is a day and a time. Both come from the module `datetime`.",
+          "`date.fromisoformat(\"2026-03-01\")` reads the standard form, year first. For other forms, give a pattern: `datetime.strptime(\"01/03/2026\", \"%d/%m/%Y\")`. The other way is `day.strftime(\"%d %b\")`.",
+          "`timedelta(days=3)` is a length of time. Add it to a date. Subtract two dates and you get a `timedelta`.",
+          "`weekday()` gives 0 for Monday and 6 for Sunday.",
+          "A server often runs in UTC. India is 5 hours 30 minutes ahead. So save times in UTC with a time zone, `datetime.now(timezone.utc)`, and change them with `astimezone()` only when you show them."
+        ],
+        "make": "These are like `addDays`, `formatDate` and `parseDate`."
+      },
+      "example": {
+        "code": [
+          "from datetime import date, datetime, timedelta, timezone",
+          "",
+          "day = date.fromisoformat(\"2026-02-27\")",
+          "print(day + timedelta(days=3))",
+          "print((date(2026, 3, 10) - day).days)",
+          "print(day.weekday())",
+          "",
+          "meeting = datetime.strptime(\"05/03/2026 16:30\", \"%d/%m/%Y %H:%M\")",
+          "print(meeting.isoformat())",
+          "print(meeting.strftime(\"%d %b, %H:%M\"))",
+          "",
+          "india = timezone(timedelta(hours=5, minutes=30))",
+          "utc_time = datetime(2026, 3, 1, 20, 0, tzinfo=timezone.utc)",
+          "print(utc_time.astimezone(india))"
+        ],
+        "output": [
+          "2026-03-02",
+          "11",
+          "4",
+          "2026-03-05T16:30:00",
+          "05 Mar, 16:30",
+          "2026-03-02 01:30:00+05:30"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.9-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Why do you save times in UTC?",
+          "options": [
+            "All parts of the app then mean the same moment",
+            "UTC is the time zone of India",
+            "Python cannot save other time zones",
+            "UTC times take less space in the database"
+          ],
+          "answer": 0,
+          "hint": "Your server, your user and the LLM company can be in different countries.",
+          "explain": "One shared zone stops mistakes. Change to the user's zone only when you show the time."
+        },
+        {
+          "id": "3.9-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from datetime import date, timedelta",
+            "",
+            "day = date(2026, 1, 30)",
+            "print(day + timedelta(days=2))",
+            "print((day - date(2026, 1, 1)).days)"
+          ],
+          "answer": [
+            "2026-02-01",
+            "29"
+          ],
+          "hint": "January has 31 days. The second line counts the days between two dates.",
+          "explain": "30 January and 2 days is 1 February. From 1 to 30 January it is 29 days."
+        },
+        {
+          "id": "3.9-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "The text has the day first. This code should print 2026-03-05. It stops with an error. Which change fixes it?",
+          "code": [
+            "from datetime import datetime",
+            "",
+            "moment = datetime.strptime(\"05/03/2026\", \"%Y-%m-%d\")",
+            "print(moment.date())"
+          ],
+          "options": [
+            "Line 3: `\"%d/%m/%Y\"`",
+            "Line 3: `\"%d-%m-%Y\"`",
+            "Line 3: `\"%Y/%m/%d\"`",
+            "Line 3: `datetime.strftime`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from datetime import datetime",
+            "",
+            "moment = datetime.strptime(\"05/03/2026\", \"%d/%m/%Y\")",
+            "print(moment.date())"
+          ],
+          "output": [
+            "2026-03-05"
+          ],
+          "error": "ValueError",
+          "hint": "The pattern must look exactly like the text, with the same signs.",
+          "explain": "`%d` is the day, `%m` the month and `%Y` the year. The `/` must be there too."
+        },
+        {
+          "id": "3.9-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to add one week.",
+          "code": [
+            "from datetime import date, timedelta",
+            "",
+            "print(date(2026, 5, 1) + ____(days=7))"
+          ],
+          "answer": "timedelta",
+          "accept": [],
+          "output": [
+            "2026-05-08"
+          ],
+          "hint": "Look at the import line. It is a length of time.",
+          "explain": "`timedelta` is a length of time that you can add to a date."
+        },
+        {
+          "id": "3.9-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from datetime import date",
+            "",
+            "days = [\"2026-04-10\", \"2026-01-05\", \"2026-12-01\"]",
+            "print(min(days))",
+            "late = [d for d in days if date.fromisoformat(d) > date(2026, 4, 1)]",
+            "print(len(late))"
+          ],
+          "answer": [
+            "2026-01-05",
+            "2"
+          ],
+          "hint": "In the form year, month, day, text order is the same as date order.",
+          "explain": "The smallest text is also the first date. Two dates are after 1 April."
+        },
+        {
+          "id": "3.9-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "A booking says `05/03/2026`. Why is this risky?",
+          "options": [
+            "It can mean 5 March or 3 May",
+            "It has no time in it",
+            "Python cannot read it",
+            "It is always in the past"
+          ],
+          "answer": 0,
+          "hint": "In the USA, the month comes first.",
+          "explain": "The form is not clear. Save dates as `2026-03-05`. Everyone reads this in one way."
+        },
+        {
+          "id": "3.9-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to get the number of days as a whole number.",
+          "code": [
+            "from datetime import date",
+            "",
+            "wait = date(2026, 6, 10) - date(2026, 6, 1)",
+            "print(wait.____ + 1)"
+          ],
+          "answer": "days",
+          "accept": [],
+          "output": [
+            "10"
+          ],
+          "hint": "The result of a subtraction is a timedelta. What do you want from it?",
+          "explain": "`wait.days` is 9. With 1 more, it is 10."
+        },
+        {
+          "id": "3.9-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print True. It stops with an error. Which change fixes it?",
+          "code": [
+            "from datetime import datetime, timezone",
+            "",
+            "now = datetime.now(timezone.utc)",
+            "start = datetime(2020, 1, 1)",
+            "print(now > start)"
+          ],
+          "options": [
+            "Line 4: `datetime(2020, 1, 1, tzinfo=timezone.utc)`",
+            "Line 5: `print(now > \"2020-01-01\")`",
+            "Line 4: `datetime(\"2020-01-01\")`",
+            "Line 5: `print(now - start)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from datetime import datetime, timezone",
+            "",
+            "now = datetime.now(timezone.utc)",
+            "start = datetime(2020, 1, 1, tzinfo=timezone.utc)",
+            "print(now > start)"
+          ],
+          "output": [
+            "True"
+          ],
+          "error": "TypeError",
+          "hint": "One time has a time zone. Does the other one have it too?",
+          "explain": "Python does not compare a time with a zone and a time without one. Give both a zone."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write the date helpers for a booking bot.",
+          "1. Write `follow_up(day, days=3)`. `day` is text like `\"2026-03-02\"`. Add the days and give back text in the same form.",
+          "2. If the result is a Sunday, use the Monday after it.",
+          "3. Write `days_between(first, second)`. Both are texts in the form `\"25/12/2026\"`, with the day first. Give back the number of days between them. The order must not matter, so the result is never below 0. Tip: `abs()` removes the minus sign.",
+          "4. Write `to_india(moment)`. `moment` is text in UTC like `\"2026-03-01T20:00:00+00:00\"`. Give back the time in India in this form: `\"02 Mar 2026, 01:30\"`.",
+          "Tip: `datetime.fromisoformat()` can read this text, with its time zone."
+        ],
+        "starter": "",
+        "solution": [
+          "from datetime import date, datetime, timedelta, timezone",
+          "",
+          "INDIA = timezone(timedelta(hours=5, minutes=30))",
+          "",
+          "def follow_up(day, days=3):",
+          "    result = date.fromisoformat(day) + timedelta(days=days)",
+          "    if result.weekday() == 6:",
+          "        result += timedelta(days=1)",
+          "    return result.isoformat()",
+          "",
+          "def days_between(first, second):",
+          "    a = datetime.strptime(first, \"%d/%m/%Y\")",
+          "    b = datetime.strptime(second, \"%d/%m/%Y\")",
+          "    return abs((a - b).days)",
+          "",
+          "def to_india(moment):",
+          "    return datetime.fromisoformat(moment).astimezone(INDIA).strftime(\"%d %b %Y, %H:%M\")"
+        ],
+        "wrong_solutions": [
+          [
+            "from datetime import date, datetime, timedelta, timezone",
+            "",
+            "def follow_up(day, days=3):",
+            "    return (date.fromisoformat(day) + timedelta(days=days)).isoformat()",
+            "",
+            "def days_between(first, second):",
+            "    a = datetime.strptime(first, \"%d/%m/%Y\")",
+            "    b = datetime.strptime(second, \"%d/%m/%Y\")",
+            "    return (b - a).days",
+            "",
+            "def to_india(moment):",
+            "    return datetime.fromisoformat(moment).strftime(\"%d %b %Y, %H:%M\")"
+          ],
+          [
+            "from datetime import date, datetime, timedelta, timezone",
+            "",
+            "def follow_up(day, days=3):",
+            "    result = date.fromisoformat(day) + timedelta(days=days)",
+            "    if result.weekday() == 7:",
+            "        result += timedelta(days=1)",
+            "    return result",
+            "",
+            "def days_between(first, second):",
+            "    a = datetime.strptime(first, \"%m/%d/%Y\")",
+            "    b = datetime.strptime(second, \"%m/%d/%Y\")",
+            "    return abs((a - b).days)",
+            "",
+            "def to_india(moment):",
+            "    later = datetime.fromisoformat(moment) + timedelta(hours=5)",
+            "    return later.strftime(\"%d %b %Y, %H:%M\")"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "follow_up adds the days",
+            "code": [
+              "got = call(\"follow_up\", \"2026-02-26\", days=5)",
+              "check(got == \"2026-03-03\", f\"5 days after 2026-02-26 is '2026-03-03'. Yours gave {got!r}.\")",
+              "got = call(\"follow_up\", \"2026-03-02\")",
+              "check(got == \"2026-03-05\", f\"3 days after 2026-03-02 is '2026-03-05'. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "follow_up skips Sunday",
+            "code": [
+              "got = call(\"follow_up\", \"2026-03-05\")",
+              "check(got == \"2026-03-09\", f\"3 days after 2026-03-05 is a Sunday, so use Monday '2026-03-09'. Yours gave {got!r}. Sunday is weekday 6.\")"
+            ]
+          },
+          {
+            "name": "days_between counts the days",
+            "code": [
+              "got = call(\"days_between\", \"01/03/2026\", \"25/03/2026\")",
+              "check(got == 24, f\"From 1 to 25 March it is 24 days. Yours gave {got!r}.\")",
+              "got = call(\"days_between\", \"05/03/2026\", \"03/05/2026\")",
+              "check(got == 59, f\"From 5 March to 3 May it is 59 days. Yours gave {got!r}. The day comes first.\")"
+            ]
+          },
+          {
+            "name": "The order does not matter",
+            "code": [
+              "got = call(\"days_between\", \"10/01/2026\", \"01/01/2026\")",
+              "check(got == 9, f\"Expected 9 for both orders. Yours gave {got!r}. Use abs().\")"
+            ]
+          },
+          {
+            "name": "to_india changes the time zone",
+            "code": [
+              "for moment, wanted in ((\"2026-03-01T20:00:00+00:00\", \"02 Mar 2026, 01:30\"), (\"2026-07-15T06:15:00+00:00\", \"15 Jul 2026, 11:45\")):",
+              "    got = call(\"to_india\", moment)",
+              "    check(got == wanted, f\"to_india({moment!r}) should give {wanted!r}. Yours gave {got!r}. India is 5 hours 30 minutes ahead.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.10",
+      "title": "Paths, bytes and encoding",
+      "why": "A RAG app loads a folder of documents. A vision model needs an image as text. Both start with bytes.",
+      "concept": {
+        "text": [
+          "`Path` from `pathlib` works with files on every system. Join parts with `/`: `Path(\"docs\") / \"faq.txt\"`. It has `.name`, `.stem` (the name without the ending), `.suffix` and `.exists()`.",
+          "`folder.glob(\"*.txt\")` finds all text files. The order is not fixed, so use `sorted()`.",
+          "`path.read_text(encoding=\"utf-8\")` and `path.write_text(...)` read and write in one step.",
+          "A computer saves only bytes, numbers from 0 to 255. An encoding is the rule between letters and bytes. `text.encode(\"utf-8\")` gives bytes. `data.decode(\"utf-8\")` gives text. One Hindi letter needs 3 bytes.",
+          "The wrong encoding gives strange letters or a `UnicodeDecodeError`.",
+          "Base64 writes any bytes as plain letters. LLM APIs take images in this form."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "from base64 import b64encode",
+          "from pathlib import Path",
+          "",
+          "folder = Path(\"docs\")",
+          "folder.mkdir(exist_ok=True)",
+          "(folder / \"faq.txt\").write_text(\"नमस्ते\", encoding=\"utf-8\")",
+          "(folder / \"price.txt\").write_text(\"Spa 900\", encoding=\"utf-8\")",
+          "",
+          "for path in sorted(folder.glob(\"*.txt\")):",
+          "    data = path.read_bytes()",
+          "    text = data.decode(\"utf-8\")",
+          "    print(path.name, path.stem, len(text), len(data))",
+          "print((folder / \"old.txt\").exists())",
+          "print(b64encode(b\"Hi!\").decode(\"ascii\"))"
+        ],
+        "output": [
+          "faq.txt faq 6 18",
+          "price.txt price 7 7",
+          "False",
+          "SGkh"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.10-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What is an encoding like UTF-8?",
+          "options": [
+            "The rule that turns letters into bytes and back",
+            "A way to lock a text with a password",
+            "A way to make a file smaller",
+            "The name of the font of a text"
+          ],
+          "answer": 0,
+          "hint": "What does a computer really save in a file?",
+          "explain": "A file has only bytes. The encoding says which bytes stand for which letter."
+        },
+        {
+          "id": "3.10-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from pathlib import Path",
+            "",
+            "path = Path(\"data\") / \"leads.csv\"",
+            "print(path.name)",
+            "print(path.stem)",
+            "print(path.suffix)"
+          ],
+          "answer": [
+            "leads.csv",
+            "leads",
+            ".csv"
+          ],
+          "hint": "`stem` is the name without the ending. `suffix` is the ending with its dot.",
+          "explain": "The name is `leads.csv`. It has two parts: `leads` and `.csv`."
+        },
+        {
+          "id": "3.10-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print नमस्ते. It stops with an error. Which change fixes it?",
+          "code": [
+            "data = \"नमस्ते\".encode(\"utf-8\")",
+            "print(data.decode(\"ascii\"))"
+          ],
+          "options": [
+            "Line 2: `data.decode(\"utf-8\")`",
+            "Line 2: `data.encode(\"utf-8\")`",
+            "Line 2: `print(str(data))`",
+            "Line 1: `.encode(\"ascii\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "data = \"नमस्ते\".encode(\"utf-8\")",
+            "print(data.decode(\"utf-8\"))"
+          ],
+          "output": [
+            "नमस्ते"
+          ],
+          "error": "UnicodeDecodeError",
+          "hint": "Which encoding made these bytes?",
+          "explain": "Decode with the same encoding that made the bytes. ASCII knows only English letters."
+        },
+        {
+          "id": "3.10-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to find all text files in the folder.",
+          "code": [
+            "from pathlib import Path",
+            "",
+            "folder = Path(\"docs\")",
+            "folder.mkdir()",
+            "(folder / \"a.txt\").write_text(\"A\", encoding=\"utf-8\")",
+            "(folder / \"b.csv\").write_text(\"B\", encoding=\"utf-8\")",
+            "print([path.name for path in folder.____(\"*.txt\")])"
+          ],
+          "answer": "glob",
+          "accept": [],
+          "output": [
+            "['a.txt']"
+          ],
+          "hint": "It has 4 letters and takes a pattern with a star.",
+          "explain": "`glob(\"*.txt\")` finds every file that ends with `.txt`."
+        },
+        {
+          "id": "3.10-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "print(len(\"AI\"), len(\"AI\".encode(\"utf-8\")))",
+            "print(len(\"है\"), len(\"है\".encode(\"utf-8\")))",
+            "print(b\"AI\"[0])"
+          ],
+          "answer": [
+            "2 2",
+            "2 6",
+            "65"
+          ],
+          "hint": "Each Hindi sign needs 3 bytes. One byte is a number.",
+          "explain": "English letters need 1 byte. `है` has 2 signs, so 6 bytes. The byte for `A` is 65."
+        },
+        {
+          "id": "3.10-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Why do you send an image to an LLM API as Base64?",
+          "options": [
+            "JSON holds only text, and Base64 is text",
+            "Base64 makes the image smaller",
+            "Base64 hides the image from others",
+            "The model can then read it faster"
+          ],
+          "answer": 0,
+          "hint": "Can you put raw bytes into JSON?",
+          "explain": "Base64 writes the bytes as plain letters. It is about one third bigger, and it hides nothing."
+        },
+        {
+          "id": "3.10-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to join the folder and the file.",
+          "code": [
+            "from pathlib import Path",
+            "",
+            "path = Path(\"docs\") ____ \"faq.txt\"",
+            "print(path.as_posix())"
+          ],
+          "answer": "/",
+          "accept": [],
+          "output": [
+            "docs/faq.txt"
+          ],
+          "hint": "It is the sign that you see in a web address.",
+          "explain": "`Path` uses `/` to join parts. It works on Windows too."
+        },
+        {
+          "id": "3.10-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "The bytes are partly broken. This code should print Hi and a sign for the bad byte. It stops with an error. Which change fixes it?",
+          "code": [
+            "data = b\"Hi \\xff\"",
+            "print(data.decode(\"utf-8\"))"
+          ],
+          "options": [
+            "Line 2: `data.decode(\"utf-8\", errors=\"replace\")`",
+            "Line 2: `data.decode(\"ascii\")`",
+            "Line 2: `data.encode(\"utf-8\")`",
+            "Line 1: remove the `b`, and keep line 2"
+          ],
+          "answer": 0,
+          "fixed": [
+            "data = b\"Hi \\xff\"",
+            "print(data.decode(\"utf-8\", errors=\"replace\"))"
+          ],
+          "output": [
+            "Hi �"
+          ],
+          "error": "UnicodeDecodeError",
+          "hint": "There is a setting that says what to do with errors.",
+          "explain": "`errors=\"replace\"` puts a sign in place of each bad byte. The rest of the text is saved."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write the loader for a RAG app, and prepare an image for a vision model.",
+          "1. Write `load_docs(folder)`. `folder` is a text or a `Path`. It reads all `.txt` files directly in the folder and gives back a dictionary: file name without the ending, and the text. Put the names in A to Z order.",
+          "2. Some files are not correct UTF-8. Do not stop. Use `errors=\"replace\"` when you decode the bytes.",
+          "3. Leave out files that are empty or have only spaces. If the folder does not exist, give back an empty dictionary.",
+          "4. Write `to_data_url(data, kind=\"image/png\")`. `data` is bytes. Give back a text like `data:image/png;base64,SGkh`. The part at the end is the data in Base64."
+        ],
+        "starter": "",
+        "solution": [
+          "from base64 import b64encode",
+          "from pathlib import Path",
+          "",
+          "def load_docs(folder):",
+          "    folder = Path(folder)",
+          "    if not folder.exists():",
+          "        return {}",
+          "    docs = {}",
+          "    for path in sorted(folder.glob(\"*.txt\")):",
+          "        text = path.read_bytes().decode(\"utf-8\", errors=\"replace\")",
+          "        if text.strip():",
+          "            docs[path.stem] = text",
+          "    return docs",
+          "",
+          "def to_data_url(data, kind=\"image/png\"):",
+          "    return f\"data:{kind};base64,{b64encode(data).decode('ascii')}\""
+        ],
+        "wrong_solutions": [
+          [
+            "from base64 import b64encode",
+            "from pathlib import Path",
+            "",
+            "def load_docs(folder):",
+            "    docs = {}",
+            "    for path in sorted(Path(folder).iterdir()):",
+            "        docs[path.name] = path.read_text(encoding=\"utf-8\")",
+            "    return docs",
+            "",
+            "def to_data_url(data, kind=\"image/png\"):",
+            "    return f\"data:{kind};base64,{b64encode(data)}\""
+          ],
+          [
+            "from base64 import b64encode",
+            "from pathlib import Path",
+            "",
+            "def load_docs(folder):",
+            "    docs = {}",
+            "    for path in sorted(folder.glob(\"*.txt\")):",
+            "        docs[path.stem] = path.read_text(encoding=\"utf-8\")",
+            "    return docs",
+            "",
+            "def to_data_url(data, kind=\"image/png\"):",
+            "    return f\"data:image/png;base64,{b64encode(data).decode('ascii')}\""
+          ]
+        ],
+        "tests": [
+          {
+            "name": "load_docs reads the text files",
+            "code": [
+              "from pathlib import Path",
+              "folder = Path(\"t1\")",
+              "folder.mkdir()",
+              "(folder / \"price.txt\").write_text(\"Spa 900\", encoding=\"utf-8\")",
+              "(folder / \"faq.txt\").write_text(\"नमस्ते\", encoding=\"utf-8\")",
+              "(folder / \"photo.png\").write_bytes(b\"x\")",
+              "for given in (\"t1\", folder):",
+              "    got = call(\"load_docs\", given)",
+              "    check(got == {\"faq\": \"नमस्ते\", \"price\": \"Spa 900\"}, f\"Expected faq and price with their texts. Yours gave {got!r}. Use only .txt files.\")",
+              "check(list(got) == [\"faq\", \"price\"], f\"The names should be in A to Z order. Yours: {list(got)}.\")"
+            ]
+          },
+          {
+            "name": "Broken files do not stop it",
+            "code": [
+              "from pathlib import Path",
+              "Path(\"t2\").mkdir()",
+              "Path(\"t2/old.txt\").write_bytes(b\"Caf\\xe9 open\")",
+              "got = call(\"load_docs\", \"t2\")",
+              "check(got == {\"old\": \"Caf\\ufffd open\"}, f\"The bad byte should become a sign, and the rest should stay. Yours gave {got!r}. Use errors='replace'.\")"
+            ]
+          },
+          {
+            "name": "Empty files are left out",
+            "code": [
+              "from pathlib import Path",
+              "Path(\"t3\").mkdir()",
+              "Path(\"t3/a.txt\").write_text(\" \\n \", encoding=\"utf-8\")",
+              "Path(\"t3/b.txt\").write_text(\"ok\", encoding=\"utf-8\")",
+              "got = call(\"load_docs\", \"t3\")",
+              "check(got == {\"b\": \"ok\"}, f\"Only b has text. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "A missing folder gives an empty dictionary",
+            "code": [
+              "got = call(\"load_docs\", \"no_such_folder\")",
+              "check(got == {}, f\"Expected {{}} for a missing folder. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "to_data_url writes Base64",
+            "code": [
+              "got = call(\"to_data_url\", b\"Hi!\")",
+              "check(got == \"data:image/png;base64,SGkh\", f\"Expected 'data:image/png;base64,SGkh'. Yours gave {got!r}. Turn the Base64 bytes into text with decode.\")",
+              "got = call(\"to_data_url\", b\"Hi!\", kind=\"image/jpeg\")",
+              "check(got == \"data:image/jpeg;base64,SGkh\", f\"With kind='image/jpeg', expected 'data:image/jpeg;base64,SGkh'. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.11",
+      "title": "collections, itertools and functools",
+      "why": "Chat memory, grouping and caching are common jobs. These three modules do them in a few safe lines.",
+      "concept": {
+        "text": [
+          "`defaultdict(list)` makes an empty list for each new key. So you can group without a check.",
+          "`deque(maxlen=3)` keeps only the last 3 items. When a new one comes, the oldest one goes. This is good for chat memory.",
+          "`Counter` counts items. You know it from lesson 2.3.",
+          "`chain(a, b)` goes through several lists or generators, one after the other. `islice(items, 5)` takes the first 5, also from a generator without an end. Both are lazy: they read only what you use.",
+          "`@lru_cache` above a function saves its results. The arguments must be fixed values, like text or numbers, not lists.",
+          "`partial(ask, model=\"small\")` makes a new function with this value already set."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "from collections import defaultdict, deque",
+          "from functools import lru_cache, partial",
+          "from itertools import chain, count, islice",
+          "",
+          "groups = defaultdict(list)",
+          "for name, city in [(\"Asha\", \"Jaipur\"), (\"Ravi\", \"Pune\"), (\"Dev\", \"Jaipur\")]:",
+          "    groups[city].append(name)",
+          "print(dict(groups))",
+          "print(list(deque([1, 2, 3, 4], maxlen=2)))",
+          "print(list(islice(chain([\"a\"], count(5)), 3)))",
+          "",
+          "ask = partial(print, \"small:\")",
+          "ask(\"Hi\")",
+          "size = lru_cache(len)",
+          "print(size(\"hello\"), size(\"hello\"), size.cache_info().hits)"
+        ],
+        "output": [
+          "{'Jaipur': ['Asha', 'Dev'], 'Pune': ['Ravi']}",
+          "[3, 4]",
+          "['a', 5, 6]",
+          "small: Hi",
+          "5 5 1"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.11-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "A chatbot must remember only the last 10 messages. What fits best?",
+          "options": [
+            "`deque(maxlen=10)`",
+            "`defaultdict(list)`",
+            "`Counter(10)`",
+            "`lru_cache(10)`"
+          ],
+          "answer": 0,
+          "hint": "Which one drops the oldest item by itself?",
+          "explain": "A `deque` with `maxlen` keeps the newest items and drops the oldest."
+        },
+        {
+          "id": "3.11-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from collections import defaultdict",
+            "",
+            "counts = defaultdict(int)",
+            "for word in [\"hi\", \"price\", \"hi\"]:",
+            "    counts[word] += 1",
+            "print(counts[\"hi\"])",
+            "print(counts[\"bye\"])"
+          ],
+          "answer": [
+            "2",
+            "0"
+          ],
+          "hint": "`int` gives 0 for each new key.",
+          "explain": "`hi` comes 2 times. `bye` is new, so it starts with 0 and there is no error."
+        },
+        {
+          "id": "3.11-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print {'a': [1]}. It stops with an error. Which change fixes it?",
+          "code": [
+            "from collections import defaultdict",
+            "",
+            "groups = {}",
+            "groups[\"a\"].append(1)",
+            "print(dict(groups))"
+          ],
+          "options": [
+            "Line 3: `groups = defaultdict(list)`",
+            "Line 3: `groups = defaultdict()`",
+            "Line 4: `groups[\"a\"] += 1`",
+            "Line 3: `groups = []`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from collections import defaultdict",
+            "",
+            "groups = defaultdict(list)",
+            "groups[\"a\"].append(1)",
+            "print(dict(groups))"
+          ],
+          "output": [
+            "{'a': [1]}"
+          ],
+          "error": "KeyError",
+          "hint": "The key `a` has no list yet. Who can make one?",
+          "explain": "`defaultdict(list)` makes an empty list for a new key. Without `list`, it would not know what to make."
+        },
+        {
+          "id": "3.11-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to take only the first 3 values.",
+          "code": [
+            "from itertools import count, islice",
+            "",
+            "print(list(____(count(1), 3)))"
+          ],
+          "answer": "islice",
+          "accept": [],
+          "output": [
+            "[1, 2, 3]"
+          ],
+          "hint": "Look at the import line. It cuts a slice.",
+          "explain": "`islice` takes the first 3. `count(1)` has no end, so you cannot use `list` alone."
+        },
+        {
+          "id": "3.11-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from collections import deque",
+            "",
+            "memory = deque(maxlen=2)",
+            "for text in [\"a\", \"b\", \"c\"]:",
+            "    memory.append(text)",
+            "print(list(memory))",
+            "print(len(memory))"
+          ],
+          "answer": [
+            "['b', 'c']",
+            "2"
+          ],
+          "hint": "There is room for 2 items. What happens to `a`?",
+          "explain": "When `c` comes, the oldest item `a` goes."
+        },
+        {
+          "id": "3.11-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "When is `lru_cache` a bad idea?",
+          "options": [
+            "When the result must be new each time, like the time now",
+            "When you call the function often with the same text",
+            "When the function is slow",
+            "When the function only calculates with numbers"
+          ],
+          "answer": 0,
+          "hint": "What does the second call with the same argument give?",
+          "explain": "The cache gives the old result again. That is wrong if the answer changes."
+        },
+        {
+          "id": "3.11-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to go through both lists, one after the other.",
+          "code": [
+            "from itertools import ____",
+            "",
+            "print([x for x in chain([1], [2, 3])])"
+          ],
+          "answer": "chain",
+          "accept": [],
+          "output": [
+            "[1, 2, 3]"
+          ],
+          "hint": "Which name does line 3 use?",
+          "explain": "`chain` joins lists or generators without making a new big list."
+        },
+        {
+          "id": "3.11-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 2. It stops with an error. Which change fixes it?",
+          "code": [
+            "from functools import lru_cache",
+            "",
+            "@lru_cache",
+            "def count(words):",
+            "    return len(words)",
+            "",
+            "print(count([\"a\", \"b\"]))"
+          ],
+          "options": [
+            "Line 7: `count((\"a\", \"b\"))`",
+            "Line 7: `count(*[\"a\", \"b\"])`",
+            "Line 4: `def count(words=[]):`",
+            "Line 5: `return words`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from functools import lru_cache",
+            "",
+            "@lru_cache",
+            "def count(words):",
+            "    return len(words)",
+            "",
+            "print(count((\"a\", \"b\")))"
+          ],
+          "output": [
+            "2"
+          ],
+          "error": "TypeError",
+          "hint": "The cache works like a dictionary. Can a list be a key?",
+          "explain": "The arguments become a key, and a list cannot be a key. A tuple can."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write helpers for a chat app with tools from these three modules.",
+          "1. Write `group_by_city(leads)`. Each lead is a dictionary with `\"name\"` and `\"city\"`. Give back a normal dictionary: city and a list of names.",
+          "2. Write the class `Memory`. `Memory(size)` keeps only the last `size` messages. It has the method `add(text)` and the method `texts()`, which gives back a list.",
+          "3. Write `first_matches(sources, word, limit=2)`. `sources` is a list of lists or generators with texts. Go through all of them, one after the other. Give back a list of the first `limit` texts that have the word in them. Capital letters must not matter.",
+          "4. `first_matches` must stop reading when it has enough texts.",
+          "5. Write `count_words(text)` with `@lru_cache`. It gives back the number of words."
+        ],
+        "starter": "",
+        "solution": [
+          "from collections import defaultdict, deque",
+          "from functools import lru_cache",
+          "from itertools import chain, islice",
+          "",
+          "def group_by_city(leads):",
+          "    groups = defaultdict(list)",
+          "    for lead in leads:",
+          "        groups[lead[\"city\"]].append(lead[\"name\"])",
+          "    return dict(groups)",
+          "",
+          "class Memory:",
+          "    def __init__(self, size):",
+          "        self.messages = deque(maxlen=size)",
+          "",
+          "    def add(self, text):",
+          "        self.messages.append(text)",
+          "",
+          "    def texts(self):",
+          "        return list(self.messages)",
+          "",
+          "def first_matches(sources, word, limit=2):",
+          "    found = (text for text in chain(*sources) if word.lower() in text.lower())",
+          "    return list(islice(found, limit))",
+          "",
+          "@lru_cache",
+          "def count_words(text):",
+          "    return len(text.split())"
+        ],
+        "wrong_solutions": [
+          [
+            "from collections import defaultdict",
+            "",
+            "def group_by_city(leads):",
+            "    groups = defaultdict(list)",
+            "    for lead in leads:",
+            "        groups[lead[\"city\"]] = [lead[\"name\"]]",
+            "    return dict(groups)",
+            "",
+            "class Memory:",
+            "    def __init__(self, size):",
+            "        self.messages = []",
+            "",
+            "    def add(self, text):",
+            "        self.messages.append(text)",
+            "",
+            "    def texts(self):",
+            "        return self.messages",
+            "",
+            "def first_matches(sources, word, limit=2):",
+            "    found = [text for source in sources for text in source if word in text]",
+            "    return found[:limit]",
+            "",
+            "def count_words(text):",
+            "    return len(text.split())"
+          ],
+          [
+            "from collections import defaultdict, deque",
+            "from functools import lru_cache",
+            "",
+            "def group_by_city(leads):",
+            "    groups = defaultdict(list)",
+            "    for lead in leads:",
+            "        groups[lead[\"city\"]].append(lead[\"name\"])",
+            "    return groups",
+            "",
+            "class Memory:",
+            "    def __init__(self, size):",
+            "        self.messages = deque(maxlen=size)",
+            "",
+            "    def add(self, text):",
+            "        self.messages.append(text)",
+            "",
+            "    def texts(self):",
+            "        return self.messages",
+            "",
+            "def first_matches(sources, word, limit=2):",
+            "    found = []",
+            "    for source in sources:",
+            "        for text in source:",
+            "            if word.lower() in text.lower():",
+            "                found.append(text)",
+            "    return found[:limit]",
+            "",
+            "@lru_cache",
+            "def count_words(text):",
+            "    return len(text)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "group_by_city makes the groups",
+            "code": [
+              "leads = [{\"name\": \"Asha\", \"city\": \"Jaipur\"}, {\"name\": \"Ravi\", \"city\": \"Pune\"}, {\"name\": \"Dev\", \"city\": \"Jaipur\"}]",
+              "got = call(\"group_by_city\", leads)",
+              "check(got == {\"Jaipur\": [\"Asha\", \"Dev\"], \"Pune\": [\"Ravi\"]}, f\"Expected Jaipur with Asha and Dev, and Pune with Ravi. Yours gave {got!r}.\")",
+              "check(type(got) is dict, f\"Give back a normal dictionary: dict(groups). Yours is a {type(got).__name__}.\")"
+            ]
+          },
+          {
+            "name": "Memory keeps the last messages",
+            "code": [
+              "memory = call(\"Memory\", 2)",
+              "for text in (\"a\", \"b\", \"c\"):",
+              "    memory.add(text)",
+              "got = memory.texts()",
+              "check(got == [\"b\", \"c\"], f\"With size 2 and the messages a, b, c, expected ['b', 'c'] as a list. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "first_matches looks in all sources",
+            "code": [
+              "got = call(\"first_matches\", [[\"Spa price\", \"hello\"], [\"No\", \"PRICE list\"], [\"price?\"]], \"price\")",
+              "check(got == [\"Spa price\", \"PRICE list\"], f\"Expected ['Spa price', 'PRICE list']. Yours gave {got!r}.\")",
+              "got = call(\"first_matches\", [[\"a\"], []], \"price\")",
+              "check(got == [], f\"Without a match, expected []. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "first_matches stops when it has enough",
+            "code": [
+              "read = []",
+              "def texts():",
+              "    for number in range(100):",
+              "        read.append(number)",
+              "        yield f\"price {number}\"",
+              "got = call(\"first_matches\", [texts()], \"price\", limit=3)",
+              "check(got == [\"price 0\", \"price 1\", \"price 2\"], f\"Expected the first 3 texts. Yours gave {got!r}.\")",
+              "check(len(read) <= 4, f\"For 3 matches, you need to read 3 texts. Yours read {len(read)}. Use islice.\")"
+            ]
+          },
+          {
+            "name": "count_words uses the cache",
+            "code": [
+              "counter = var(\"count_words\")",
+              "got = call(\"count_words\", \"book a slot\")",
+              "check(got == 3, f\"'book a slot' has 3 words. Yours gave {got!r}.\")",
+              "check(hasattr(counter, \"cache_info\"), \"Write @lru_cache above count_words.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.12",
+      "title": "Command-line scripts",
+      "why": "Clients and servers run your code with one command. A script with clear options is easy to use again.",
+      "concept": {
+        "text": [
+          "A script is a Python file that you start in the terminal: `python words.py notes.txt --top 3`.",
+          "`argparse` reads what comes after the file name. Make a parser: `ArgumentParser()`. `add_argument(\"path\")` is a value that must be there. `add_argument(\"--top\", type=int, default=5)` is an option. With `action=\"store_true\"`, an option is a switch: on or off.",
+          "`parser.parse_args()` reads the terminal. For a test, give it a list of texts. `--help` works by itself.",
+          "Put the work in a function `main`. At the end of the file, write `if __name__ == \"__main__\":` and call it there. Then the file can also be imported, and nothing starts.",
+          "`main` can give back 0 for success and 1 for a problem. `sys.exit(main())` tells this to the terminal."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "import argparse",
+          "",
+          "def main(args=None):",
+          "    parser = argparse.ArgumentParser(description=\"Repeat a text\")",
+          "    parser.add_argument(\"text\")",
+          "    parser.add_argument(\"--times\", type=int, default=1)",
+          "    parser.add_argument(\"--loud\", action=\"store_true\")",
+          "    options = parser.parse_args(args)",
+          "    text = options.text.upper() if options.loud else options.text",
+          "    for _ in range(options.times):",
+          "        print(text)",
+          "    return 0",
+          "",
+          "main([\"hello\"])",
+          "print(main([\"hi\", \"--times\", \"2\", \"--loud\"]))",
+          "print(__name__)"
+        ],
+        "output": [
+          "hello",
+          "HI",
+          "HI",
+          "0",
+          "__main__"
+        ]
+      },
+      "questions": [
+        {
+          "id": "3.12-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Why do you write `if __name__ == \"__main__\":`?",
+          "options": [
+            "So the code below does not run when the file is imported",
+            "So the file runs faster in the terminal",
+            "So Python can find the function `main`",
+            "So the script works on Windows too"
+          ],
+          "answer": 0,
+          "hint": "What should happen if another file imports a function from yours?",
+          "explain": "When you start the file, `__name__` is `\"__main__\"`. When it is imported, it is the name of the file."
+        },
+        {
+          "id": "3.12-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import argparse",
+            "",
+            "parser = argparse.ArgumentParser()",
+            "parser.add_argument(\"path\")",
+            "parser.add_argument(\"--limit\", type=int, default=5)",
+            "options = parser.parse_args([\"notes.txt\", \"--limit\", \"2\"])",
+            "print(options.path)",
+            "print(options.limit + 1)",
+            "print(parser.parse_args([\"a.txt\"]).limit)"
+          ],
+          "answer": [
+            "notes.txt",
+            "3",
+            "5"
+          ],
+          "hint": "`type=int` makes a number. The last line does not give `--limit`.",
+          "explain": "`--limit 2` becomes the number 2. Without it, you get the default 5."
+        },
+        {
+          "id": "3.12-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 6. It stops with an error. Which change fixes it?",
+          "code": [
+            "import argparse",
+            "",
+            "parser = argparse.ArgumentParser()",
+            "parser.add_argument(\"--top\")",
+            "options = parser.parse_args([\"--top\", \"5\"])",
+            "print(options.top + 1)"
+          ],
+          "options": [
+            "Line 4: `add_argument(\"--top\", type=int)`",
+            "Line 4: `add_argument(\"top\")`",
+            "Line 5: `[\"--top\", 5]`",
+            "Line 6: `print(options.top + \"1\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import argparse",
+            "",
+            "parser = argparse.ArgumentParser()",
+            "parser.add_argument(\"--top\", type=int)",
+            "options = parser.parse_args([\"--top\", \"5\"])",
+            "print(options.top + 1)"
+          ],
+          "output": [
+            "6"
+          ],
+          "error": "TypeError",
+          "hint": "Which type does everything from the terminal have?",
+          "explain": "Values from the terminal are text. `type=int` turns them into numbers."
+        },
+        {
+          "id": "3.12-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to make a switch that is on or off.",
+          "code": [
+            "import argparse",
+            "",
+            "parser = argparse.ArgumentParser()",
+            "parser.add_argument(\"--quiet\", action=\"____\")",
+            "print(parser.parse_args([\"--quiet\"]).quiet)",
+            "print(parser.parse_args([]).quiet)"
+          ],
+          "answer": "store_true",
+          "accept": [],
+          "output": [
+            "True",
+            "False"
+          ],
+          "hint": "If the option is there, which value should Python store?",
+          "explain": "`store_true` gives `True` if the option is there, and `False` if not."
+        },
+        {
+          "id": "3.12-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def main():",
+            "    print(\"work\")",
+            "    return 0",
+            "",
+            "if __name__ == \"__main__\":",
+            "    print(\"start\")",
+            "    code = main()",
+            "    print(code)"
+          ],
+          "answer": [
+            "start",
+            "work",
+            "0"
+          ],
+          "hint": "This page runs your code like a script. So what is `__name__`?",
+          "explain": "`__name__` is `\"__main__\"`, so the block runs. `main` prints and gives back 0."
+        },
+        {
+          "id": "3.12-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What does the exit code 0 mean?",
+          "options": [
+            "The script worked",
+            "The script found 0 files",
+            "The script stopped with an error",
+            "The script did not start"
+          ],
+          "answer": 0,
+          "hint": "It is the opposite of what many people think.",
+          "explain": "0 means success. Any other number means a problem. Other programs read this code."
+        },
+        {
+          "id": "3.12-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank with the function that reads the arguments.",
+          "code": [
+            "import argparse",
+            "",
+            "parser = argparse.ArgumentParser()",
+            "parser.add_argument(\"name\")",
+            "options = parser.____([\"Asha\"])",
+            "print(options.name)"
+          ],
+          "answer": "parse_args",
+          "accept": [],
+          "output": [
+            "Asha"
+          ],
+          "hint": "To parse means to read and split. The other word is short for arguments.",
+          "explain": "`parse_args` reads the list, or the terminal if you give no list."
+        },
+        {
+          "id": "3.12-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print a.txt. It stops with an error. Which change fixes it?",
+          "code": [
+            "import argparse",
+            "",
+            "parser = argparse.ArgumentParser()",
+            "parser.add_argument(\"--in-file\")",
+            "options = parser.parse_args([\"--in-file\", \"a.txt\"])",
+            "print(options.in-file)"
+          ],
+          "options": [
+            "Line 6: `print(options.in_file)`",
+            "Line 6: `print(options.infile)`",
+            "Line 6: `print(options.--in-file)`",
+            "Line 4: `add_argument(\"in-file\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "import argparse",
+            "",
+            "parser = argparse.ArgumentParser()",
+            "parser.add_argument(\"--in-file\")",
+            "options = parser.parse_args([\"--in-file\", \"a.txt\"])",
+            "print(options.in_file)"
+          ],
+          "output": [
+            "a.txt"
+          ],
+          "error": "SyntaxError",
+          "hint": "Can a Python name have a minus sign?",
+          "explain": "`argparse` changes the minus sign to `_`, because a Python name cannot have a minus sign."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write a script that shows the first lines of a text file. Start with functions, so the tests can call them.",
+          "1. Write `main(args=None)`. It makes a parser with `path`, the option `--limit` (whole number, default 5) and the switch `--number`. Read the arguments with `parse_args(args)`.",
+          "2. If the file does not exist, print `File not found: notes.txt` with the real path, and give back `1`.",
+          "3. Print the first `limit` lines that are not empty, without outside spaces. Read the file as UTF-8.",
+          "4. With `--number`, print the number first, like `1: Hello`. Count only the lines that you print.",
+          "5. Give back `0` at the end.",
+          "6. Do not call `main()` without a list here: this page has no terminal. To try it, write a file first, then call `main([\"notes.txt\", \"--limit\", \"2\"])`."
+        ],
+        "starter": "",
+        "solution": [
+          "import argparse",
+          "from pathlib import Path",
+          "",
+          "def main(args=None):",
+          "    parser = argparse.ArgumentParser(description=\"Show the first lines of a file\")",
+          "    parser.add_argument(\"path\")",
+          "    parser.add_argument(\"--limit\", type=int, default=5)",
+          "    parser.add_argument(\"--number\", action=\"store_true\")",
+          "    options = parser.parse_args(args)",
+          "",
+          "    path = Path(options.path)",
+          "    if not path.exists():",
+          "        print(f\"File not found: {options.path}\")",
+          "        return 1",
+          "",
+          "    lines = [line.strip() for line in path.read_text(encoding=\"utf-8\").splitlines() if line.strip()]",
+          "    for number, line in enumerate(lines[:options.limit], start=1):",
+          "        print(f\"{number}: {line}\" if options.number else line)",
+          "    return 0"
+        ],
+        "wrong_solutions": [
+          [
+            "import argparse",
+            "from pathlib import Path",
+            "",
+            "def main(args=None):",
+            "    parser = argparse.ArgumentParser()",
+            "    parser.add_argument(\"path\")",
+            "    parser.add_argument(\"--limit\", default=5)",
+            "    parser.add_argument(\"--number\", action=\"store_true\")",
+            "    options = parser.parse_args(args)",
+            "    lines = Path(options.path).read_text(encoding=\"utf-8\").splitlines()",
+            "    for number, line in enumerate(lines[:int(options.limit)], start=1):",
+            "        print(f\"{number}: {line}\" if options.number else line)",
+            "    return 0"
+          ],
+          [
+            "import argparse",
+            "from pathlib import Path",
+            "",
+            "def main(args=None):",
+            "    parser = argparse.ArgumentParser()",
+            "    parser.add_argument(\"path\")",
+            "    parser.add_argument(\"--limit\", type=int)",
+            "    parser.add_argument(\"--number\")",
+            "    options = parser.parse_args(args)",
+            "    path = Path(options.path)",
+            "    if not path.exists():",
+            "        print(f\"File not found: {options.path}\")",
+            "        return",
+            "    lines = [line.strip() for line in path.read_text(encoding=\"utf-8\").splitlines() if line.strip()]",
+            "    for line in lines[:options.limit]:",
+            "        print(line)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "It prints 5 lines by default",
+            "code": [
+              "import io",
+              "from contextlib import redirect_stdout, redirect_stderr",
+              "def start(*args):",
+              "    screen = io.StringIO()",
+              "    code = None",
+              "    with redirect_stdout(screen), redirect_stderr(screen):",
+              "        try:",
+              "            code = var(\"main\")(list(args))",
+              "        except SystemExit:",
+              "            screen.write(\"\\nThe parser refused the arguments.\")",
+              "    return code, screen.getvalue().strip().splitlines()",
+              "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:",
+              "    file.write(\"  Hello \\n\\nनमस्ते\\n   \\nc\\nd\\ne\\nf\\n\")",
+              "code, shown = start(\"notes.txt\")",
+              "check(shown == [\"Hello\", \"नमस्ते\", \"c\", \"d\", \"e\"], f\"Expected the first 5 lines that are not empty. Yours printed {shown}.\")"
+            ]
+          },
+          {
+            "name": "--limit changes the number of lines",
+            "code": [
+              "import io",
+              "from contextlib import redirect_stdout, redirect_stderr",
+              "def start(*args):",
+              "    screen = io.StringIO()",
+              "    code = None",
+              "    with redirect_stdout(screen), redirect_stderr(screen):",
+              "        try:",
+              "            code = var(\"main\")(list(args))",
+              "        except SystemExit:",
+              "            screen.write(\"\\nThe parser refused the arguments.\")",
+              "    return code, screen.getvalue().strip().splitlines()",
+              "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:",
+              "    file.write(\"  Hello \\n\\nनमस्ते\\n   \\nc\\nd\\ne\\nf\\n\")",
+              "code, shown = start(\"notes.txt\", \"--limit\", \"2\")",
+              "check(shown == [\"Hello\", \"नमस्ते\"], f\"With --limit 2, expected 2 lines. Yours printed {shown}.\")"
+            ]
+          },
+          {
+            "name": "--number shows the numbers",
+            "code": [
+              "import io",
+              "from contextlib import redirect_stdout, redirect_stderr",
+              "def start(*args):",
+              "    screen = io.StringIO()",
+              "    code = None",
+              "    with redirect_stdout(screen), redirect_stderr(screen):",
+              "        try:",
+              "            code = var(\"main\")(list(args))",
+              "        except SystemExit:",
+              "            screen.write(\"\\nThe parser refused the arguments.\")",
+              "    return code, screen.getvalue().strip().splitlines()",
+              "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:",
+              "    file.write(\"  Hello \\n\\nनमस्ते\\n   \\nc\\nd\\ne\\nf\\n\")",
+              "code, shown = start(\"notes.txt\", \"--number\", \"--limit\", \"3\")",
+              "check(shown == [\"1: Hello\", \"2: नमस्ते\", \"3: c\"], f\"With --number, expected '1: Hello' and so on. Yours printed {shown}.\")"
+            ]
+          },
+          {
+            "name": "It gives back 0 for success",
+            "code": [
+              "import io",
+              "from contextlib import redirect_stdout, redirect_stderr",
+              "def start(*args):",
+              "    screen = io.StringIO()",
+              "    code = None",
+              "    with redirect_stdout(screen), redirect_stderr(screen):",
+              "        try:",
+              "            code = var(\"main\")(list(args))",
+              "        except SystemExit:",
+              "            screen.write(\"\\nThe parser refused the arguments.\")",
+              "    return code, screen.getvalue().strip().splitlines()",
+              "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:",
+              "    file.write(\"  Hello \\n\\nनमस्ते\\n   \\nc\\nd\\ne\\nf\\n\")",
+              "code, shown = start(\"notes.txt\")",
+              "check(code == 0 and code is not None, f\"main should give back 0. Yours gave {code!r}.\")"
+            ]
+          },
+          {
+            "name": "A missing file gives a clear message and 1",
+            "code": [
+              "import io",
+              "from contextlib import redirect_stdout, redirect_stderr",
+              "def start(*args):",
+              "    screen = io.StringIO()",
+              "    code = None",
+              "    with redirect_stdout(screen), redirect_stderr(screen):",
+              "        try:",
+              "            code = var(\"main\")(list(args))",
+              "        except SystemExit:",
+              "            screen.write(\"\\nThe parser refused the arguments.\")",
+              "    return code, screen.getvalue().strip().splitlines()",
+              "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:",
+              "    file.write(\"  Hello \\n\\nनमस्ते\\n   \\nc\\nd\\ne\\nf\\n\")",
+              "code, shown = start(\"nothing.txt\")",
+              "check(shown == [\"File not found: nothing.txt\"], f\"Expected 'File not found: nothing.txt'. Yours printed {shown}.\")",
+              "check(code == 1, f\"For a missing file, main should give back 1. Yours gave {code!r}.\")"
+            ]
+          }
+        ]
+      },
+      "laptop": {
+        "steps": [
+          {
+            "text": "In your `ai-practice` folder, make a new file `words.py`. Use an editor like VS Code. Put this code in it.",
+            "command": "import argparse\nimport sys\nfrom collections import Counter\nfrom pathlib import Path\n\ndef main(args=None):\n    parser = argparse.ArgumentParser(description=\"Count the words in a file\")\n    parser.add_argument(\"path\")\n    parser.add_argument(\"--top\", type=int, default=5)\n    options = parser.parse_args(args)\n    words = Path(options.path).read_text(encoding=\"utf-8\").lower().split()\n    for word, number in Counter(words).most_common(options.top):\n        print(word, number)\n    return 0\n\nif __name__ == \"__main__\":\n    sys.exit(main())"
+          },
+          {
+            "text": "Make a small text file.",
+            "command": "python -c \"open('notes.txt', 'w').write('spa price spa cut spa price')\""
+          },
+          {
+            "text": "Run the script. It prints `spa 3` and `price 2`.",
+            "command": "python words.py notes.txt --top 2"
+          },
+          {
+            "text": "Look at the help that argparse wrote for you.",
+            "command": "python words.py --help"
+          },
+          {
+            "text": "Import the file. Nothing runs but the last print, because of the `__name__` check.",
+            "command": "python -c \"import words; print('imported')\""
+          }
+        ],
+        "report": "Paste the output of the last three steps"
+      }
+    }
+  ],
+  "project": {
+    "title": "From messy leads to a clean database",
+    "prompt": [
+      "A chatbot saved its leads as JSON lines: one JSON object on each line. Some lines are broken, some leads came twice. Clean them, save them in SQLite and export a CSV file. An example is already in the editor. Write the functions below it.",
+      "1. Write `parse_lines(text)`. Give back two values: a list of the dictionaries and the number of bad lines. A line is bad if it is not JSON, or if it is not a dictionary. Empty lines do not count.",
+      "2. Write `clean_lead(data)`. Give back a dictionary with four keys: `name` without outside spaces. `email`, the first email in `message`, in small letters, or `None`. `city` from `profile`, with a capital first letter like `Jaipur`. If it is missing, use `Unknown`. `created` in the form `2026-12-25`.",
+      "Tip: `\"new delhi\".title()` gives `New Delhi`.",
+      "3. Write `save_leads(db, leads)`. `db` is a SQLite connection. Make the table `leads`, if it does not exist. The columns are `email TEXT PRIMARY KEY`, `name TEXT`, `city TEXT` and `created TEXT`.",
+      "4. Skip leads without an email. If an email is already there, keep the first lead: `INSERT OR IGNORE INTO` does this. Save, and give back the number of rows in the table.",
+      "5. Write `city_report(db)`. Give back a list of tuples: city and number of leads. The highest number comes first. Equal numbers go from A to Z.",
+      "6. Write `export_csv(db, path)`. The header is `name,email,city,created`. Sort the rows by `created`, then by `name`."
+    ],
+    "starter": [
+      "raw = \"\"\"",
+      "{\"name\": \" Asha \", \"message\": \"Mail me: Asha@Example.com\", \"profile\": {\"city\": \"jaipur\"}, \"created\": \"25/12/2026\"}",
+      "{\"name\": \"Ravi\", \"message\": \"ravi@shop.in please call\", \"profile\": null, \"created\": \"02/01/2026\"}",
+      "not json at all",
+      "{\"name\": \"Asha K\", \"message\": \"again asha@example.com\", \"profile\": {\"city\": \"Pune\"}, \"created\": \"26/12/2026\"}",
+      "",
+      "{\"name\": \"Dev\", \"message\": \"no mail\", \"profile\": {\"city\": \"Jaipur\"}, \"created\": \"03/01/2026\"}",
+      "\"\"\""
+    ],
+    "solution": [
+      "raw = \"\"\"",
+      "{\"name\": \" Asha \", \"message\": \"Mail me: Asha@Example.com\", \"profile\": {\"city\": \"jaipur\"}, \"created\": \"25/12/2026\"}",
+      "{\"name\": \"Ravi\", \"message\": \"ravi@shop.in please call\", \"profile\": null, \"created\": \"02/01/2026\"}",
+      "not json at all",
+      "{\"name\": \"Asha K\", \"message\": \"again asha@example.com\", \"profile\": {\"city\": \"Pune\"}, \"created\": \"26/12/2026\"}",
+      "",
+      "{\"name\": \"Dev\", \"message\": \"no mail\", \"profile\": {\"city\": \"Jaipur\"}, \"created\": \"03/01/2026\"}",
+      "\"\"\"",
+      "",
+      "import csv",
+      "import json",
+      "import re",
+      "import sqlite3",
+      "from datetime import datetime",
+      "",
+      "def parse_lines(text):",
+      "    good = []",
+      "    bad = 0",
+      "    for line in text.splitlines():",
+      "        if not line.strip():",
+      "            continue",
+      "        try:",
+      "            data = json.loads(line)",
+      "        except json.JSONDecodeError:",
+      "            bad += 1",
+      "            continue",
+      "        if isinstance(data, dict):",
+      "            good.append(data)",
+      "        else:",
+      "            bad += 1",
+      "    return good, bad",
+      "",
+      "def clean_lead(data):",
+      "    match = re.search(r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w\", data.get(\"message\") or \"\")",
+      "    city = (data.get(\"profile\") or {}).get(\"city\") or \"Unknown\"",
+      "    created = datetime.strptime(data[\"created\"], \"%d/%m/%Y\").date()",
+      "    return {",
+      "        \"name\": data[\"name\"].strip(),",
+      "        \"email\": match.group(0).lower() if match else None,",
+      "        \"city\": city.strip().title(),",
+      "        \"created\": created.isoformat(),",
+      "    }",
+      "",
+      "def save_leads(db, leads):",
+      "    db.execute(\"\"\"CREATE TABLE IF NOT EXISTS leads",
+      "        (email TEXT PRIMARY KEY, name TEXT, city TEXT, created TEXT)\"\"\")",
+      "    for lead in leads:",
+      "        if lead[\"email\"]:",
+      "            db.execute(\"INSERT OR IGNORE INTO leads (email, name, city, created) VALUES (?, ?, ?, ?)\",",
+      "                       (lead[\"email\"], lead[\"name\"], lead[\"city\"], lead[\"created\"]))",
+      "    db.commit()",
+      "    return db.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]",
+      "",
+      "def city_report(db):",
+      "    return db.execute(\"SELECT city, COUNT(*) FROM leads GROUP BY city ORDER BY COUNT(*) DESC, city\").fetchall()",
+      "",
+      "def export_csv(db, path):",
+      "    rows = db.execute(\"SELECT name, email, city, created FROM leads ORDER BY created, name\").fetchall()",
+      "    with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+      "        writer = csv.writer(file)",
+      "        writer.writerow([\"name\", \"email\", \"city\", \"created\"])",
+      "        writer.writerows(rows)"
+    ],
+    "wrong_solutions": [
+      [
+        "raw = \"\"\"",
+        "{\"name\": \" Asha \", \"message\": \"Mail me: Asha@Example.com\", \"profile\": {\"city\": \"jaipur\"}, \"created\": \"25/12/2026\"}",
+        "{\"name\": \"Ravi\", \"message\": \"ravi@shop.in please call\", \"profile\": null, \"created\": \"02/01/2026\"}",
+        "not json at all",
+        "{\"name\": \"Asha K\", \"message\": \"again asha@example.com\", \"profile\": {\"city\": \"Pune\"}, \"created\": \"26/12/2026\"}",
+        "",
+        "{\"name\": \"Dev\", \"message\": \"no mail\", \"profile\": {\"city\": \"Jaipur\"}, \"created\": \"03/01/2026\"}",
+        "\"\"\"",
+        "",
+        "import csv",
+        "import json",
+        "import re",
+        "import sqlite3",
+        "from datetime import datetime",
+        "",
+        "def parse_lines(text):",
+        "    good = []",
+        "    bad = 0",
+        "    for line in text.splitlines():",
+        "        if not line.strip():",
+        "            continue",
+        "        try:",
+        "            data = json.loads(line)",
+        "        except json.JSONDecodeError:",
+        "            bad += 1",
+        "            continue",
+        "        good.append(data)",
+        "    return good, bad",
+        "",
+        "def clean_lead(data):",
+        "    match = re.search(r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w\", data.get(\"message\") or \"\")",
+        "    city = data.get(\"profile\", {}).get(\"city\") or \"Unknown\"",
+        "    created = datetime.strptime(data[\"created\"], \"%d/%m/%Y\").date()",
+        "    return {",
+        "        \"name\": data[\"name\"].strip(),",
+        "        \"email\": match.group(0).lower() if match else None,",
+        "        \"city\": city.strip().title(),",
+        "        \"created\": created.isoformat(),",
+        "    }",
+        "",
+        "def save_leads(db, leads):",
+        "    db.execute(\"\"\"CREATE TABLE IF NOT EXISTS leads",
+        "        (email TEXT PRIMARY KEY, name TEXT, city TEXT, created TEXT)\"\"\")",
+        "    for lead in leads:",
+        "        if lead[\"email\"]:",
+        "            db.execute(\"INSERT OR REPLACE INTO leads (email, name, city, created) VALUES (?, ?, ?, ?)\",",
+        "                       (lead[\"email\"], lead[\"name\"], lead[\"city\"], lead[\"created\"]))",
+        "    db.commit()",
+        "    return db.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]",
+        "",
+        "def city_report(db):",
+        "    return db.execute(\"SELECT city, COUNT(*) FROM leads GROUP BY city ORDER BY COUNT(*) DESC, city\").fetchall()",
+        "",
+        "def export_csv(db, path):",
+        "    rows = db.execute(\"SELECT name, email, city, created FROM leads ORDER BY created, name\").fetchall()",
+        "    with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+        "        writer = csv.writer(file)",
+        "        writer.writerow([\"name\", \"email\", \"city\", \"created\"])",
+        "        writer.writerows(rows)"
+      ],
+      [
+        "raw = \"\"\"",
+        "{\"name\": \" Asha \", \"message\": \"Mail me: Asha@Example.com\", \"profile\": {\"city\": \"jaipur\"}, \"created\": \"25/12/2026\"}",
+        "{\"name\": \"Ravi\", \"message\": \"ravi@shop.in please call\", \"profile\": null, \"created\": \"02/01/2026\"}",
+        "not json at all",
+        "{\"name\": \"Asha K\", \"message\": \"again asha@example.com\", \"profile\": {\"city\": \"Pune\"}, \"created\": \"26/12/2026\"}",
+        "",
+        "{\"name\": \"Dev\", \"message\": \"no mail\", \"profile\": {\"city\": \"Jaipur\"}, \"created\": \"03/01/2026\"}",
+        "\"\"\"",
+        "",
+        "import csv",
+        "import json",
+        "import re",
+        "import sqlite3",
+        "from datetime import datetime",
+        "",
+        "def parse_lines(text):",
+        "    good = []",
+        "    bad = 0",
+        "    for line in text.splitlines():",
+        "        if not line.strip():",
+        "            continue",
+        "        try:",
+        "            data = json.loads(line)",
+        "        except json.JSONDecodeError:",
+        "            bad += 1",
+        "            continue",
+        "        if isinstance(data, dict):",
+        "            good.append(data)",
+        "        else:",
+        "            bad += 1",
+        "    return good, bad",
+        "",
+        "def clean_lead(data):",
+        "    match = re.search(r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w\", data.get(\"message\") or \"\")",
+        "    city = (data.get(\"profile\") or {}).get(\"city\") or \"Unknown\"",
+        "    created = datetime.strptime(data[\"created\"], \"%m/%d/%Y\").date()",
+        "    return {",
+        "        \"name\": data[\"name\"].strip(),",
+        "        \"email\": match.group(0).lower() if match else None,",
+        "        \"city\": city.strip().title(),",
+        "        \"created\": created.isoformat(),",
+        "    }",
+        "",
+        "def save_leads(db, leads):",
+        "    db.execute(\"\"\"CREATE TABLE IF NOT EXISTS leads",
+        "        (email TEXT PRIMARY KEY, name TEXT, city TEXT, created TEXT)\"\"\")",
+        "    for lead in leads:",
+        "        if lead[\"email\"]:",
+        "            db.execute(\"INSERT OR IGNORE INTO leads (email, name, city, created) VALUES (?, ?, ?, ?)\",",
+        "                       (lead[\"email\"], lead[\"name\"], lead[\"city\"], lead[\"created\"]))",
+        "    return db.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]",
+        "",
+        "def city_report(db):",
+        "    return db.execute(\"SELECT city, COUNT(*) FROM leads GROUP BY city ORDER BY city\").fetchall()",
+        "",
+        "def export_csv(db, path):",
+        "    rows = db.execute(\"SELECT name, email, city, created FROM leads ORDER BY created, name\").fetchall()",
+        "    with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+        "        writer = csv.writer(file)",
+        "        writer.writerow([\"name\", \"email\", \"city\", \"created\"])",
+        "        writer.writerows(rows)"
+      ],
+      [
+        "raw = \"\"\"",
+        "{\"name\": \" Asha \", \"message\": \"Mail me: Asha@Example.com\", \"profile\": {\"city\": \"jaipur\"}, \"created\": \"25/12/2026\"}",
+        "{\"name\": \"Ravi\", \"message\": \"ravi@shop.in please call\", \"profile\": null, \"created\": \"02/01/2026\"}",
+        "not json at all",
+        "{\"name\": \"Asha K\", \"message\": \"again asha@example.com\", \"profile\": {\"city\": \"Pune\"}, \"created\": \"26/12/2026\"}",
+        "",
+        "{\"name\": \"Dev\", \"message\": \"no mail\", \"profile\": {\"city\": \"Jaipur\"}, \"created\": \"03/01/2026\"}",
+        "\"\"\"",
+        "",
+        "import csv",
+        "import json",
+        "import re",
+        "import sqlite3",
+        "from datetime import datetime",
+        "",
+        "def parse_lines(text):",
+        "    good = []",
+        "    bad = 0",
+        "    for line in text.splitlines():",
+        "        if not line.strip():",
+        "            continue",
+        "        try:",
+        "            data = json.loads(line)",
+        "        except json.JSONDecodeError:",
+        "            bad += 1",
+        "            continue",
+        "        if isinstance(data, dict):",
+        "            good.append(data)",
+        "        else:",
+        "            bad += 1",
+        "    return good, bad",
+        "",
+        "def clean_lead(data):",
+        "    match = re.search(r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w\", data.get(\"message\") or \"\")",
+        "    city = (data.get(\"profile\") or {}).get(\"city\") or \"Unknown\"",
+        "    created = datetime.strptime(data[\"created\"], \"%d/%m/%Y\").date()",
+        "    return {",
+        "        \"name\": data[\"name\"].strip(),",
+        "        \"email\": match.group(0) if match else None,",
+        "        \"city\": city.strip().title(),",
+        "        \"created\": created.isoformat(),",
+        "    }",
+        "",
+        "def save_leads(db, leads):",
+        "    db.execute(\"\"\"CREATE TABLE IF NOT EXISTS leads",
+        "        (email TEXT PRIMARY KEY, name TEXT, city TEXT, created TEXT)\"\"\")",
+        "    for lead in leads:",
+        "        if True:",
+        "            db.execute(\"INSERT OR IGNORE INTO leads (email, name, city, created) VALUES (?, ?, ?, ?)\",",
+        "                       (lead[\"email\"], lead[\"name\"], lead[\"city\"], lead[\"created\"]))",
+        "    db.commit()",
+        "    return db.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]",
+        "",
+        "def city_report(db):",
+        "    return db.execute(\"SELECT city, COUNT(*) FROM leads GROUP BY city ORDER BY COUNT(*) DESC, city\").fetchall()",
+        "",
+        "def export_csv(db, path):",
+        "    rows = db.execute(\"SELECT name, email, city, created FROM leads\").fetchall()",
+        "    with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as file:",
+        "        writer = csv.writer(file)",
+        "        writer.writerow([\"name\", \"email\", \"city\", \"created\"])",
+        "        writer.writerows(rows)"
+      ]
+    ],
+    "tests": [
+      {
+        "name": "parse_lines reads good and bad lines",
+        "code": [
+          "got = call(\"parse_lines\", '{\"a\": 1}\\n\\nbroken {\\n[1, 2]\\n   \\n{\"b\": 2}\\n')",
+          "check(got == ([{\"a\": 1}, {\"b\": 2}], 2), f\"Expected 2 dictionaries and 2 bad lines. Yours gave {got!r}. A list is JSON, but not a dictionary.\")"
+        ]
+      },
+      {
+        "name": "clean_lead cleans every part",
+        "code": [
+          "got = call(\"clean_lead\", {\"name\": \" Asha \", \"message\": \"Mail: Asha.K@Example.com, not b@x.com.\", \"profile\": {\"city\": \"new delhi\"}, \"created\": \"25/12/2026\"})",
+          "wanted = {\"name\": \"Asha\", \"email\": \"asha.k@example.com\", \"city\": \"New Delhi\", \"created\": \"2026-12-25\"}",
+          "check(got == wanted, f\"Expected {wanted}. Yours gave {got!r}.\")"
+        ]
+      },
+      {
+        "name": "clean_lead handles missing parts",
+        "code": [
+          "for extra in ({}, {\"profile\": None}, {\"profile\": {}}, {\"profile\": {\"city\": None}}):",
+          "    got = call(\"clean_lead\", {\"name\": \"Dev\", \"message\": \"no mail\", \"created\": \"03/01/2026\", **extra})",
+          "    wanted = {\"name\": \"Dev\", \"email\": None, \"city\": \"Unknown\", \"created\": \"2026-01-03\"}",
+          "    check(got == wanted, f\"With {extra or 'no profile'}, expected {wanted}. Yours gave {got!r}.\")"
+        ]
+      },
+      {
+        "name": "save_leads keeps the first lead for each email",
+        "code": [
+          "import sqlite3",
+          "def lead(name, email, city=\"Pune\", created=\"2026-01-01\"):",
+          "    return {\"name\": name, \"email\": email, \"city\": city, \"created\": created}",
+          "",
+          "db = sqlite3.connect(\":memory:\")",
+          "got = call(\"save_leads\", db, [lead(\"Asha\", \"a@x.com\"), lead(\"Dev\", None), lead(\"Asha K\", \"a@x.com\"), lead(\"O'Neil\", \"o@x.com\")])",
+          "rows = db.execute(\"SELECT name, email FROM leads ORDER BY email\").fetchall()",
+          "check(rows == [(\"Asha\", \"a@x.com\"), (\"O'Neil\", \"o@x.com\")], f\"Expected Asha and O'Neil. Your table has {rows}.\")",
+          "check(got == 2, f\"save_leads should give back 2, the number of rows. Yours gave {got!r}.\")",
+          "got = call(\"save_leads\", db, [lead(\"Ravi\", \"r@x.com\")])",
+          "check(got == 3, f\"After a second call with 1 new lead, expected 3. Yours gave {got!r}.\")"
+        ]
+      },
+      {
+        "name": "The rows are really saved",
+        "code": [
+          "import sqlite3",
+          "def lead(name, email, city=\"Pune\", created=\"2026-01-01\"):",
+          "    return {\"name\": name, \"email\": email, \"city\": city, \"created\": created}",
+          "",
+          "db = sqlite3.connect(\"shop.db\")",
+          "call(\"save_leads\", db, [lead(\"Asha\", \"a@x.com\")])",
+          "other = sqlite3.connect(\"shop.db\")",
+          "number = other.execute(\"SELECT COUNT(*) FROM leads\").fetchone()[0]",
+          "other.close()",
+          "db.close()",
+          "check(number == 1, f\"A second connection should see 1 row. It sees {number}. Use db.commit().\")"
+        ]
+      },
+      {
+        "name": "city_report counts and sorts",
+        "code": [
+          "import sqlite3",
+          "def lead(name, email, city=\"Pune\", created=\"2026-01-01\"):",
+          "    return {\"name\": name, \"email\": email, \"city\": city, \"created\": created}",
+          "",
+          "db = sqlite3.connect(\":memory:\")",
+          "cities = [\"Pune\", \"Goa\", \"Jaipur\", \"Pune\", \"Agra\", \"Jaipur\", \"Pune\"]",
+          "call(\"save_leads\", db, [lead(\"x\", f\"{n}@x.com\", city) for n, city in enumerate(cities)])",
+          "got = call(\"city_report\", db)",
+          "wanted = [(\"Pune\", 3), (\"Jaipur\", 2), (\"Agra\", 1), (\"Goa\", 1)]",
+          "check(got == wanted, f\"Expected {wanted}. Yours gave {got!r}.\")"
+        ]
+      },
+      {
+        "name": "export_csv writes the sorted file",
+        "code": [
+          "import sqlite3",
+          "def lead(name, email, city=\"Pune\", created=\"2026-01-01\"):",
+          "    return {\"name\": name, \"email\": email, \"city\": city, \"created\": created}",
+          "",
+          "import csv",
+          "db = sqlite3.connect(\":memory:\")",
+          "call(\"save_leads\", db, [lead(\"Zoya, Pune\", \"a@x.com\", \"Pune\", \"2026-02-01\"), lead(\"Ravi\", \"b@x.com\", \"Goa\", \"2026-01-05\"), lead(\"मीरा\", \"c@x.com\", \"Goa\", \"2025-12-31\"), lead(\"Asha\", \"d@x.com\", \"Agra\", \"2026-02-01\")])",
+          "call(\"export_csv\", db, \"leads.csv\")",
+          "with open(\"leads.csv\", encoding=\"utf-8\", newline=\"\") as file:",
+          "    rows = list(csv.reader(file))",
+          "check(rows[:1] == [[\"name\", \"email\", \"city\", \"created\"]], f\"The header should be name, email, city, created. Yours is {rows[:1]}.\")",
+          "names = [row[0] for row in rows[1:]]",
+          "check(names == [\"मीरा\", \"Ravi\", \"Asha\", \"Zoya, Pune\"], f\"Sorted by created, then by name, expected मीरा, Ravi, Asha and Zoya, Pune. Yours: {names}.\")"
+        ]
+      }
+    ]
+  }
+}

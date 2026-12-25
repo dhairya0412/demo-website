@@ -29,7 +29,7 @@ export function laptopTask({ id, lesson, onDone }) {
   });
   return h("section", { class: "laptop" },
     h("h3", {}, "Do it on your laptop"),
-    h("ol", {}, steps.map((step) => h("li", {}, rich(step.text), step.command && h("pre", {}, step.command)))),
+    h("ol", {}, steps.map((step) => h("li", {}, rich(step.text), step.command && h("pre", { tabindex: "0" }, step.command)))),
     h("label", { for: "laptop-report" }, report), field,
     p("Self-reported. The app cannot check this. Do not paste passwords or API keys.", "muted"),
     h("div", { class: "row" }, store), status);

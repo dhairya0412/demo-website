@@ -8,9 +8,11 @@ import copy
 import io
 import json
 import linecache
+import os
 import sys
+import tempfile
 import traceback
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
 
 FILENAME = "<your code>"
 MAX_OUTPUT = 20000
@@ -25,6 +27,9 @@ HELP = {
     "ZeroDivisionError": "You divided by zero. Check the value before you divide.",
     "IndentationError": "The spaces at the start of a line are wrong. Use 4 spaces inside a block.",
     "SyntaxError": "Python cannot read this line. Check quotes, brackets, commas and colons.",
+    "JSONDecodeError": "This text is not correct JSON. Print it first. Check quotes, commas and extra text around it.",
+    "FileNotFoundError": "This file does not exist. Check the name. Each run starts with an empty folder.",
+    "OperationalError": "The database cannot run this SQL. Check the table name, the column names and the commas.",
     "EOFError": "input() does not work on this page. Put the value in a variable.",
 }
 
@@ -74,6 +79,18 @@ def _describe(error, source):
     return {"type": name, "line": line, "text": text, "help": HELP.get(base, "")}
 
 
+@contextmanager
+def _workspace():
+    """An empty folder for the files that learner code writes. It is deleted at the end."""
+    old = os.getcwd()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        os.chdir(folder)
+        try:
+            yield
+        finally:
+            os.chdir(old)
+
+
 def _execute(source, tree=None):
     """Run code in a fresh namespace. Return (namespace, output, error)."""
     namespace = {"__name__": "__main__", "__builtins__": __builtins__}
@@ -85,14 +102,16 @@ def _execute(source, tree=None):
         with redirect_stdout(buffer), redirect_stderr(buffer):
             exec(compile(tree or source, FILENAME, "exec"), namespace)
     except BaseException as problem:  # learner code may raise anything
-        error = _describe(problem, source)
+        if not (isinstance(problem, SystemExit) and problem.code in (None, 0)):  # sys.exit(0) is a normal end
+            error = _describe(problem, source)
     finally:
         sys.stdin = old_stdin
     return namespace, buffer.getvalue(), error
 
 
 def run_code(source):
-    _, output, error = _execute(source)
+    with _workspace():
+        _, output, error = _execute(source)
     return {"out": output, "error": error}
 
 
@@ -130,6 +149,11 @@ class Result:
 
 def run_tests(source, tests):
     """Run the code, then every hidden test. Nothing stops at the first failure."""
+    with _workspace():
+        return _run_tests(source, tests)
+
+
+def _run_tests(source, tests):
     namespace, output, error = _execute(source)
     answer = {"out": output, "error": error, "results": []}
     if error:
@@ -149,7 +173,8 @@ def run_tests(source, tests):
         tree = swap.visit(ast.parse(source, FILENAME))
         for name in swap.left:
             raise Fail(f"Create a variable called {name}. Check the spelling.")
-        space, text, problem = _execute(source, tree)
+        with _workspace():
+            space, text, problem = _execute(source, tree)
         if problem:
             shown = ", ".join(f"{k} = {v!r}" for k, v in values.items())
             raise Fail(f"Your code stopped when {shown}. {problem['text']}")
@@ -164,7 +189,7 @@ def run_tests(source, tests):
         try:
             with redirect_stdout(_Output()):
                 return target(*args, **kwargs)
-        except Exception as problem:
+        except (Exception, SystemExit) as problem:
             raise Fail(f"{name}({shown}) stopped with {type(problem).__name__}: {problem}") from None
 
     for test in tests:
@@ -184,7 +209,7 @@ def run_tests(source, tests):
                 exec(compile(test["code"], "<hidden test>", "exec"), tools)
         except Fail as problem:
             item.update(passed=False, message=str(problem))
-        except Exception as problem:
+        except (Exception, SystemExit) as problem:
             item.update(
                 passed=False,
                 message=f"This test stopped with {type(problem).__name__}: {problem}. Check your names, types and arguments.",
