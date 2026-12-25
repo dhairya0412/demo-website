@@ -152,7 +152,7 @@ async function interviewPart({ item }) {
       const next = [...questions.slice(at + 1), ...questions.slice(0, at)].find((x) => !getState().interview[x.id]);
       const onward = next ? link(`#/career/interview/${next.id}`, "Next question", "button") : link("#/career/interview", "Back to the list", "button");
       after.replaceChildren(p(rating === "weak" ? "Saved. This question comes back in Review tomorrow." : "Saved as strong."),
-        h("p", { class: "muted" }, "Lesson for this: ", lesson.unit.file && isOpen(lesson.unit) ? link(`#/lesson/${lesson.id}`, `${lesson.id} ${lesson.title}`) : `${lesson.id} ${lesson.title} (not open yet)`), onward);
+        h("p", { class: "muted" }, "Lesson for this: ", lesson.unit.file && !lesson.todo && isOpen(lesson.unit) ? link(`#/lesson/${lesson.id}`, `${lesson.id} ${lesson.title}`) : `${lesson.id} ${lesson.title} (not open yet)`), onward);
       onward.focus();
     });
     return [h("p", {}, link("#/career/interview", "All interview questions")), p(q.topic, "muted"), h("h2", {}, rich(q.question)), card, after];
@@ -244,7 +244,7 @@ async function checkerPart({ data, scored }) {
 
   const lessonLink = (skill) => {
     const l = lessons[skill.lessons.find((id) => !isDone(id)) ?? skill.lessons[0]];
-    const open = l.unit.file && isOpen(l.unit);
+    const open = l.unit.file && !l.todo && isOpen(l.unit);
     return h("span", {}, "Lesson ", link(open ? `#/lesson/${l.id}` : "#/learn", `${l.id} ${l.title}`), open ? "" : " (not open yet)");
   };
   const group = (title, help, skills, extra) => h("section", {}, h("h2", {}, `${title}: ${skills.length}`),

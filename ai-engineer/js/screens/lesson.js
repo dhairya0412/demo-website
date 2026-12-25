@@ -5,6 +5,7 @@ import { askDialog, askPanel } from "../ask.js";
 import { playground, tidy } from "../parts.js";
 import { quizStep } from "../quiz.js";
 import { writeStep } from "../write.js";
+import { laptopTask } from "../laptop.js";
 import { warmUp } from "../runner.js";
 import { changeLesson, markStudied, peekLesson } from "../store.js";
 import { isOpen, nextAction } from "../progress.js";
@@ -111,10 +112,13 @@ export async function lesson(id) {
       const saved = peekLesson(id);
       const next = nextAction(units);
       work.code = saved.draft;
-      return [h("h2", {}, "Lesson done"),
+      const finished = Boolean(saved.doneOn);
+      return [h("h2", {}, finished ? "Lesson done" : "One more part: do it on your laptop"),
         p(`Quiz: ${saved.quizBest} out of 5. Coding task: passed${saved.solutionSeen ? ", after you read the solution" : ""}.`),
-        p("The questions from this lesson come back for review from tomorrow."),
-        h("div", { class: "row" },
+        finished && p("The questions from this lesson come back for review from tomorrow."),
+        !finished && p("This lesson counts when you save your result below."),
+        data.laptop && laptopTask({ id, lesson: data, onDone: () => go(6) }),
+        finished && h("div", { class: "row" },
           link(next.href, next.lesson ? `Next lesson: ${next.lesson.title}` : next.label, "button")),
         h("h3", {}, "Still not sure about something?"),
         askPanel({ lesson: data, stepName: STEPS[6], work })];

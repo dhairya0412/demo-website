@@ -62,7 +62,7 @@
     {
       "id": 2,
       "title": "Reusable code",
-      "file": null,
+      "file": "content/unit-2.json",
       "lessons": [
         {
           "id": "2.1",
@@ -102,39 +102,48 @@
         },
         {
           "id": "2.10",
-          "title": "Recursion"
+          "title": "Recursion",
+          "todo": true
         },
         {
           "id": "2.11",
-          "title": "Raise, finally and custom errors"
+          "title": "Raise, finally and custom errors",
+          "todo": true
         },
         {
           "id": "2.12",
-          "title": "Inheritance"
+          "title": "Inheritance",
+          "todo": true
         },
         {
           "id": "2.13",
-          "title": "Special methods and properties"
+          "title": "Special methods and properties",
+          "todo": true
         },
         {
           "id": "2.14",
-          "title": "Dataclasses and enums"
+          "title": "Dataclasses and enums",
+          "todo": true
         },
         {
           "id": "2.15",
-          "title": "Iterators and generators"
+          "title": "Iterators and generators",
+          "todo": true
         },
         {
           "id": "2.16",
-          "title": "Decorators"
+          "title": "Decorators",
+          "todo": true
         },
         {
           "id": "2.17",
-          "title": "Context managers and with"
+          "title": "Context managers and with",
+          "todo": true
         },
         {
           "id": "2.18",
-          "title": "Abstract classes and protocols"
+          "title": "Abstract classes and protocols",
+          "todo": true
         }
       ]
     },

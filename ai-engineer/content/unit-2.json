@@ -1,0 +1,2869 @@
+{
+  "unit": 2,
+  "title": "Reusable code",
+  "lessons": [
+    {
+      "id": "2.1",
+      "title": "Functions and return",
+      "why": "Every tool an agent can use is a Python function. You also write functions to build prompts and clean replies.",
+      "concept": {
+        "text": [
+          "A function is a named block of code that you can use again. You make it with `def`:",
+          "`def build_prompt(role, question):`",
+          "The lines inside have 4 spaces before them. `role` and `question` are parameters. They hold the values you give when you call the function: `build_prompt(\"tutor\", \"Hi\")`.",
+          "`return` sends a value back and ends the function. Lines after it do not run. Save the value: `prompt = build_prompt(...)`.",
+          "A function without `return` gives back `None`. `print` only shows text. `return` gives the value to the rest of your code.",
+          "Python must read the `def` before you call the function. The code inside runs only when you call it."
+        ],
+        "make": "A function is like a module. It takes input, does one job and gives output."
+      },
+      "example": {
+        "code": [
+          "def build_prompt(role, question):",
+          "    clean = question.strip()",
+          "    return f\"You are a {role}. Answer: {clean}\"",
+          "",
+          "def count_words(text):",
+          "    return len(text.split())",
+          "",
+          "prompt = build_prompt(\"tutor\", \"  What is RAG? \")",
+          "print(prompt)",
+          "print(count_words(prompt))",
+          "print(count_words(\"hello\"))"
+        ],
+        "output": [
+          "You are a tutor. Answer: What is RAG?",
+          "8",
+          "1"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.1-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What does `return` do?",
+          "options": [
+            "Sends a value back and ends the function",
+            "Shows a value on the screen",
+            "Starts the function again",
+            "Saves a value in a file"
+          ],
+          "answer": 0,
+          "hint": "It is not the same as `print`.",
+          "explain": "`return` gives the value to the code that called the function. The function ends there."
+        },
+        {
+          "id": "2.1-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def double(n):",
+            "    return n * 2",
+            "    print(\"done\")",
+            "",
+            "print(double(4))",
+            "print(double(\"ab\"))"
+          ],
+          "answer": [
+            "8",
+            "abab"
+          ],
+          "hint": "Does the line after `return` run? What does `\"ab\" * 2` give?",
+          "explain": "The function ends at `return`, so `done` is never printed. Text times 2 repeats the text."
+        },
+        {
+          "id": "2.1-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 5. It prints None. Which change fixes it?",
+          "code": [
+            "def total(a, b):",
+            "    result = a + b",
+            "",
+            "print(total(2, 3))"
+          ],
+          "options": [
+            "Line 2: `return a + b`",
+            "Line 2: `print(a, b)`",
+            "Line 4: `print(total)`",
+            "Line 1: `def total(a + b):`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def total(a, b):",
+            "    return a + b",
+            "",
+            "print(total(2, 3))"
+          ],
+          "output": [
+            "5"
+          ],
+          "error": null,
+          "hint": "The function works out the sum. Does it send it back?",
+          "explain": "Without `return`, a function gives back `None`."
+        },
+        {
+          "id": "2.1-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to make a function.",
+          "code": [
+            "____ greet(name):",
+            "    return f\"Hi {name}\"",
+            "",
+            "print(greet(\"Asha\"))"
+          ],
+          "answer": "def",
+          "accept": [],
+          "output": [
+            "Hi Asha"
+          ],
+          "hint": "It is short for define.",
+          "explain": "`def` starts every normal function."
+        },
+        {
+          "id": "2.1-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def hello():",
+            "    print(\"inside\")",
+            "",
+            "print(\"start\")",
+            "result = hello()",
+            "print(result)"
+          ],
+          "answer": [
+            "start",
+            "inside",
+            "None"
+          ],
+          "hint": "When does the code inside `hello` run? What does it give back?",
+          "explain": "The code inside runs only at the call. There is no `return`, so `result` is `None`."
+        },
+        {
+          "id": "2.1-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "`clean_text` is a function with one parameter. Which line calls it?",
+          "options": [
+            "`clean_text(\"hi\")`",
+            "`clean_text`",
+            "`def clean_text(\"hi\")`",
+            "`call clean_text(\"hi\")`"
+          ],
+          "answer": 0,
+          "hint": "You need the name and brackets with a value.",
+          "explain": "The brackets call the function. `clean_text` alone is only its name."
+        },
+        {
+          "id": "2.1-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so the code prints 12.",
+          "code": [
+            "def add_tax(price):",
+            "    ____ price + 2",
+            "",
+            "print(add_tax(10))"
+          ],
+          "answer": "return",
+          "accept": [],
+          "output": [
+            "12"
+          ],
+          "hint": "The value must go back to the print line.",
+          "explain": "`return` sends the result back to the place of the call."
+        },
+        {
+          "id": "2.1-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print 3. It stops with an error. Which change fixes it?",
+          "code": [
+            "print(add(1, 2))",
+            "",
+            "def add(a, b):",
+            "    return a + b"
+          ],
+          "options": [
+            "Move the print line below the function",
+            "Line 1: `print(add)`",
+            "Line 3: `def add():`",
+            "Line 4: `print(a + b)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def add(a, b):",
+            "    return a + b",
+            "",
+            "print(add(1, 2))"
+          ],
+          "output": [
+            "3"
+          ],
+          "error": "NameError",
+          "hint": "Python reads from top to bottom. Does it know `add` on line 1?",
+          "explain": "Python must read the `def` before the call."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Turn your message router into functions. This is how real bots are built.",
+          "1. Write a function `route_message(text)`. It gives back one of three texts.",
+          "2. Capital letters must not matter.",
+          "3. If the text contains `\"refund\"`, give back `\"human\"`.",
+          "4. If not, and it contains `\"price\"` or `\"cost\"`, give back `\"pricing\"`. For all others, give back `\"general\"`.",
+          "5. Write a second function `count_routes(messages)`. It takes a list of texts and gives back a dictionary with the number of messages for each route.",
+          "6. Use `route_message` inside `count_routes`. Only add routes that were used.",
+          "The tests call your functions, so you do not need to print anything."
+        ],
+        "starter": "",
+        "solution": [
+          "def route_message(text):",
+          "    text = text.lower()",
+          "    if \"refund\" in text:",
+          "        return \"human\"",
+          "    if \"price\" in text or \"cost\" in text:",
+          "        return \"pricing\"",
+          "    return \"general\"",
+          "",
+          "def count_routes(messages):",
+          "    counts = {}",
+          "    for message in messages:",
+          "        route = route_message(message)",
+          "        counts[route] = counts.get(route, 0) + 1",
+          "    return counts"
+        ],
+        "wrong_solutions": [
+          [
+            "def route_message(text):",
+            "    text = text.lower()",
+            "    if \"refund\" in text:",
+            "        print(\"human\")",
+            "    elif \"price\" in text or \"cost\" in text:",
+            "        print(\"pricing\")",
+            "    else:",
+            "        print(\"general\")",
+            "",
+            "def count_routes(messages):",
+            "    counts = {}",
+            "    for message in messages:",
+            "        route = route_message(message)",
+            "        counts[route] = counts.get(route, 0) + 1",
+            "    return counts"
+          ],
+          [
+            "def route_message(text):",
+            "    if \"refund\" in text:",
+            "        return \"human\"",
+            "    if \"price\" in text or \"cost\" in text:",
+            "        return \"pricing\"",
+            "    return \"general\"",
+            "",
+            "def count_routes(messages):",
+            "    counts = {}",
+            "    for message in messages:",
+            "        route = route_message(message)",
+            "        counts[route] = counts.get(route, 0) + 1",
+            "        return counts"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "route_message finds the right route",
+            "code": [
+              "for text, wanted in ((\"i want a refund\", \"human\"), (\"what is the price\", \"pricing\"), (\"how much does it cost\", \"pricing\"), (\"hello\", \"general\")):",
+              "    got = call(\"route_message\", text)",
+              "    check(got is not None, \"route_message gave back None. Use return, not print.\")",
+              "    check(got == wanted, f\"route_message({text!r}) should give {wanted!r}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Capital letters do not matter",
+            "code": [
+              "got = call(\"route_message\", \"REFUND please\")",
+              "check(got == \"human\", f\"route_message('REFUND please') should give 'human'. Yours gave {got!r}. Use lower().\")"
+            ]
+          },
+          {
+            "name": "Refund comes before price",
+            "code": [
+              "got = call(\"route_message\", \"Refund the price\")",
+              "check(got == \"human\", f\"route_message('Refund the price') should give 'human'. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "count_routes counts every message",
+            "code": [
+              "got = call(\"count_routes\", [\"Price?\", \"hello\", \"What does it COST?\", \"refund\"])",
+              "wanted = {\"pricing\": 2, \"general\": 1, \"human\": 1}",
+              "check(got == wanted, f\"For 4 messages, count_routes should give {wanted}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "count_routes works for an empty list",
+            "code": [
+              "got = call(\"count_routes\", [])",
+              "check(got == {}, f\"count_routes([]) should give an empty dictionary. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.2",
+      "title": "Arguments",
+      "why": "LLM calls have many settings. Default values let you change one setting and leave the others alone.",
+      "concept": {
+        "text": [
+          "The values you give in a call are arguments. By position, order matters: `ask(\"Hi\", \"large\")`.",
+          "By name, order does not matter: `ask(\"Hi\", temperature=0.9)`. This is easier to read.",
+          "A parameter can have a default value: `def ask(question, model=\"small\"):`. If you do not give `model`, Python uses `\"small\"`. Parameters without a default come first.",
+          "Never use a list or dictionary as a default. Python makes the default only once, so every call shares the same list. Items from one call then show up in the next.",
+          "Use `None` instead, and make the list inside the function: `if history is None: history = []`."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "def ask(question, model=\"small\", temperature=0.2):",
+          "    return f\"{model} ({temperature}): {question}\"",
+          "",
+          "print(ask(\"Hi\"))",
+          "print(ask(\"Hi\", \"large\"))",
+          "print(ask(\"Hi\", temperature=0.9))",
+          "",
+          "def add_message(text, history=None):",
+          "    if history is None:",
+          "        history = []",
+          "    history.append(text)",
+          "    return history",
+          "",
+          "print(add_message(\"a\"))",
+          "print(add_message(\"b\"))"
+        ],
+        "output": [
+          "small (0.2): Hi",
+          "large (0.2): Hi",
+          "small (0.9): Hi",
+          "['a']",
+          "['b']"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.2-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "The function is `def ask(question, model=\"small\", temperature=0.2):`. You want to change only the temperature. Which call is right?",
+          "options": [
+            "`ask(\"Hi\", temperature=0.9)`",
+            "`ask(\"Hi\", 0.9)`",
+            "`ask(temperature=0.9)`",
+            "`ask(\"Hi\", temperature == 0.9)`"
+          ],
+          "answer": 0,
+          "hint": "Which value would `0.9` go to by position?",
+          "explain": "By name, you can skip `model`. In `ask(\"Hi\", 0.9)` the 0.9 would become the model."
+        },
+        {
+          "id": "2.2-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def price(amount, tax=10):",
+            "    return amount + tax",
+            "",
+            "print(price(100))",
+            "print(price(100, 5))",
+            "print(price(tax=1, amount=50))"
+          ],
+          "answer": [
+            "110",
+            "105",
+            "51"
+          ],
+          "hint": "Without a second value, `tax` is 10. With names, order does not matter.",
+          "explain": "The first call uses the default. The second gives 5. The third gives both by name."
+        },
+        {
+          "id": "2.2-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print ['b']. It prints ['a', 'b']. Which change fixes it?",
+          "code": [
+            "def add(item, items=[]):",
+            "    items.append(item)",
+            "    return items",
+            "",
+            "add(\"a\")",
+            "print(add(\"b\"))"
+          ],
+          "options": [
+            "Use `items=None`, and make a new list inside when it is `None`",
+            "Line 2: `items = items.append(item)`",
+            "Line 6: `print(add(\"b\", \"a\"))`",
+            "Line 3: `return item`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def add(item, items=None):",
+            "    if items is None:",
+            "        items = []",
+            "    items.append(item)",
+            "    return items",
+            "",
+            "add(\"a\")",
+            "print(add(\"b\"))"
+          ],
+          "output": [
+            "['b']"
+          ],
+          "error": null,
+          "hint": "How many times does Python make the default list?",
+          "explain": "Python makes the default list once. Both calls share it. `None` and a new list inside fix this."
+        },
+        {
+          "id": "2.2-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to give the second value by name.",
+          "code": [
+            "def ask(question, model=\"small\"):",
+            "    return f\"{model}: {question}\"",
+            "",
+            "print(ask(\"Hi\", ____=\"large\"))"
+          ],
+          "answer": "model",
+          "accept": [],
+          "output": [
+            "large: Hi"
+          ],
+          "hint": "Look at the parameter names in line 1.",
+          "explain": "Use the name of the parameter, then `=`, then the value."
+        },
+        {
+          "id": "2.2-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def tag(text, label=\"new\"):",
+            "    return f\"[{label}] {text}\"",
+            "",
+            "print(tag(\"hi\", label=\"vip\"))",
+            "print(tag(\"vip\"))"
+          ],
+          "answer": [
+            "[vip] hi",
+            "[new] vip"
+          ],
+          "hint": "In the last call, which parameter gets `\"vip\"`?",
+          "explain": "One value by position goes to the first parameter, `text`. So `label` keeps its default."
+        },
+        {
+          "id": "2.2-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which line gives an error?",
+          "options": [
+            "`def ask(model=\"small\", question):`",
+            "`def ask(question, model=\"small\"):`",
+            "`def ask(question, model):`",
+            "`def ask(question=None, model=None):`"
+          ],
+          "answer": 0,
+          "hint": "Which kind of parameter must come first?",
+          "explain": "A parameter without a default cannot come after one with a default."
+        },
+        {
+          "id": "2.2-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank with the safe default for a list.",
+          "code": [
+            "def add(item, items=____):",
+            "    if items is None:",
+            "        items = []",
+            "    items.append(item)",
+            "    return items",
+            "",
+            "print(add(\"a\"))"
+          ],
+          "answer": "None",
+          "accept": [],
+          "output": [
+            "['a']"
+          ],
+          "hint": "Look at the check in line 2.",
+          "explain": "`None` means no list was given. The function then makes a new one."
+        },
+        {
+          "id": "2.2-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print Asha at 10. It stops with an error. Which change fixes it?",
+          "code": [
+            "def book(name, time):",
+            "    return f\"{name} at {time}\"",
+            "",
+            "print(book(\"Asha\"))"
+          ],
+          "options": [
+            "Line 1: `def book(name, time=10):`",
+            "Line 1: `def book(name):`",
+            "Line 1: `def book(time=10, name):`",
+            "Line 4: `print(book())`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def book(name, time=10):",
+            "    return f\"{name} at {time}\"",
+            "",
+            "print(book(\"Asha\"))"
+          ],
+          "output": [
+            "Asha at 10"
+          ],
+          "error": "TypeError",
+          "hint": "The call gives one value. The function needs two.",
+          "explain": "A default value lets you leave `time` out of the call."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write the function that prepares messages for an LLM call. You will use this shape in every chat bot.",
+          "1. Write `build_messages(user_text, system=\"You are a helpful assistant.\", history=None)`.",
+          "2. It gives back a list of dictionaries. Each one has the keys `\"role\"` and `\"content\"`.",
+          "3. The first item has the role `\"system\"` and the system text.",
+          "4. Next come all messages from `history`, in the same order. If no history was given, there are none.",
+          "5. The last item has the role `\"user\"` and the user text.",
+          "6. Do not change the `history` list that was given."
+        ],
+        "starter": "",
+        "solution": [
+          "def build_messages(user_text, system=\"You are a helpful assistant.\", history=None):",
+          "    if history is None:",
+          "        history = []",
+          "    messages = [{\"role\": \"system\", \"content\": system}]",
+          "    for message in history:",
+          "        messages.append(message)",
+          "    messages.append({\"role\": \"user\", \"content\": user_text})",
+          "    return messages"
+        ],
+        "wrong_solutions": [
+          [
+            "def build_messages(user_text, system=\"You are a helpful assistant.\", history=[]):",
+            "    history.append({\"role\": \"user\", \"content\": user_text})",
+            "    return [{\"role\": \"system\", \"content\": system}] + history"
+          ],
+          [
+            "def build_messages(user_text, system=\"You are a helpful assistant.\", history=None):",
+            "    messages = [{\"role\": \"system\", \"content\": \"You are a helpful assistant.\"}]",
+            "    if history is not None:",
+            "        messages.append(history)",
+            "    messages.append({\"role\": \"user\", \"content\": user_text})",
+            "    return messages"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "It works with only the user text",
+            "code": [
+              "got = call(\"build_messages\", \"Hi\")",
+              "wanted = [{\"role\": \"system\", \"content\": \"You are a helpful assistant.\"}, {\"role\": \"user\", \"content\": \"Hi\"}]",
+              "check(got == wanted, f\"build_messages('Hi') should give {wanted}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "You can change the system text by name",
+            "code": [
+              "got = call(\"build_messages\", \"Hi\", system=\"Be short.\")",
+              "check(isinstance(got, list) and got and got[0] == {\"role\": \"system\", \"content\": \"Be short.\"}, f\"With system='Be short.', the first item should hold that text. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "History goes in the middle",
+            "code": [
+              "old = [{\"role\": \"user\", \"content\": \"A\"}, {\"role\": \"assistant\", \"content\": \"B\"}]",
+              "got = call(\"build_messages\", \"C\", history=old)",
+              "check([m[\"content\"] for m in got] == [\"You are a helpful assistant.\", \"A\", \"B\", \"C\"], f\"The order should be: system text, A, B, C. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "The given history does not change",
+            "code": [
+              "old = [{\"role\": \"user\", \"content\": \"A\"}]",
+              "call(\"build_messages\", \"C\", history=old)",
+              "check(old == [{\"role\": \"user\", \"content\": \"A\"}], f\"Your function changed the history list. It is now {old!r}. Make a new list.\")"
+            ]
+          },
+          {
+            "name": "Two calls do not share messages",
+            "code": [
+              "call(\"build_messages\", \"first\")",
+              "got = call(\"build_messages\", \"second\")",
+              "check(len(got) == 2, f\"The second call should give 2 messages. Yours gave {len(got)}. Do not use a list as a default.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.3",
+      "title": "Imports with pip and venv",
+      "why": "AI work uses packages like openai, pandas and FastAPI. You install them with pip and load them with import.",
+      "concept": {
+        "text": [
+          "`import` loads code that someone else wrote. Some modules come with Python, like `math`.",
+          "`import math` loads the module. Then write `math.ceil(2.1)`, which rounds up to 3. `math.floor` rounds down.",
+          "`from math import ceil` loads one name. Then write only `ceil(2.1)`.",
+          "`import statistics as st` gives the module a short name.",
+          "`Counter` from `collections` counts items: `Counter([\"a\", \"b\", \"a\"])[\"a\"]` is 2.",
+          "Other packages come from the internet. You install them with `python -m pip install requests`.",
+          "A virtual environment, or venv, is a separate box of packages for one project. So two projects can use different versions. The file `requirements.txt` lists the packages, so others can install the same ones."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "import math",
+          "import statistics as st",
+          "from collections import Counter",
+          "",
+          "tokens = [120, 340, 95, 410]",
+          "print(math.ceil(410 / 100))",
+          "print(st.mean(tokens))",
+          "print(max(tokens))",
+          "",
+          "labels = [\"refund\", \"price\", \"refund\"]",
+          "counts = Counter(labels)",
+          "print(counts[\"refund\"])",
+          "print(counts.most_common(1))"
+        ],
+        "output": [
+          "5",
+          "241.25",
+          "410",
+          "2",
+          "[('refund', 2)]"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.3-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Why do you make a venv for each project?",
+          "options": [
+            "Each project keeps its own package versions",
+            "Python code runs faster in it",
+            "It hides your code from others",
+            "You cannot use `import` without it"
+          ],
+          "answer": 0,
+          "hint": "Think of two projects that need different versions of one package.",
+          "explain": "A venv is a separate box of packages. A change in one project does not break another."
+        },
+        {
+          "id": "2.3-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "import math",
+            "",
+            "print(math.ceil(2.1))",
+            "print(math.floor(2.9))"
+          ],
+          "answer": [
+            "3",
+            "2"
+          ],
+          "hint": "One goes up to the next whole number. The other goes down.",
+          "explain": "`ceil` always rounds up. `floor` always rounds down."
+        },
+        {
+          "id": "2.3-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 3. It stops with an error. Which change fixes it?",
+          "code": [
+            "from math import ceil",
+            "",
+            "print(math.ceil(2.5))"
+          ],
+          "options": [
+            "Line 3: `print(ceil(2.5))`",
+            "Line 3: `print(Math.ceil(2.5))`",
+            "Line 1: `import ceil`",
+            "Line 3: `print(math(2.5))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "from math import ceil",
+            "",
+            "print(ceil(2.5))"
+          ],
+          "output": [
+            "3"
+          ],
+          "error": "NameError",
+          "hint": "Which name did line 1 load: `math` or `ceil`?",
+          "explain": "`from math import ceil` loads only `ceil`. The name `math` does not exist here."
+        },
+        {
+          "id": "2.3-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to give the module a short name.",
+          "code": [
+            "import statistics ____ st",
+            "",
+            "print(st.mean([2, 4]))"
+          ],
+          "answer": "as",
+          "accept": [],
+          "output": [
+            "3"
+          ],
+          "hint": "It is a short English word.",
+          "explain": "`import ... as ...` gives a module another name in your file."
+        },
+        {
+          "id": "2.3-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "from collections import Counter",
+            "",
+            "counts = Counter([\"bug\", \"idea\", \"bug\"])",
+            "print(counts[\"bug\"])",
+            "print(len(counts))"
+          ],
+          "answer": [
+            "2",
+            "2"
+          ],
+          "hint": "The first line counts one label. The second counts how many different labels there are.",
+          "explain": "`bug` comes 2 times. There are 2 different labels."
+        },
+        {
+          "id": "2.3-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which command installs a package?",
+          "options": [
+            "`python -m pip install requests`",
+            "`python install requests`",
+            "`import requests`",
+            "`python -m venv requests`"
+          ],
+          "answer": 0,
+          "hint": "The tool that installs packages has a 3-letter name.",
+          "explain": "`pip` installs packages. `import` only loads a package that is already there."
+        },
+        {
+          "id": "2.3-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to load one name from a module.",
+          "code": [
+            "____ math import ceil",
+            "",
+            "print(ceil(4.2))"
+          ],
+          "answer": "from",
+          "accept": [],
+          "output": [
+            "5"
+          ],
+          "hint": "The line reads: ... math, import ceil.",
+          "explain": "`from math import ceil` loads one name."
+        },
+        {
+          "id": "2.3-r3",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Your code stops with `ModuleNotFoundError: No module named 'requests'`. You installed it yesterday. What do you check first?",
+          "options": [
+            "Is the right venv turned on?",
+            "Is the internet slow?",
+            "Is the file too long?",
+            "Is there a missing colon?"
+          ],
+          "answer": 0,
+          "hint": "Each venv has its own packages.",
+          "explain": "The package may be in another venv. Turn on the right one, or install the package in this one."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write two small report functions. Use modules that come with Python.",
+          "1. Write `token_report(counts)`. It takes a list of token counts.",
+          "2. It gives back a dictionary with 3 keys. `\"total\"` is the sum.",
+          "3. `\"average\"` is the mean, rounded to 1 decimal place.",
+          "4. `\"batches\"` is how many batches of 1000 tokens you need. Always round up: 2001 tokens need 3 batches.",
+          "5. Write `top_word(text)`. It gives back the word that comes most often. Capital letters must not matter, so give the word back in small letters.",
+          "Tip: `sum(counts)` adds a list. `most_common(1)` gives a list with one pair."
+        ],
+        "starter": "",
+        "solution": [
+          "import math",
+          "import statistics",
+          "from collections import Counter",
+          "",
+          "def token_report(counts):",
+          "    total = sum(counts)",
+          "    return {",
+          "        \"total\": total,",
+          "        \"average\": round(statistics.mean(counts), 1),",
+          "        \"batches\": math.ceil(total / 1000),",
+          "    }",
+          "",
+          "def top_word(text):",
+          "    words = text.lower().split()",
+          "    word, count = Counter(words).most_common(1)[0]",
+          "    return word"
+        ],
+        "wrong_solutions": [
+          [
+            "import statistics",
+            "from collections import Counter",
+            "",
+            "def token_report(counts):",
+            "    total = sum(counts)",
+            "    return {\"total\": total, \"average\": round(statistics.mean(counts), 1), \"batches\": total // 1000 + 1}",
+            "",
+            "def top_word(text):",
+            "    return Counter(text.lower().split()).most_common(1)[0][0]"
+          ],
+          [
+            "import math",
+            "import statistics",
+            "from collections import Counter",
+            "",
+            "def token_report(counts):",
+            "    total = sum(counts)",
+            "    return {\"total\": total, \"average\": round(statistics.mean(counts), 1), \"batches\": math.ceil(total / 1000)}",
+            "",
+            "def top_word(text):",
+            "    return Counter(text.split()).most_common(1)[0]"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "total is right",
+            "code": [
+              "got = call(\"token_report\", [100, 250, 400])",
+              "check(isinstance(got, dict), f\"token_report should give back a dictionary. Yours gave {got!r}.\")",
+              "check(got.get(\"total\") == 750, f\"For [100, 250, 400] the total should be 750. Yours is {got.get('total')!r}.\")"
+            ]
+          },
+          {
+            "name": "average has 1 decimal place",
+            "code": [
+              "got = call(\"token_report\", [100, 101, 101]).get(\"average\")",
+              "check(got == 100.7, f\"For [100, 101, 101] the average should be 100.7. Yours is {got!r}.\")"
+            ]
+          },
+          {
+            "name": "batches always rounds up",
+            "code": [
+              "for counts, wanted in (([500], 1), ([1500, 501], 3), ([1000, 1000], 2)):",
+              "    got = call(\"token_report\", counts).get(\"batches\")",
+              "    check(got == wanted, f\"For {counts} batches should be {wanted}. Yours is {got!r}. Use math.ceil().\")"
+            ]
+          },
+          {
+            "name": "top_word finds the most common word",
+            "code": [
+              "got = call(\"top_word\", \"price refund price hello\")",
+              "check(got == \"price\", f\"The top word should be 'price'. Yours is {got!r}. Give back only the word.\")"
+            ]
+          },
+          {
+            "name": "Capital letters do not matter",
+            "code": [
+              "got = call(\"top_word\", \"Refund price REFUND refund price\")",
+              "check(got == \"refund\", f\"The top word should be 'refund'. Yours is {got!r}. Use lower() first.\")"
+            ]
+          }
+        ]
+      },
+      "laptop": {
+        "steps": [
+          {
+            "text": "Open a terminal. On Windows, press the Windows key, type PowerShell and press Enter."
+          },
+          {
+            "text": "Make a folder and go into it.",
+            "command": "mkdir ai-practice\ncd ai-practice"
+          },
+          {
+            "text": "Make a virtual environment. It can take a minute. On Mac or Linux, write `python3` if `python` is not found.",
+            "command": "python -m venv .venv"
+          },
+          {
+            "text": "On Windows, turn it on like this. You then see `(.venv)` at the start of the line.",
+            "command": ".venv\\Scripts\\Activate.ps1"
+          },
+          {
+            "text": "If Windows says that scripts are disabled, run this line and then turn it on again. It changes the rule only for this window.",
+            "command": "Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned"
+          },
+          {
+            "text": "On Mac or Linux, skip steps 4 and 5. Turn it on with this line.",
+            "command": "source .venv/bin/activate"
+          },
+          {
+            "text": "Install a package.",
+            "command": "python -m pip install requests"
+          },
+          {
+            "text": "Save the list of packages.",
+            "command": "python -m pip freeze > requirements.txt"
+          },
+          {
+            "text": "Check that it works. This prints a version number.",
+            "command": "python -c \"import requests; print(requests.__version__)\""
+          },
+          {
+            "text": "Show the list of packages.",
+            "command": "python -m pip freeze"
+          }
+        ],
+        "report": "Paste the version number and the list of packages"
+      }
+    },
+    {
+      "id": "2.4",
+      "title": "Try and except",
+      "why": "LLM replies and web data are often not what you expect. Your bot must handle this and keep running.",
+      "concept": {
+        "text": [
+          "When something goes wrong, Python raises an error and stops. With `try` and `except` you can handle the error and go on.",
+          "Put the risky line in the `try` block. If it fails, Python jumps to the `except` block with the right error name. If it does not fail, the `except` block is skipped.",
+          "Always name the error: `except ValueError:`. An `except:` without a name also hides bugs that you want to see.",
+          "For more than one error, use brackets: `except (ValueError, TypeError):`.",
+          "`except KeyError as error:` saves the error in a variable, so you can print or log it.",
+          "Keep the `try` block short. Then you know which line can fail."
+        ],
+        "make": "This is like an error handler on a module. You decide what happens when that step fails."
+      },
+      "example": {
+        "code": [
+          "def read_score(reply):",
+          "    try:",
+          "        return int(reply)",
+          "    except ValueError:",
+          "        return None",
+          "",
+          "print(read_score(\"87\"))",
+          "print(read_score(\"about 90\"))",
+          "",
+          "lead = {\"name\": \"Asha\"}",
+          "try:",
+          "    print(lead[\"phone\"])",
+          "except KeyError as error:",
+          "    print(f\"Missing key: {error}\")",
+          "print(\"still running\")"
+        ],
+        "output": [
+          "87",
+          "None",
+          "Missing key: 'phone'",
+          "still running"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.4-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "Why is `except ValueError:` better than `except:` alone?",
+          "options": [
+            "It does not hide other bugs",
+            "It runs faster",
+            "It fixes the error by itself",
+            "It works without `try`"
+          ],
+          "answer": 0,
+          "hint": "What happens to a typing mistake inside the `try` block?",
+          "explain": "An `except:` without a name catches everything, even your own mistakes. Then you never see them."
+        },
+        {
+          "id": "2.4-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "try:",
+            "    print(\"a\")",
+            "    int(\"x\")",
+            "    print(\"b\")",
+            "except ValueError:",
+            "    print(\"c\")",
+            "print(\"d\")"
+          ],
+          "answer": [
+            "a",
+            "c",
+            "d"
+          ],
+          "hint": "Which line fails? Does the line after it run?",
+          "explain": "`int(\"x\")` fails. Python jumps to `except` and skips `b`. Then the code goes on."
+        },
+        {
+          "id": "2.4-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print bad number. It stops with an error. Which change fixes it?",
+          "code": [
+            "try:",
+            "    count = int(\"ten\")",
+            "except KeyError:",
+            "    print(\"bad number\")"
+          ],
+          "options": [
+            "Line 3: `except ValueError:`",
+            "Line 3: `except IndexError:`",
+            "Line 2: `count = \"ten\"`",
+            "Line 1: `if True:`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "try:",
+            "    count = int(\"ten\")",
+            "except ValueError:",
+            "    print(\"bad number\")"
+          ],
+          "output": [
+            "bad number"
+          ],
+          "error": "ValueError",
+          "hint": "Which error does `int()` give for text that is not a number?",
+          "explain": "The type is right, but the value is not a number. That is a `ValueError`."
+        },
+        {
+          "id": "2.4-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to save the error in a variable.",
+          "code": [
+            "lead = {\"name\": \"Asha\"}",
+            "try:",
+            "    print(lead[\"city\"])",
+            "except KeyError ____ error:",
+            "    print(error)"
+          ],
+          "answer": "as",
+          "accept": [],
+          "output": [
+            "'city'"
+          ],
+          "hint": "You used the same word to give a module a short name.",
+          "explain": "`as error` saves the error, so you can print it."
+        },
+        {
+          "id": "2.4-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "total = 0",
+            "for value in [\"1\", \"x\", \"3\"]:",
+            "    try:",
+            "        total += int(value)",
+            "    except ValueError:",
+            "        print(\"skip\", value)",
+            "print(total)"
+          ],
+          "answer": [
+            "skip x",
+            "4"
+          ],
+          "hint": "The `try` block is inside the loop. What happens after the bad value?",
+          "explain": "Only `x` fails. The loop goes on with `3`. So the total is 1 + 3."
+        },
+        {
+          "id": "2.4-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Which error do you get when a key is not in a dictionary?",
+          "options": [
+            "`KeyError`",
+            "`IndexError`",
+            "`ValueError`",
+            "`NameError`"
+          ],
+          "answer": 0,
+          "hint": "The name of the error says it.",
+          "explain": "`KeyError` is for dictionaries. `IndexError` is for list positions."
+        },
+        {
+          "id": "2.4-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to start the risky block.",
+          "code": [
+            "____:",
+            "    price = float(\"99.5\")",
+            "except ValueError:",
+            "    price = 0",
+            "print(price)"
+          ],
+          "answer": "try",
+          "accept": [],
+          "output": [
+            "99.5"
+          ],
+          "hint": "It is a 3-letter word. You give it a chance.",
+          "explain": "`try` starts the block that may fail."
+        },
+        {
+          "id": "2.4-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "The value can also be None. This code should print no number. Which change fixes it?",
+          "code": [
+            "try:",
+            "    number = int(None)",
+            "except ValueError:",
+            "    print(\"no number\")"
+          ],
+          "options": [
+            "Line 3: `except (ValueError, TypeError):`",
+            "Line 3: `except ValueError or TypeError:`",
+            "Line 3: `except KeyError:`",
+            "Line 2: `number = float(None)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "try:",
+            "    number = int(None)",
+            "except (ValueError, TypeError):",
+            "    print(\"no number\")"
+          ],
+          "output": [
+            "no number"
+          ],
+          "error": "TypeError",
+          "hint": "`None` has the wrong type, not the wrong value. How do you catch two errors?",
+          "explain": "`int(None)` gives a `TypeError`. Put both error names in brackets."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "An LLM was asked to score leads with a number. Some replies are not numbers. Read the good ones.",
+          "1. Write `read_scores(replies)`. It takes a list. Each item is a text or `None`.",
+          "2. Turn each reply into a whole number with `int()`.",
+          "3. If a reply is not a number, or is `None`, skip it and count it.",
+          "4. Give back two values: the list of numbers and the count of bad replies. Use `return scores, bad`.",
+          "5. Write `safe_average(scores)`. It gives back the average of a list.",
+          "6. If the list is empty, `safe_average` gives back `0`. Handle the `ZeroDivisionError` with `try` and `except`."
+        ],
+        "starter": "",
+        "solution": [
+          "def read_scores(replies):",
+          "    scores = []",
+          "    bad = 0",
+          "    for reply in replies:",
+          "        try:",
+          "            scores.append(int(reply))",
+          "        except (ValueError, TypeError):",
+          "            bad += 1",
+          "    return scores, bad",
+          "",
+          "def safe_average(scores):",
+          "    try:",
+          "        return sum(scores) / len(scores)",
+          "    except ZeroDivisionError:",
+          "        return 0"
+        ],
+        "wrong_solutions": [
+          [
+            "def read_scores(replies):",
+            "    scores = []",
+            "    bad = 0",
+            "    for reply in replies:",
+            "        try:",
+            "            scores.append(int(reply))",
+            "        except ValueError:",
+            "            bad += 1",
+            "    return scores, bad",
+            "",
+            "def safe_average(scores):",
+            "    try:",
+            "        return sum(scores) / len(scores)",
+            "    except ZeroDivisionError:",
+            "        return 0"
+          ],
+          [
+            "def read_scores(replies):",
+            "    scores = []",
+            "    bad = 0",
+            "    try:",
+            "        for reply in replies:",
+            "            scores.append(int(reply))",
+            "    except (ValueError, TypeError):",
+            "        bad += 1",
+            "    return scores, bad",
+            "",
+            "def safe_average(scores):",
+            "    return sum(scores) / len(scores)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "Good replies become numbers",
+            "code": [
+              "got = call(\"read_scores\", [\"80\", \" 45 \"])",
+              "check(got == ([80, 45], 0), f\"read_scores(['80', ' 45 ']) should give ([80, 45], 0). Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Bad text is skipped and counted",
+            "code": [
+              "got = call(\"read_scores\", [\"80\", \"high\", \"20\", \"n/a\"])",
+              "check(got == ([80, 20], 2), f\"For 2 good and 2 bad replies, expected ([80, 20], 2). Yours gave {got!r}. Put try inside the loop.\")"
+            ]
+          },
+          {
+            "name": "None is skipped and counted",
+            "code": [
+              "got = call(\"read_scores\", [None, \"7\"])",
+              "check(got == ([7], 1), f\"read_scores([None, '7']) should give ([7], 1). Yours gave {got!r}. int(None) gives a TypeError.\")"
+            ]
+          },
+          {
+            "name": "safe_average gives the average",
+            "code": [
+              "got = call(\"safe_average\", [80, 20])",
+              "check(got == 50, f\"safe_average([80, 20]) should give 50. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "safe_average works for an empty list",
+            "code": [
+              "got = call(\"safe_average\", [])",
+              "check(got == 0 and got is not None, f\"safe_average([]) should give 0. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.5",
+      "title": "Type hints",
+      "why": "Pydantic, FastAPI and agent libraries read your type hints to build tools and check data.",
+      "concept": {
+        "text": [
+          "Type hints say which types a function takes and gives back:",
+          "`def shorten(text: str, limit: int = 10) -> str:`",
+          "Write the type after a colon. Write the return type after `->`. A default value comes after the type.",
+          "For lists and dictionaries, add the inner types: `list[str]` is a list of texts. `dict[str, int]` has text keys and whole number values.",
+          "`str | None` means text or `None`.",
+          "Python does not check hints when the code runs. If you give the wrong type, the function still starts. Hints help people, your editor and checking tools. Some libraries, like Pydantic and FastAPI, do use them at run time."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "def shorten(text: str, limit: int = 10) -> str:",
+          "    if len(text) <= limit:",
+          "        return text",
+          "    return text[:limit] + \"...\"",
+          "",
+          "def find_phone(lead: dict[str, str]) -> str | None:",
+          "    return lead.get(\"phone\")",
+          "",
+          "print(shorten(\"hello\"))",
+          "print(shorten(\"book a slot today\"))",
+          "print(find_phone({\"name\": \"Asha\"}))",
+          "print(shorten([1, 2, 3]))"
+        ],
+        "output": [
+          "hello",
+          "book a slo...",
+          "None",
+          "[1, 2, 3]"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.5-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "A parameter has the hint `int`, but you give it text. What does Python do?",
+          "options": [
+            "It runs the function and does not check the type",
+            "It stops with a TypeError before the function starts",
+            "It turns the text into a number",
+            "It ignores the text and uses 0"
+          ],
+          "answer": 0,
+          "hint": "Who reads the hints: Python, or people and tools?",
+          "explain": "Python does not check hints. An error comes only if a line inside cannot work with the text."
+        },
+        {
+          "id": "2.5-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def double(n: int) -> int:",
+            "    return n * 2",
+            "",
+            "print(double(4))",
+            "print(double(\"ha\"))"
+          ],
+          "answer": [
+            "8",
+            "haha"
+          ],
+          "hint": "Does the hint stop the second call?",
+          "explain": "The hint does not stop it. Text times 2 repeats the text."
+        },
+        {
+          "id": "2.5-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print Hi Asha. It stops with an error. Which change fixes it?",
+          "code": [
+            "def greet(str name):",
+            "    return f\"Hi {name}\"",
+            "",
+            "print(greet(\"Asha\"))"
+          ],
+          "options": [
+            "Line 1: `def greet(name: str):`",
+            "Line 1: `def greet(str: name):`",
+            "Line 1: `def greet(name -> str):`",
+            "Line 4: `print(greet(str))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def greet(name: str):",
+            "    return f\"Hi {name}\"",
+            "",
+            "print(greet(\"Asha\"))"
+          ],
+          "output": [
+            "Hi Asha"
+          ],
+          "error": "SyntaxError",
+          "hint": "In Python, what comes first: the name or the type?",
+          "explain": "Write the name first, then a colon, then the type."
+        },
+        {
+          "id": "2.5-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank before the return type.",
+          "code": [
+            "def count(words: list[str]) ____ int:",
+            "    return len(words)",
+            "",
+            "print(count([\"a\", \"b\"]))"
+          ],
+          "answer": "->",
+          "accept": [],
+          "output": [
+            "2"
+          ],
+          "hint": "It looks like an arrow.",
+          "explain": "The arrow `->` comes before the type that the function gives back."
+        },
+        {
+          "id": "2.5-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def find_city(lead: dict[str, str]) -> str | None:",
+            "    if \"city\" in lead:",
+            "        return lead[\"city\"]",
+            "    return None",
+            "",
+            "print(find_city({\"city\": \"Hyderabad\"}))",
+            "print(find_city({\"name\": \"Asha\"}))"
+          ],
+          "answer": [
+            "Hyderabad",
+            "None"
+          ],
+          "hint": "The second dictionary has no `city` key.",
+          "explain": "`str | None` tells you that the function may give `None`. So check for it before you use the result."
+        },
+        {
+          "id": "2.5-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What does the hint `str | None` mean?",
+          "options": [
+            "The value is text or `None`",
+            "The value is text and `None` together",
+            "The value is always `None`",
+            "The value is the text None"
+          ],
+          "answer": 0,
+          "hint": "Read the sign `|` as or.",
+          "explain": "The function may give text, or it may give nothing."
+        },
+        {
+          "id": "2.5-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so the hint says: a list of texts.",
+          "code": [
+            "names: ____[str] = [\"Asha\", \"Ravi\"]",
+            "print(len(names))"
+          ],
+          "answer": "list",
+          "accept": [],
+          "output": [
+            "2"
+          ],
+          "hint": "Use the same word that Python uses for this type.",
+          "explain": "`list[str]` is a list that holds texts."
+        },
+        {
+          "id": "2.5-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print hel. It stops with an error. Which change fixes it?",
+          "code": [
+            "def cut(text: str, limit = 3: int) -> str:",
+            "    return text[:limit]",
+            "",
+            "print(cut(\"hello\"))"
+          ],
+          "options": [
+            "Line 1: `limit: int = 3`",
+            "Line 1: `int limit = 3`",
+            "Line 1: `limit = int: 3`",
+            "Line 1: `limit: 3 = int`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def cut(text: str, limit: int = 3) -> str:",
+            "    return text[:limit]",
+            "",
+            "print(cut(\"hello\"))"
+          ],
+          "output": [
+            "hel"
+          ],
+          "error": "SyntaxError",
+          "hint": "The order is: name, type, default.",
+          "explain": "First the name, then the type, then the default value."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write two lead functions with full type hints. An agent library could use them as tools.",
+          "1. Write `score_lead(budget, source=\"web\")`. Start with 0 points. A budget of 5000 or more adds 50. The source `\"referral\"` adds 30. Give back the points.",
+          "2. Add hints: `budget` is a whole number, `source` is text, and it gives back a whole number.",
+          "3. Write `pick_best(leads)`. `leads` is a dictionary with names as keys and scores as values. Give back the name with the highest score.",
+          "4. If `leads` is empty, give back `None`. If two scores are equal, give back the first name.",
+          "5. Add hints to `pick_best`. The keys are text and the values are whole numbers. It gives back text or `None`."
+        ],
+        "starter": "",
+        "solution": [
+          "def score_lead(budget: int, source: str = \"web\") -> int:",
+          "    points = 0",
+          "    if budget >= 5000:",
+          "        points += 50",
+          "    if source == \"referral\":",
+          "        points += 30",
+          "    return points",
+          "",
+          "def pick_best(leads: dict[str, int]) -> str | None:",
+          "    best = None",
+          "    for name, score in leads.items():",
+          "        if best is None or score > leads[best]:",
+          "            best = name",
+          "    return best"
+        ],
+        "wrong_solutions": [
+          [
+            "def score_lead(budget, source=\"web\"):",
+            "    points = 0",
+            "    if budget >= 5000:",
+            "        points += 50",
+            "    if source == \"referral\":",
+            "        points += 30",
+            "    return points",
+            "",
+            "def pick_best(leads):",
+            "    best = None",
+            "    for name, score in leads.items():",
+            "        if best is None or score > leads[best]:",
+            "            best = name",
+            "    return best"
+          ],
+          [
+            "def score_lead(budget: int, source: str = \"web\") -> int:",
+            "    points = 0",
+            "    if budget >= 5000:",
+            "        points += 50",
+            "    elif source == \"referral\":",
+            "        points += 30",
+            "    return points",
+            "",
+            "def pick_best(leads: dict[str, int]) -> str:",
+            "    best = \"\"",
+            "    top = 0",
+            "    for name, score in leads.items():",
+            "        if score >= top:",
+            "            best = name",
+            "            top = score",
+            "    return best"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "score_lead gives the right points",
+            "code": [
+              "for args, wanted in (((100,), 0), ((5000,), 50), ((100, \"referral\"), 30), ((9000, \"referral\"), 80)):",
+              "    got = call(\"score_lead\", *args)",
+              "    check(got == wanted, f\"score_lead{args if len(args) > 1 else f'({args[0]})'} should give {wanted}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "score_lead has full type hints",
+            "code": [
+              "from typing import get_type_hints",
+              "hints = get_type_hints(var(\"score_lead\"))",
+              "wanted = {\"budget\": int, \"source\": str, \"return\": int}",
+              "for name, kind in wanted.items():",
+              "    place = \"the return value\" if name == \"return\" else name",
+              "    check(hints.get(name) == kind, f\"score_lead needs the hint {kind.__name__} for {place}.\")"
+            ]
+          },
+          {
+            "name": "pick_best finds the highest score",
+            "code": [
+              "got = call(\"pick_best\", {\"Asha\": 40, \"Ravi\": 90, \"Meera\": 60})",
+              "check(got == \"Ravi\", f\"The best lead should be 'Ravi'. Yours gave {got!r}.\")",
+              "got = call(\"pick_best\", {\"Asha\": 50, \"Ravi\": 50})",
+              "check(got == \"Asha\", f\"With equal scores, give back the first name, 'Asha'. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "pick_best works for an empty dictionary",
+            "code": [
+              "got = call(\"pick_best\", {})",
+              "check(got is None, f\"pick_best({{}}) should give None. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "pick_best has full type hints",
+            "code": [
+              "from typing import get_type_hints",
+              "hints = get_type_hints(var(\"pick_best\"))",
+              "check(hints.get(\"leads\") == dict[str, int], \"pick_best needs the hint dict[str, int] for leads.\")",
+              "check(hints.get(\"return\") == (str | None), \"pick_best needs the return hint str | None.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.6",
+      "title": "Basic classes",
+      "why": "AI libraries give you objects: a client, a chat, a model. A class is the plan for such an object.",
+      "concept": {
+        "text": [
+          "A class puts data and functions together. An object is one thing made from that class.",
+          "`__init__` runs when you make an object: `chat = Chat(\"Be kind\")`. It has two underscores on each side. It saves the starting data in the object: `self.system = system`.",
+          "`self` is the object itself. Every method has `self` as its first parameter. You do not give it in the call: write `chat.add(\"Hi\")`, and Python fills in `self`.",
+          "A method is a function inside a class. Data in an object, like `chat.system`, is an attribute.",
+          "Each object has its own data. A change in one does not change another.",
+          "Use a class when some data and the functions for it belong together. For one small job, a function is enough."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "class Chat:",
+          "    def __init__(self, system):",
+          "        self.system = system",
+          "        self.messages = []",
+          "",
+          "    def add(self, role, text):",
+          "        self.messages.append({\"role\": role, \"content\": text})",
+          "",
+          "    def count(self):",
+          "        return len(self.messages)",
+          "",
+          "first = Chat(\"Be kind\")",
+          "second = Chat(\"Be short\")",
+          "first.add(\"user\", \"Hi\")",
+          "print(first.count())",
+          "print(second.count())",
+          "print(first.messages[0][\"content\"])"
+        ],
+        "output": [
+          "1",
+          "0",
+          "Hi"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.6-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What is `self` in a method?",
+          "options": [
+            "The object that the method works on",
+            "The name of the class",
+            "A copy of the program",
+            "A word you must give in every call"
+          ],
+          "answer": 0,
+          "hint": "In `chat.add(\"Hi\")`, what stands before the dot?",
+          "explain": "`self` is the object before the dot. Python fills it in for you."
+        },
+        {
+          "id": "2.6-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "class Bot:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "        self.calls = 0",
+            "",
+            "    def ask(self):",
+            "        self.calls += 1",
+            "        return f\"{self.name} {self.calls}\"",
+            "",
+            "bot = Bot(\"n1\")",
+            "bot.ask()",
+            "print(bot.ask())",
+            "print(Bot(\"n2\").calls)"
+          ],
+          "answer": [
+            "n1 2",
+            "0"
+          ],
+          "hint": "How many times was `bot.ask()` called? Is `Bot(\"n2\")` the same object?",
+          "explain": "The second call makes `calls` 2. `Bot(\"n2\")` is a new object with its own data."
+        },
+        {
+          "id": "2.6-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print hello. It stops with an error. Which change fixes it?",
+          "code": [
+            "class Bot:",
+            "    def hello():",
+            "        return \"hello\"",
+            "",
+            "bot = Bot()",
+            "print(bot.hello())"
+          ],
+          "options": [
+            "Line 2: `def hello(self):`",
+            "Line 5: `bot = Bot`",
+            "Line 6: `print(hello())`",
+            "Line 3: `return self`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class Bot:",
+            "    def hello(self):",
+            "        return \"hello\"",
+            "",
+            "bot = Bot()",
+            "print(bot.hello())"
+          ],
+          "output": [
+            "hello"
+          ],
+          "error": "TypeError",
+          "hint": "Python gives the object to every method. Is there a parameter for it?",
+          "explain": "Every method needs `self` as its first parameter."
+        },
+        {
+          "id": "2.6-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank with the method that runs when an object is made.",
+          "code": [
+            "class Lead:",
+            "    def ____(self, name):",
+            "        self.name = name",
+            "",
+            "print(Lead(\"Asha\").name)"
+          ],
+          "answer": "__init__",
+          "accept": [],
+          "output": [
+            "Asha"
+          ],
+          "hint": "It has two underscores on each side. It is short for initialise.",
+          "explain": "`__init__` saves the starting data in the new object."
+        },
+        {
+          "id": "2.6-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "class Lead:",
+            "    def __init__(self, name, score=0):",
+            "        self.name = name",
+            "        self.score = score",
+            "",
+            "a = Lead(\"Asha\")",
+            "b = a",
+            "b.score += 10",
+            "print(a.score)",
+            "print(a.name)"
+          ],
+          "answer": [
+            "10",
+            "Asha"
+          ],
+          "hint": "Does `b = a` make a new object?",
+          "explain": "`b` is a second name for the same object. So the change shows in `a` too."
+        },
+        {
+          "id": "2.6-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "How do you make an object from the class `Chat`?",
+          "options": [
+            "`chat = Chat(\"Be kind\")`",
+            "`chat = new Chat(\"Be kind\")`",
+            "`chat = class Chat(\"Be kind\")`",
+            "`chat = Chat.self(\"Be kind\")`"
+          ],
+          "answer": 0,
+          "hint": "It looks like a function call.",
+          "explain": "Write the class name with brackets. Python has no word `new` for this."
+        },
+        {
+          "id": "2.6-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to read the data of the object.",
+          "code": [
+            "class Lead:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "    def label(self):",
+            "        return \"Lead: \" + ____.name",
+            "",
+            "print(Lead(\"Ravi\").label())"
+          ],
+          "answer": "self",
+          "accept": [],
+          "output": [
+            "Lead: Ravi"
+          ],
+          "hint": "It is the first parameter of the method.",
+          "explain": "Inside a method, you reach the data through `self`."
+        },
+        {
+          "id": "2.6-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print Asha. It stops with an error. Which change fixes it?",
+          "code": [
+            "class Lead:",
+            "    def __init__(self, name):",
+            "        name = name",
+            "",
+            "print(Lead(\"Asha\").name)"
+          ],
+          "options": [
+            "Line 3: `self.name = name`",
+            "Line 3: `name = self`",
+            "Line 3: `return name`",
+            "Line 5: `print(Lead.name)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "class Lead:",
+            "    def __init__(self, name):",
+            "        self.name = name",
+            "",
+            "print(Lead(\"Asha\").name)"
+          ],
+          "output": [
+            "Asha"
+          ],
+          "error": "AttributeError",
+          "hint": "Is the name saved in the object?",
+          "explain": "`name = name` saves nothing in the object. `self.name = name` does."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "LLM apps need a spending limit. Write a class that counts tokens and stops at the limit.",
+          "1. Write the class `TokenBudget`. You make an object like this: `TokenBudget(1000)`.",
+          "2. The object has two attributes: `limit` holds the given number, and `used` starts at 0.",
+          "3. Write the method `add(tokens)`. If there is room, it adds the tokens to `used` and gives back `True`.",
+          "4. If the tokens do not fit under the limit, `add` changes nothing and gives back `False`. Using the exact limit is allowed.",
+          "5. Write the method `left()`. It gives back how many tokens are left."
+        ],
+        "starter": "",
+        "solution": [
+          "class TokenBudget:",
+          "    def __init__(self, limit):",
+          "        self.limit = limit",
+          "        self.used = 0",
+          "",
+          "    def add(self, tokens):",
+          "        if self.used + tokens > self.limit:",
+          "            return False",
+          "        self.used += tokens",
+          "        return True",
+          "",
+          "    def left(self):",
+          "        return self.limit - self.used"
+        ],
+        "wrong_solutions": [
+          [
+            "class TokenBudget:",
+            "    def __init__(self, limit):",
+            "        self.limit = limit",
+            "        self.used = 0",
+            "",
+            "    def add(self, tokens):",
+            "        self.used += tokens",
+            "        if self.used > self.limit:",
+            "            return False",
+            "        return True",
+            "",
+            "    def left(self):",
+            "        return self.limit - self.used"
+          ],
+          [
+            "class TokenBudget:",
+            "    def __init__(self, limit):",
+            "        self.limit = limit",
+            "        self.used = 0",
+            "",
+            "    def add(self, tokens):",
+            "        if self.used + tokens >= self.limit:",
+            "            return False",
+            "        self.used += tokens",
+            "        return True",
+            "",
+            "    def left(self):",
+            "        return self.limit - self.used"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "A new object has the right data",
+            "code": [
+              "budget = call(\"TokenBudget\", 1000)",
+              "check(getattr(budget, \"limit\", None) == 1000, f\"limit should be 1000. Yours is {getattr(budget, 'limit', 'missing')!r}. Use self.limit.\")",
+              "check(getattr(budget, \"used\", None) == 0, f\"used should start at 0. Yours is {getattr(budget, 'used', 'missing')!r}.\")"
+            ]
+          },
+          {
+            "name": "add counts tokens",
+            "code": [
+              "budget = call(\"TokenBudget\", 100)",
+              "answer = budget.add(30)",
+              "check(answer is True, f\"add(30) with a limit of 100 should give True. Yours gave {answer!r}.\")",
+              "budget.add(20)",
+              "check(budget.used == 50, f\"After 30 and 20, used should be 50. Yours is {budget.used!r}.\")"
+            ]
+          },
+          {
+            "name": "add says no when there is no room",
+            "code": [
+              "budget = call(\"TokenBudget\", 100)",
+              "budget.add(80)",
+              "answer = budget.add(30)",
+              "check(answer is False, f\"With 80 of 100 used, add(30) should give False. Yours gave {answer!r}.\")",
+              "check(budget.used == 80, f\"A refused add must change nothing. used should stay 80. Yours is {budget.used!r}.\")"
+            ]
+          },
+          {
+            "name": "The exact limit is allowed",
+            "code": [
+              "budget = call(\"TokenBudget\", 100)",
+              "answer = budget.add(100)",
+              "check(answer is True, f\"add(100) with a limit of 100 should give True. Yours gave {answer!r}.\")",
+              "check(budget.left() == 0, f\"Then left() should give 0. Yours gave {budget.left()!r}.\")"
+            ]
+          },
+          {
+            "name": "Two objects do not share data",
+            "code": [
+              "a = call(\"TokenBudget\", 100)",
+              "b = call(\"TokenBudget\", 50)",
+              "a.add(40)",
+              "check(a.left() == 60 and b.left() == 50, f\"After a.add(40), a should have 60 left and b 50. Yours: {a.left()!r} and {b.left()!r}. Save the data in self.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.7",
+      "title": "Flexible arguments: *args and **kwargs",
+      "why": "LLM libraries take many optional settings. You will often pass a dictionary of settings straight into a call.",
+      "concept": {
+        "text": [
+          "Sometimes you do not know how many arguments will come.",
+          "`*args` collects extra positional arguments in a tuple. `**kwargs` collects extra named arguments in a dictionary. The stars do the work. You can choose other names, like `*parts` or `**options`.",
+          "The order is: normal parameters, `*args`, named ones with defaults, `**kwargs`.",
+          "Stars also work in a call, the other way round. `ask(*items)` gives each item of a list as its own argument. `ask(**settings)` gives each key and value as a named argument.",
+          "You can also join dictionaries: `{**defaults, **options}`. If both have the same key, the later one wins."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "def log(event, *details, **fields):",
+          "    print(event)",
+          "    print(details)",
+          "    print(fields)",
+          "",
+          "log(\"reply\", \"fast\", \"short\", tokens=120)",
+          "",
+          "def call_llm(prompt, model, temperature):",
+          "    return f\"{model} {temperature}: {prompt}\"",
+          "",
+          "settings = {\"model\": \"small\", \"temperature\": 0.2}",
+          "print(call_llm(\"Hi\", **settings))",
+          "print({**settings, \"model\": \"large\"})"
+        ],
+        "output": [
+          "reply",
+          "('fast', 'short')",
+          "{'tokens': 120}",
+          "small 0.2: Hi",
+          "{'model': 'large', 'temperature': 0.2}"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.7-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "In `def log(*details):`, what type is `details`?",
+          "options": [
+            "A tuple",
+            "A list",
+            "A dictionary",
+            "Text"
+          ],
+          "answer": 0,
+          "hint": "It prints with round brackets.",
+          "explain": "`*` collects the values in a tuple. `**` collects named values in a dictionary."
+        },
+        {
+          "id": "2.7-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def total(*numbers):",
+            "    return sum(numbers)",
+            "",
+            "print(total(1, 2, 3))",
+            "print(total())"
+          ],
+          "answer": [
+            "6",
+            "0"
+          ],
+          "hint": "With no arguments, the tuple is empty. What is the sum of nothing?",
+          "explain": "The star collects all values. For an empty tuple, `sum` gives 0."
+        },
+        {
+          "id": "2.7-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print small: 5. It stops with an error. Which change fixes it?",
+          "code": [
+            "def ask(model, limit):",
+            "    return f\"{model}: {limit}\"",
+            "",
+            "settings = {\"model\": \"small\", \"limit\": 5}",
+            "print(ask(settings))"
+          ],
+          "options": [
+            "Line 5: `print(ask(**settings))`",
+            "Line 5: `print(ask(*settings))`",
+            "Line 1: `def ask(model):`",
+            "Line 5: `print(ask({settings}))`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def ask(model, limit):",
+            "    return f\"{model}: {limit}\"",
+            "",
+            "settings = {\"model\": \"small\", \"limit\": 5}",
+            "print(ask(**settings))"
+          ],
+          "output": [
+            "small: 5"
+          ],
+          "error": "TypeError",
+          "hint": "The function gets one dictionary. It needs two named values.",
+          "explain": "`**settings` gives each key and value as a named argument. One star would give only the keys."
+        },
+        {
+          "id": "2.7-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to collect named arguments in a dictionary.",
+          "code": [
+            "def show(____fields):",
+            "    print(fields)",
+            "",
+            "show(tokens=5)"
+          ],
+          "answer": "**",
+          "accept": [],
+          "output": [
+            "{'tokens': 5}"
+          ],
+          "hint": "A tuple needs one star. A dictionary needs more.",
+          "explain": "Two stars collect named arguments in a dictionary."
+        },
+        {
+          "id": "2.7-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def split(first, *rest):",
+            "    print(first)",
+            "    print(rest)",
+            "",
+            "split(\"a\")",
+            "split(\"b\", \"c\", \"d\")"
+          ],
+          "answer": [
+            "a",
+            "()",
+            "b",
+            "('c', 'd')"
+          ],
+          "hint": "If nothing is left, the tuple is empty. How does Python print an empty tuple?",
+          "explain": "The first value goes to `first`. The star collects the others, even if there are none."
+        },
+        {
+          "id": "2.7-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "What is the same as `add(*[1, 2])`?",
+          "options": [
+            "`add(1, 2)`",
+            "`add([1, 2])`",
+            "`add(12)`",
+            "`add(1 * 2)`"
+          ],
+          "answer": 0,
+          "hint": "The star opens the list.",
+          "explain": "The star gives each item as its own argument."
+        },
+        {
+          "id": "2.7-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank so each item becomes its own argument.",
+          "code": [
+            "def add(a, b):",
+            "    return a + b",
+            "",
+            "pair = [3, 4]",
+            "print(add(____pair))"
+          ],
+          "answer": "*",
+          "accept": [],
+          "output": [
+            "7"
+          ],
+          "hint": "You need one sign. A dictionary would need two.",
+          "explain": "One star opens a list or tuple in a call."
+        },
+        {
+          "id": "2.7-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print start {'id': 7}. It stops with an error. Which change fixes it?",
+          "code": [
+            "def log(**fields, event):",
+            "    print(event, fields)",
+            "",
+            "log(\"start\", id=7)"
+          ],
+          "options": [
+            "Line 1: `def log(event, **fields):`",
+            "Line 1: `def log(**fields, **event):`",
+            "Line 1: `def log(*fields, event):`",
+            "Line 4: `log(id=7, \"start\")`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def log(event, **fields):",
+            "    print(event, fields)",
+            "",
+            "log(\"start\", id=7)"
+          ],
+          "output": [
+            "start {'id': 7}"
+          ],
+          "error": "SyntaxError",
+          "hint": "Which one must come last?",
+          "explain": "`**` must be the last parameter."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write two helpers that take flexible arguments.",
+          "1. Write `make_request(prompt, **options)`. It gives back a dictionary for an LLM call.",
+          "2. It always has the key `\"prompt\"`. It also has `\"model\"` with `\"small\"` and `\"temperature\"` with `0.2`, if the caller does not give other values.",
+          "3. Options from the caller replace these values. New options, like `max_tokens=100`, are added.",
+          "4. Write `join_parts(*parts, sep=\" \")`. It joins all the texts with `sep` between them.",
+          "5. `join_parts` skips empty texts. With no texts at all, it gives back `\"\"`."
+        ],
+        "starter": "",
+        "solution": [
+          "def make_request(prompt, **options):",
+          "    defaults = {\"model\": \"small\", \"temperature\": 0.2}",
+          "    return {\"prompt\": prompt, **defaults, **options}",
+          "",
+          "def join_parts(*parts, sep=\" \"):",
+          "    kept = []",
+          "    for part in parts:",
+          "        if part:",
+          "            kept.append(part)",
+          "    return sep.join(kept)"
+        ],
+        "wrong_solutions": [
+          [
+            "def make_request(prompt, **options):",
+            "    defaults = {\"model\": \"small\", \"temperature\": 0.2}",
+            "    return {\"prompt\": prompt, **options, **defaults}",
+            "",
+            "def join_parts(*parts, sep=\" \"):",
+            "    return sep.join(parts)"
+          ],
+          [
+            "def make_request(prompt, model=\"small\", temperature=0.2):",
+            "    return {\"prompt\": prompt, \"model\": model, \"temperature\": temperature}",
+            "",
+            "def join_parts(*parts, sep=\" \"):",
+            "    kept = []",
+            "    for part in parts:",
+            "        if part:",
+            "            kept.append(part)",
+            "    return \" \".join(kept)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "make_request uses the normal values",
+            "code": [
+              "got = call(\"make_request\", \"Hi\")",
+              "wanted = {\"prompt\": \"Hi\", \"model\": \"small\", \"temperature\": 0.2}",
+              "check(got == wanted, f\"make_request('Hi') should give {wanted}. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "The caller can replace a value",
+            "code": [
+              "got = call(\"make_request\", \"Hi\", model=\"large\")",
+              "check(got.get(\"model\") == \"large\", f\"With model='large', the model should be 'large'. Yours is {got.get('model')!r}. The later dictionary wins.\")",
+              "check(got.get(\"temperature\") == 0.2, f\"temperature should stay 0.2. Yours is {got.get('temperature')!r}.\")"
+            ]
+          },
+          {
+            "name": "New options are added",
+            "code": [
+              "got = call(\"make_request\", \"Hi\", max_tokens=100, stream=True)",
+              "check(got.get(\"max_tokens\") == 100 and got.get(\"stream\") is True, f\"max_tokens and stream should be in the result. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "join_parts joins and skips empty texts",
+            "code": [
+              "got = call(\"join_parts\", \"You are kind.\", \"\", \"Be short.\")",
+              "check(got == \"You are kind. Be short.\", f\"Expected 'You are kind. Be short.' Yours gave {got!r}. Skip empty texts.\")",
+              "got = call(\"join_parts\")",
+              "check(got == \"\", f\"join_parts() should give an empty text. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "join_parts uses sep",
+            "code": [
+              "got = call(\"join_parts\", \"a\", \"b\", \"c\", sep=\"-\")",
+              "check(got == \"a-b-c\", f\"With sep='-', expected 'a-b-c'. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.8",
+      "title": "Scope and closures",
+      "why": "Rate limiters, retry helpers and agent tools often need to remember something between calls.",
+      "concept": {
+        "text": [
+          "A variable made inside a function is local. It exists only there. A function can read a variable from outside. But if it sets a variable with the same name, Python makes a new local one. The outside one does not change.",
+          "So give values in as arguments and send results back with `return`. This is clear and easy to test.",
+          "You can write a function inside a function and return it. The inner function remembers the values around it. This is called a closure: `vip = make_scorer(50)`.",
+          "To change a remembered number, the inner function needs `nonlocal count` first. Each call of the outer function makes a new, separate memory."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "model = \"small\"",
+          "",
+          "def show():",
+          "    model = \"large\"",
+          "    return model",
+          "",
+          "print(show())",
+          "print(model)",
+          "",
+          "def make_scorer(bonus):",
+          "    def score(points):",
+          "        return points + bonus",
+          "    return score",
+          "",
+          "vip = make_scorer(50)",
+          "normal = make_scorer(0)",
+          "print(vip(10))",
+          "print(normal(10))"
+        ],
+        "output": [
+          "large",
+          "small",
+          "60",
+          "10"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.8-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What is a closure?",
+          "options": [
+            "An inner function that remembers values around it",
+            "A function that closes the program",
+            "A function without parameters",
+            "A variable that every file can use"
+          ],
+          "answer": 0,
+          "hint": "Think of `make_scorer(50)`. What does `vip` remember?",
+          "explain": "The inner function keeps the values from the outer function, even after the outer one has ended."
+        },
+        {
+          "id": "2.8-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "x = 1",
+            "",
+            "def change():",
+            "    x = 5",
+            "",
+            "def read():",
+            "    return x + 1",
+            "",
+            "change()",
+            "print(x)",
+            "print(read())"
+          ],
+          "answer": [
+            "1",
+            "2"
+          ],
+          "hint": "Which `x` does `change` set: the outside one or a new local one?",
+          "explain": "`change` makes its own local `x`. The outside `x` is still 1. `read` only reads it."
+        },
+        {
+          "id": "2.8-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print 1. It stops with an error. Which change fixes it?",
+          "code": [
+            "count = 0",
+            "",
+            "def add():",
+            "    count += 1",
+            "    return count",
+            "",
+            "print(add())"
+          ],
+          "options": [
+            "Give the value in: `def add(count):` and `print(add(count))`",
+            "Line 1: `count = 1`",
+            "Line 4: `count == 1`",
+            "Line 7: `print(count())`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "count = 0",
+            "",
+            "def add(count):",
+            "    count += 1",
+            "    return count",
+            "",
+            "print(add(count))"
+          ],
+          "output": [
+            "1"
+          ],
+          "error": "UnboundLocalError",
+          "hint": "The function sets `count`, so Python sees it as local. Does the local one have a value?",
+          "explain": "`count += 1` makes `count` local, but it has no value yet. Give the value in as an argument."
+        },
+        {
+          "id": "2.8-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank so the inner function can change the remembered number.",
+          "code": [
+            "def make_counter():",
+            "    count = 0",
+            "    def add():",
+            "        ____ count",
+            "        count += 1",
+            "        return count",
+            "    return add",
+            "",
+            "tick = make_counter()",
+            "tick()",
+            "print(tick())"
+          ],
+          "answer": "nonlocal",
+          "accept": [],
+          "output": [
+            "2"
+          ],
+          "hint": "The variable is not local to `add`. The word says that.",
+          "explain": "`nonlocal` tells Python to use the variable of the outer function."
+        },
+        {
+          "id": "2.8-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "def make_counter():",
+            "    count = 0",
+            "    def add():",
+            "        nonlocal count",
+            "        count += 1",
+            "        return count",
+            "    return add",
+            "",
+            "a = make_counter()",
+            "b = make_counter()",
+            "a()",
+            "a()",
+            "print(a())",
+            "print(b())"
+          ],
+          "answer": [
+            "3",
+            "1"
+          ],
+          "hint": "`a` and `b` come from two calls. Do they share `count`?",
+          "explain": "Each call of `make_counter` makes a new `count`. So `a` is at 3 and `b` is at 1."
+        },
+        {
+          "id": "2.8-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "Where can you use a variable that was made inside a function?",
+          "options": [
+            "Only inside that function",
+            "Everywhere in the file",
+            "In every function",
+            "Only after the function has ended"
+          ],
+          "answer": 0,
+          "hint": "It is called a local variable.",
+          "explain": "A local variable exists only inside its function. Use `return` to send its value out."
+        },
+        {
+          "id": "2.8-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to give back the inner function itself.",
+          "code": [
+            "def make():",
+            "    def hello():",
+            "        return \"hi\"",
+            "    return ____",
+            "",
+            "say = make()",
+            "print(say())"
+          ],
+          "answer": "hello",
+          "accept": [],
+          "output": [
+            "hi"
+          ],
+          "hint": "Use the name of the inner function, without brackets.",
+          "explain": "Without brackets, you give back the function, not its result."
+        },
+        {
+          "id": "2.8-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print hi. It stops with an error. Which change fixes it?",
+          "code": [
+            "def clean():",
+            "    text = \"  hi \".strip()",
+            "",
+            "clean()",
+            "print(text)"
+          ],
+          "options": [
+            "Line 2: `return \"  hi \".strip()`, and line 5: `print(clean())`",
+            "Line 5: `print(clean)`",
+            "Line 4: `text.clean()`",
+            "Line 1: `def clean(text):`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "def clean():",
+            "    return \"  hi \".strip()",
+            "",
+            "clean()",
+            "print(clean())"
+          ],
+          "output": [
+            "hi"
+          ],
+          "error": "NameError",
+          "hint": "`text` is local. How do you get a value out of a function?",
+          "explain": "A local variable ends with its function. Use `return` to send the value back."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write two functions that make other functions.",
+          "1. Write `make_limiter(limit)`. It gives back a function without parameters.",
+          "2. The new function gives back `True` for the first `limit` calls. After that, it always gives back `False`. This is a simple rate limiter.",
+          "3. Two limiters must not share their count.",
+          "4. Write `make_template(start)`. It gives back a function with one parameter, `text`.",
+          "5. The new function gives back `start`, a colon, a space and the text. Example: `make_template(\"Translate\")(\"hello\")` gives `Translate: hello`."
+        ],
+        "starter": "",
+        "solution": [
+          "def make_limiter(limit):",
+          "    used = 0",
+          "    def allow():",
+          "        nonlocal used",
+          "        if used >= limit:",
+          "            return False",
+          "        used += 1",
+          "        return True",
+          "    return allow",
+          "",
+          "def make_template(start):",
+          "    def fill(text):",
+          "        return f\"{start}: {text}\"",
+          "    return fill"
+        ],
+        "wrong_solutions": [
+          [
+            "used = 0",
+            "",
+            "def make_limiter(limit):",
+            "    def allow():",
+            "        global used",
+            "        if used >= limit:",
+            "            return False",
+            "        used += 1",
+            "        return True",
+            "    return allow",
+            "",
+            "def make_template(start):",
+            "    def fill(text):",
+            "        return f\"{start}: {text}\"",
+            "    return fill"
+          ],
+          [
+            "def make_limiter(limit):",
+            "    used = 0",
+            "    def allow():",
+            "        nonlocal used",
+            "        used += 1",
+            "        return used < limit",
+            "    return allow",
+            "",
+            "def make_template(start):",
+            "    return f\"{start}: \""
+          ]
+        ],
+        "tests": [
+          {
+            "name": "make_limiter gives back a function",
+            "code": [
+              "allow = call(\"make_limiter\", 1)",
+              "check(callable(allow), f\"make_limiter(1) should give back a function. Yours gave {allow!r}. Return the inner function without brackets.\")"
+            ]
+          },
+          {
+            "name": "The first calls are allowed",
+            "code": [
+              "allow = call(\"make_limiter\", 2)",
+              "got = [allow(), allow()]",
+              "check(got == [True, True], f\"With a limit of 2, the first 2 calls should give True. Yours gave {got}.\")"
+            ]
+          },
+          {
+            "name": "Later calls are refused",
+            "code": [
+              "allow = call(\"make_limiter\", 2)",
+              "got = [allow() for _ in range(4)]",
+              "check(got == [True, True, False, False], f\"With a limit of 2, four calls should give True, True, False, False. Yours gave {got}.\")"
+            ]
+          },
+          {
+            "name": "Two limiters do not share a count",
+            "code": [
+              "a = call(\"make_limiter\", 1)",
+              "b = call(\"make_limiter\", 1)",
+              "a()",
+              "got = b()",
+              "check(got is True, f\"The first call of the second limiter should give True. Yours gave {got!r}. Keep the count inside make_limiter.\")"
+            ]
+          },
+          {
+            "name": "make_template remembers the start",
+            "code": [
+              "translate = call(\"make_template\", \"Translate\")",
+              "check(callable(translate), f\"make_template should give back a function. Yours gave {translate!r}.\")",
+              "shorten = call(\"make_template\", \"Shorten\")",
+              "got = [translate(\"hello\"), shorten(\"a long text\")]",
+              "wanted = [\"Translate: hello\", \"Shorten: a long text\"]",
+              "check(got == wanted, f\"Expected {wanted}. Yours gave {got}.\")"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.9",
+      "title": "Lambda and sorting",
+      "why": "In RAG you sort document chunks by score and keep the best few. You do the same with leads.",
+      "concept": {
+        "text": [
+          "`sorted(items)` gives a new list in order. The old list does not change. `items.sort()` changes the list itself and gives back `None`.",
+          "For the highest first, add `reverse=True`.",
+          "To sort dictionaries, say what to sort by. `key` takes a function that gets one item and gives back the value to compare.",
+          "A `lambda` is a small function in one line, without `def` and `return`: `lambda lead: lead[\"score\"]`. The part after the colon is the result.",
+          "For a second rule, give back a tuple: `lambda lead: (-lead[\"score\"], lead[\"name\"])`. The minus sign puts high scores first. Equal scores are then sorted by name.",
+          "`max` and `min` take a `key` too. Capital letters come before small letters."
+        ],
+        "make": ""
+      },
+      "example": {
+        "code": [
+          "leads = [",
+          "    {\"name\": \"Meera\", \"score\": 80},",
+          "    {\"name\": \"Ravi\", \"score\": 95},",
+          "    {\"name\": \"Asha\", \"score\": 80},",
+          "]",
+          "by_score = sorted(leads, key=lambda lead: lead[\"score\"], reverse=True)",
+          "for lead in by_score:",
+          "    print(lead[\"name\"], lead[\"score\"])",
+          "",
+          "ranked = sorted(leads, key=lambda lead: (-lead[\"score\"], lead[\"name\"]))",
+          "print(ranked[1][\"name\"])",
+          "",
+          "best = max(leads, key=lambda lead: lead[\"score\"])",
+          "print(best[\"name\"])",
+          "print(sorted([\"bb\", \"a\", \"ccc\"], key=len, reverse=True))"
+        ],
+        "output": [
+          "Ravi 95",
+          "Meera 80",
+          "Asha 80",
+          "Asha",
+          "Ravi",
+          "['ccc', 'bb', 'a']"
+        ]
+      },
+      "questions": [
+        {
+          "id": "2.9-q1",
+          "type": "mcq",
+          "use": "quiz",
+          "prompt": "What is a `lambda`?",
+          "options": [
+            "A small function in one line",
+            "A kind of list",
+            "A loop without a name",
+            "A way to sort only numbers"
+          ],
+          "answer": 0,
+          "hint": "It takes a value and gives back a result.",
+          "explain": "`lambda x: x * 2` is a function. It needs no `def` and no `return`."
+        },
+        {
+          "id": "2.9-q2",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "names = [\"Ravi\", \"asha\", \"Dev\"]",
+            "print(sorted(names))",
+            "print(sorted(names, key=lambda name: name.lower()))"
+          ],
+          "answer": [
+            "['Dev', 'Ravi', 'asha']",
+            "['asha', 'Dev', 'Ravi']"
+          ],
+          "hint": "Capital letters come before small letters. The second line compares names in small letters.",
+          "explain": "The key changes only how items are compared. The items in the result stay the same."
+        },
+        {
+          "id": "2.9-q3",
+          "type": "bug",
+          "use": "quiz",
+          "prompt": "This code should print [1, 2, 3]. It prints None. Which change fixes it?",
+          "code": [
+            "scores = [3, 1, 2]",
+            "scores = scores.sort()",
+            "print(scores)"
+          ],
+          "options": [
+            "Line 2: `scores = sorted(scores)`",
+            "Line 2: `scores = scores.sorted()`",
+            "Line 3: `print(scores.sort())`",
+            "Line 1: `scores = (3, 1, 2)`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "scores = [3, 1, 2]",
+            "scores = sorted(scores)",
+            "print(scores)"
+          ],
+          "output": [
+            "[1, 2, 3]"
+          ],
+          "error": null,
+          "hint": "`sort()` changes the list itself. What does it give back?",
+          "explain": "`sort()` gives back `None`. `sorted()` gives a new list."
+        },
+        {
+          "id": "2.9-q4",
+          "type": "blank",
+          "use": "quiz",
+          "prompt": "Fill the blank to say what to sort by.",
+          "code": [
+            "docs = [{\"id\": 1, \"score\": 0.9}, {\"id\": 2, \"score\": 0.4}]",
+            "ordered = sorted(docs, ____=lambda doc: doc[\"score\"])",
+            "print(ordered[0][\"id\"])"
+          ],
+          "answer": "key",
+          "accept": [],
+          "output": [
+            "2"
+          ],
+          "hint": "You also use this word for the name part in a dictionary.",
+          "explain": "`key` takes a function. Its result is what Python compares."
+        },
+        {
+          "id": "2.9-q5",
+          "type": "predict",
+          "use": "quiz",
+          "prompt": "What does this code print?",
+          "code": [
+            "words = [\"hi\", \"hello\", \"hey\"]",
+            "print(max(words, key=len))",
+            "add = lambda a, b: a + b",
+            "print(add(2, 3))"
+          ],
+          "answer": [
+            "hello",
+            "5"
+          ],
+          "hint": "The key is the length of each word.",
+          "explain": "`max` with `key=len` gives the longest word. A lambda can take two values."
+        },
+        {
+          "id": "2.9-r1",
+          "type": "mcq",
+          "use": "reserve",
+          "prompt": "`scores` is a list of numbers. Which code gives them with the highest first?",
+          "options": [
+            "`sorted(scores, reverse=True)`",
+            "`sorted(scores, key=reverse)`",
+            "`scores.sorted(True)`",
+            "`max(scores)`"
+          ],
+          "answer": 0,
+          "hint": "There is a setting that turns the order around.",
+          "explain": "`reverse=True` turns the order around. `max` gives only one number."
+        },
+        {
+          "id": "2.9-r2",
+          "type": "blank",
+          "use": "reserve",
+          "prompt": "Fill the blank to make a one-line function.",
+          "code": [
+            "double = ____ n: n * 2",
+            "print(double(6))"
+          ],
+          "answer": "lambda",
+          "accept": [],
+          "output": [
+            "12"
+          ],
+          "hint": "It is the name of a Greek letter.",
+          "explain": "`lambda n: n * 2` takes `n` and gives back `n * 2`."
+        },
+        {
+          "id": "2.9-r3",
+          "type": "bug",
+          "use": "reserve",
+          "prompt": "This code should print Ravi. It stops with an error. Which change fixes it?",
+          "code": [
+            "leads = [{\"name\": \"Asha\", \"score\": 9}, {\"name\": \"Ravi\", \"score\": 4}]",
+            "first = sorted(leads)[0]",
+            "print(first[\"name\"])"
+          ],
+          "options": [
+            "Line 2: `first = sorted(leads, key=lambda lead: lead[\"score\"])[0]`",
+            "Line 2: `first = sorted(leads, key=\"score\")[0]`",
+            "Line 2: `first = leads.sort()[0]`",
+            "Line 2: `first = sorted(leads[\"score\"])[0]`"
+          ],
+          "answer": 0,
+          "fixed": [
+            "leads = [{\"name\": \"Asha\", \"score\": 9}, {\"name\": \"Ravi\", \"score\": 4}]",
+            "first = sorted(leads, key=lambda lead: lead[\"score\"])[0]",
+            "print(first[\"name\"])"
+          ],
+          "output": [
+            "Ravi"
+          ],
+          "error": "TypeError",
+          "hint": "Python cannot compare two dictionaries. What should it compare?",
+          "explain": "The key must be a function that gives back a value to compare. The text `\"score\"` is not a function."
+        }
+      ],
+      "task": {
+        "prompt": [
+          "Write the step of a RAG system that picks the best chunks for the prompt.",
+          "1. Write `top_chunks(chunks, k=3)`. Each chunk is a dictionary with `\"text\"` and `\"score\"`.",
+          "2. It gives back a list with only the texts of the `k` best chunks. The highest score comes first.",
+          "3. If two scores are equal, sort those texts from A to Z.",
+          "4. Do not change the `chunks` list that was given.",
+          "5. Write `longest(texts)`. It gives back the longest text in a list. For an empty list, it gives back `None`."
+        ],
+        "starter": "",
+        "solution": [
+          "def top_chunks(chunks, k=3):",
+          "    ordered = sorted(chunks, key=lambda chunk: (-chunk[\"score\"], chunk[\"text\"]))",
+          "    texts = []",
+          "    for chunk in ordered[:k]:",
+          "        texts.append(chunk[\"text\"])",
+          "    return texts",
+          "",
+          "def longest(texts):",
+          "    if not texts:",
+          "        return None",
+          "    return max(texts, key=len)"
+        ],
+        "wrong_solutions": [
+          [
+            "def top_chunks(chunks, k=3):",
+            "    chunks.sort(key=lambda chunk: (-chunk[\"score\"], chunk[\"text\"]))",
+            "    texts = []",
+            "    for chunk in chunks[:k]:",
+            "        texts.append(chunk[\"text\"])",
+            "    return texts",
+            "",
+            "def longest(texts):",
+            "    if not texts:",
+            "        return None",
+            "    return max(texts, key=len)"
+          ],
+          [
+            "def top_chunks(chunks, k=3):",
+            "    ordered = sorted(chunks, key=lambda chunk: chunk[\"score\"], reverse=True)",
+            "    texts = []",
+            "    for chunk in ordered[:k]:",
+            "        texts.append(chunk[\"text\"])",
+            "    return texts",
+            "",
+            "def longest(texts):",
+            "    return max(texts)"
+          ]
+        ],
+        "tests": [
+          {
+            "name": "The best chunks come first",
+            "code": [
+              "chunks = [{\"text\": \"b\", \"score\": 0.2}, {\"text\": \"a\", \"score\": 0.9}, {\"text\": \"c\", \"score\": 0.5}, {\"text\": \"d\", \"score\": 0.7}]",
+              "got = call(\"top_chunks\", chunks)",
+              "check(got == [\"a\", \"d\", \"c\"], f\"For scores 0.9, 0.7, 0.5 and 0.2, expected ['a', 'd', 'c']. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "k changes how many you get",
+            "code": [
+              "chunks = [{\"text\": \"b\", \"score\": 0.2}, {\"text\": \"a\", \"score\": 0.9}, {\"text\": \"c\", \"score\": 0.5}]",
+              "got = call(\"top_chunks\", chunks, k=1)",
+              "check(got == [\"a\"], f\"With k=1, expected ['a']. Yours gave {got!r}.\")",
+              "got = call(\"top_chunks\", chunks, k=10)",
+              "check(got == [\"a\", \"c\", \"b\"], f\"With k=10 and 3 chunks, expected all 3. Yours gave {got!r}.\")"
+            ]
+          },
+          {
+            "name": "Equal scores are sorted from A to Z",
+            "code": [
+              "chunks = [{\"text\": \"pear\", \"score\": 0.5}, {\"text\": \"apple\", \"score\": 0.5}, {\"text\": \"fig\", \"score\": 0.8}]",
+              "got = call(\"top_chunks\", chunks)",
+              "check(got == [\"fig\", \"apple\", \"pear\"], f\"Expected ['fig', 'apple', 'pear']. Yours gave {got!r}. Use a tuple in the key.\")"
+            ]
+          },
+          {
+            "name": "The given list does not change",
+            "code": [
+              "chunks = [{\"text\": \"b\", \"score\": 0.2}, {\"text\": \"a\", \"score\": 0.9}]",
+              "call(\"top_chunks\", chunks)",
+              "check([c[\"text\"] for c in chunks] == [\"b\", \"a\"], \"Your function changed the order of the given list. Use sorted(), not sort().\")"
+            ]
+          },
+          {
+            "name": "longest finds the longest text",
+            "code": [
+              "got = call(\"longest\", [\"hi\", \"a long text\", \"zebra\"])",
+              "check(got == \"a long text\", f\"The longest text is 'a long text'. Yours gave {got!r}. Use key=len.\")",
+              "got = call(\"longest\", [])",
+              "check(got is None, f\"longest([]) should give None. Yours gave {got!r}.\")"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

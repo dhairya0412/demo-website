@@ -5,7 +5,7 @@ import { askOnce, givenAnswer, questionText, rightAnswer } from "../questions.js
 import { warmUp } from "../runner.js";
 import { getState } from "../store.js";
 import { writeStep } from "../write.js";
-import { doneCount, finalOpen, isOpen, lessonsDone, passedOn, projectOn } from "../progress.js";
+import { doneCount, finalOpen, isDone, isOpen, lessonsDone, passedOn, projectOn, written } from "../progress.js";
 import {
   FINAL, UNIT_TEST, answerTest, dropTest, finalTest, finishTest, placementTest, skippedLessons, startTest, testName, unitTest,
 } from "../testing.js";
@@ -27,7 +27,7 @@ async function listScreen() {
     startTest(testId, order());
     go("#/tests/run");
   });
-  const place = units.find((u) => u.file && isOpen(u) && !lessonsDone(u));
+  const place = units.find((u) => isOpen(u) && written(u).some((l) => !isDone(l.id)));
 
   const drop = h("div", { class: "row" });
   drop.append(link("#/tests/run", "Continue the test", "button"), button("Stop this test", () => {
@@ -43,7 +43,7 @@ async function listScreen() {
     let state;
     if (!isOpen(unit)) state = p(`Locked. Pass the Unit ${unit.id - 1} test first.`, "muted");
     else if (!unit.file) state = p("This unit is not written yet.", "muted");
-    else if (!lessonsDone(unit)) state = p(`Finish the lessons first. ${doneCount(unit)} of ${unit.lessons.length} done.`, "muted");
+    else if (!lessonsDone(unit)) state = p(`Finish the lessons first. ${doneCount(unit)} of ${unit.lessons.length} done.${written(unit).length < unit.lessons.length ? " Some lessons are not written yet." : ""}`, "muted");
     else state = [passed && p(`Passed on ${passed}.`), !busy && start(testId, () => unitTest(unit, questions), passed ? "Take it again" : `Start the Unit ${unit.id} test`)];
     return h("li", {}, h("h3", {}, `Unit ${unit.id}: ${unit.title}`), state,
       passed && h("p", { class: "after" }, projectOn(unit) ? `Mini project done on ${projectOn(unit)}. ` : "Next: ",

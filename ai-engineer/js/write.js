@@ -4,8 +4,8 @@ import { text } from "./content.js";
 import { createEditor } from "./editor.js";
 import { codeBlock, errorBox, showResult, withStatus } from "./parts.js";
 import { runCode, runTests } from "./runner.js";
-import { plan, today } from "./schedule.js";
-import { changeLesson, getState, markStudied, peekLesson } from "./store.js";
+import { today } from "./schedule.js";
+import { changeLesson, completeLesson, markStudied, peekLesson } from "./store.js";
 
 const NEEDED = 2;
 
@@ -77,11 +77,9 @@ export function writeStep({ id, lesson, work, nextButton, project = false }) {
   }
 
   function pass() {
-    const saved = peekLesson(id);
-    if (!saved.doneOn && saved.quizPassed) {
-      for (const q of lesson.questions) if (q.use === "reserve") plan(getState().questions, q.id, id);
-    }
-    changeLesson(id, { codePassed: true, doneOn: saved.doneOn || (saved.quizPassed || project ? today() : "") });
+    changeLesson(id, { codePassed: true });
+    if (!project) completeLesson(id, lesson);
+    else if (!peekLesson(id).doneOn) changeLesson(id, { doneOn: today() });
     markStudied();
     showDone();
   }

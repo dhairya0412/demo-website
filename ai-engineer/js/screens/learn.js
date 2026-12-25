@@ -23,8 +23,8 @@ export async function learn() {
           !open && p(unlocked ? "You opened this unit. Its lessons are not written yet." : `Pass the Unit ${unit.id - 1} test to open this unit.`, "muted"),
           h("ol", { class: "lessons" }, unit.lessons.map((l) => h("li", {},
             h("span", { class: "number" }, l.id),
-            open ? link(`#/lesson/${l.id}`, l.title) : h("span", {}, l.title),
-            open && h("span", { class: "muted" }, lessonState(l.id))))),
+            open && !l.todo ? link(`#/lesson/${l.id}`, l.title) : h("span", {}, l.title),
+            open && h("span", { class: "muted" }, l.todo ? "Not written yet" : lessonState(l.id))))),
           open && lessonsDone(unit) && h("p", {}, link("#/tests", passedOn(`unit-${unit.id}`) ? "Unit test passed. Open Tests" : `Take the Unit ${unit.id} test`))));
     })),
   ];

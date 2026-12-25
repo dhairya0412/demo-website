@@ -155,6 +155,18 @@ def run_tests(source, tests):
             raise Fail(f"Your code stopped when {shown}. {problem['text']}")
         return Result(space, text)
 
+    def call(name, *args, **kwargs):
+        """Call a function or class the learner wrote. What it prints is dropped."""
+        target = Result(namespace, output).var(name)
+        shown = ", ".join([*map(repr, args), *(f"{k}={v!r}" for k, v in kwargs.items())])
+        if not callable(target):
+            raise Fail(f"{name} should be something you can call, like {name}({shown}). Yours is {target!r}.")
+        try:
+            with redirect_stdout(_Output()):
+                return target(*args, **kwargs)
+        except Exception as problem:
+            raise Fail(f"{name}({shown}) stopped with {type(problem).__name__}: {problem}") from None
+
     for test in tests:
         main = Result(copy.copy(namespace), output)
         tools = {
@@ -164,6 +176,7 @@ def run_tests(source, tests):
             "source": source,
             "check": check,
             "run_with": run_with,
+            "call": call,
         }
         item = {"name": test["name"], "passed": True, "message": ""}
         try:
@@ -173,7 +186,7 @@ def run_tests(source, tests):
         except Exception as problem:
             item.update(
                 passed=False,
-                message=f"Your value has the wrong type or shape. ({type(problem).__name__}: {problem})",
+                message=f"This test stopped with {type(problem).__name__}: {problem}. Check your names, types and arguments.",
             )
         answer["results"].append(item)
     return answer

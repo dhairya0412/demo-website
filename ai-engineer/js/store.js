@@ -1,5 +1,5 @@
 // All progress lives here, in localStorage, on this device only.
-import { today } from "./schedule.js";
+import { plan, today } from "./schedule.js";
 
 const KEY = "ai-engineer-dashboard";
 const VERSION = 1;
@@ -13,7 +13,7 @@ const emptyLesson = () => ({
   step: 0, maxStep: 0, prediction: "", predictionRight: null,
   quiz: null, quizBest: 0, quizPassed: false,
   draft: "", tries: 0, lastTry: "", solutionSeen: false, solutionOpen: false,
-  codePassed: false, doneOn: "", skipped: "",
+  codePassed: false, doneOn: "", skipped: "", laptop: "",
 });
 
 const isObject = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
@@ -140,6 +140,15 @@ export function changeLesson(id, changes) {
   state.lessons[id] = { ...peekLesson(id), ...changes };
   save();
   return state.lessons[id];
+}
+
+// A lesson is done when the quiz, the hidden tests and the laptop task (if it has one) are done.
+// Its reserve questions then join the review plan.
+export function completeLesson(id, lesson) {
+  const saved = peekLesson(id);
+  if (saved.doneOn || !saved.quizPassed || !saved.codePassed || (lesson.laptop && !saved.laptop)) return;
+  for (const q of lesson.questions) if (q.use === "reserve") plan(state.questions, q.id, id);
+  changeLesson(id, { doneOn: today() });
 }
 
 export function markStudied() {

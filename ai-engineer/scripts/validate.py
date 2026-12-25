@@ -18,6 +18,7 @@ sys.dont_write_bytecode = True
 import harness  # noqa: E402
 
 LESSON_FIELDS = ["id", "title", "why", "concept", "example", "questions", "task"]
+LAPTOP_FIELDS = ["steps", "report"]
 TASK_FIELDS = ["prompt", "starter", "solution", "wrong_solutions", "tests"]
 QUESTION_FIELDS = ["id", "type", "use", "prompt", "hint", "explain"]
 TYPES = {"mcq", "predict", "bug", "blank"}
@@ -218,6 +219,9 @@ def check_lesson(lesson, seen):
         seen.add(q.get("id"))
         check_question(q, f"Question {q.get('id', '?')}")
     check_task(lesson["task"], f"{where} task")
+    if "laptop" in lesson and need(f"{where} laptop", lesson["laptop"], LAPTOP_FIELDS):
+        for step in lesson["laptop"]["steps"]:
+            need(f"{where} laptop step", step, ["text"])
 
 
 def main():
@@ -230,13 +234,14 @@ def main():
         if EMOJI.search(raw):
             bad(unit["file"], "contains an emoji")
         data = json.loads(raw)
-        listed = [(x["id"], x["title"]) for x in unit["lessons"]]
+        listed = [(x["id"], x["title"]) for x in unit["lessons"] if not x.get("todo")]
         written = [(x.get("id"), x.get("title")) for x in data["lessons"]]
         if listed != written:
             bad(unit["file"], "lesson ids or titles do not match curriculum.json")
         for lesson in data["lessons"]:
             check_lesson(lesson, seen)
-        if need(unit["file"], data, ["project"]):
+        unfinished = any(x.get("todo") for x in unit["lessons"])  # its project comes with the last lesson
+        if not unfinished and need(unit["file"], data, ["project"]):
             need(f"Unit {unit['id']} project", data["project"], ["title"])
             check_task(data["project"], f"Unit {unit['id']} project")
     titles = {x["id"] for unit in curriculum["units"] for x in unit["lessons"]}

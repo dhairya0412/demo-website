@@ -8,7 +8,9 @@ Plain HTML, CSS and JavaScript. No framework, build step, backend, login or paid
 - [x] Phase 1: app shell, Today, Learn, Lesson, Python runner, Backup, Unit 1 lessons 1.1 to 1.6
 - [x] Unit 1 lessons 1.7 to 1.13, added so the course covers the full Python language
 - [x] Phase 2: Review, Tests, placement test, Unit 1 mini project, Career page
-- [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. Unit 2 has 18 lessons, so write it in two sessions: 2.1 to 2.9, then 2.10 to 2.18.
+- [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. Unit 2 has 18 lessons, so it takes two sessions.
+  - [x] 2.1 to 2.9
+  - [ ] 2.10 to 2.18 and the Unit 2 mini project. Then remove `todo` in `curriculum.json`.
 
 Stop after each phase, and after each unit, so the learner can test. Update this list each time.
 
@@ -38,7 +40,8 @@ Stop after each phase, and after each unit, so the learner can test. Update this
 | `js/runner.js`, `js/py-worker.js` | Pyodide in a module worker, 10-second limit |
 | `py/harness.py` | runs code and hidden tests. The browser and `validate.py` both use it |
 | `js/quiz.js`, `js/write.js`, `js/ask.js`, `js/parts.js` | lesson steps |
-| `content/curriculum.json` | all units and lesson titles. `file` is null until the unit is written |
+| `content/curriculum.json` | all units and lesson titles. `file` is null until the unit is written. `todo` marks a lesson that is not written yet |
+| `js/laptop.js` | the "Do it on your laptop" part of a lesson |
 | `content/unit-N.json` | lessons and the unit's mini project |
 | `content/career.json` | skills with demand, words and lessons, salary, portfolio |
 | `content/interview.json` | 60 interview questions, 10 for each topic |
@@ -128,11 +131,23 @@ Each test is Python code with these tools:
 - `out`, `lines`: printed text, and the same text as a list of lines
 - `source`: the learner's code
 - `check(condition, "message")`: the message says what was expected and what the code gave
-- `run_with(name=value)`: runs the code again with other starting values. The result has `.var()`, `.out` and `.lines`. Use it in every task, so fixed answers fail.
+- `call("name", ...)`: calls a function or class the learner wrote. Use it in tasks about functions. A crash becomes a clear message.
+- `run_with(name=value)`: runs the code again with other starting values. The result has `.var()`, `.out` and `.lines`. Use it in tasks without functions, so fixed answers fail.
 
-### Laptop tasks (Phase 3, not built yet)
+### Laptop tasks
 
-A lesson that needs internet, a server or a real LLM also gets a "Do it on your laptop" task: exact steps, a box for output or a GitHub link, and the label "self-reported". Add the field, the screen part and the validator check with the first such lesson.
+A lesson that needs a terminal, internet, a server or a real LLM also has a `laptop` field. It shows after the 7 steps.
+
+```json
+"laptop": {
+  "steps": [{ "text": "What to do.", "command": "optional command" }],
+  "report": "Label of the box: what to paste"
+}
+```
+
+- The learner pastes output or a GitHub link. The lesson counts as done only after that. It is labelled "Self-reported".
+- `js/laptop.js` refuses text that looks like an API key. Keep this check.
+- Give Windows steps first, then Mac and Linux.
 
 ## Check list
 
