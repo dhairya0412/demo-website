@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arena Ultimate Fitness | Unisex gym in Doodh Bowli, Bahadurpura, Hyderabad</title>
+<meta name="description" content="Unisex gym in Doodh Bowli, Bahadurpura, Hyderabad. Open 6 AM to midnight. Personal training, steam bath and parking. Book a free visit on WhatsApp.">
+<meta name="theme-color" content="#070A13">
+<!-- SITE ADDRESS: if the site moves, change this address here, in the og: tags and in the JSON-LD below -->
+<link rel="canonical" href="https://demo-website-ten-beryl.vercel.app/arena-gym/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arena Ultimate Fitness">
+<meta property="og:title" content="Arena Ultimate Fitness, unisex gym in Doodh Bowli">
+<meta property="og:description" content="Open 6 AM to midnight. Come and see the gym first. The visit and tour are free.">
+<meta property="og:url" content="https://demo-website-ten-beryl.vercel.app/arena-gym/">
+<meta property="og:image" content="https://demo-website-ten-beryl.vercel.app/arena-gym/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arena Ultimate Fitness logo beside the gym floor">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<script type="application/ld+json" id="ld">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "Arena Ultimate Fitness",
+  "url": "https://demo-website-ten-beryl.vercel.app/arena-gym/",
+  "image": "https://demo-website-ten-beryl.vercel.app/arena-gym/assets/gym-floor.jpg",
+  "logo": "https://demo-website-ten-beryl.vercel.app/arena-gym/assets/logo.png",
+  "telephone": "+916300779839",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Umda Bazar, Doodh Bowli, Bahadurpura",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "postalCode": "500064",
+    "addressCountry": "IN"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 17.3573947, "longitude": 78.4640166 },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Arena+Ultimate+fitness&query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "06:00",
+    "closes": "23:59"
+  }],
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Parking", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Steam bath", "value": true }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#070A13; --panel:#0D101C; --line:#1A2334; --steel:#486090; --silver:#ABB5C8;
+  --blue:#2622D2; --blue-edge:#6F7BFF; --led:#31ECFC; --error:#FFB4A8;
+  --gut:clamp(16px,4vw,48px); --max:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--silver);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif}
+img,svg,iframe{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+[hidden]{display:none!important}
+h1,h2,h3{color:#fff;font-weight:800;font-stretch:125%;text-transform:uppercase;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(1.65rem,4.3vw,3.25rem);letter-spacing:-.01em}
+h3{font-size:1.15rem;line-height:1.2}
+a{color:#fff;text-underline-offset:.22em}
+strong{color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px;border-radius:3px}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(64px,9vw,120px)}
+.band.alt{background:var(--panel)}
+.lede{max-width:56ch;margin-top:18px}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:#fff;color:#070A13;padding:12px 18px}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:1px solid var(--steel);border-radius:4px;background:var(--bg);color:#fff;font:600 1rem/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--silver)}
+.btn.main{background:var(--blue);border-color:var(--blue-edge)}
+.btn.main:hover{background:#322EE6}
+.btn:active{transform:translateY(1px)}
+.act{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* the one motif: LED strips */
+/* glow is stacked strokes, not a filter: filters drop out on long lines at high pixel density */
+.led path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:5}
+.led.w{stroke:#F4FBFF}.led.c{stroke:var(--led)}
+.led path:nth-child(-n+4){stroke:#3D3BFF;stroke-opacity:.09}
+.led path:nth-child(1){stroke-width:44}.led path:nth-child(2){stroke-width:30}.led path:nth-child(3){stroke-width:19;stroke-opacity:.16}
+.led path:nth-child(4){stroke:#7FA8FF;stroke-width:11;stroke-opacity:.4}
+.led.c path:nth-child(4){stroke:var(--led)}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;min-height:48px;margin-right:auto;text-decoration:none;color:#fff;font-weight:800;font-stretch:125%;font-size:1.05rem;line-height:1.05;text-transform:uppercase}
+.brand img{width:48px;height:49px}
+.brand small{display:none}
+.nav a{display:flex;align-items:center;min-width:44px;min-height:48px;text-decoration:none;font-weight:500}
+.nav a:hover{text-decoration:underline}
+.top .btn{min-height:44px;padding:8px 13px;font-size:.9375rem;white-space:nowrap}
+.burger{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:4px;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.burger svg{width:22px;height:22px}
+.burger[aria-expanded=true] .bars,.burger[aria-expanded=false] .cross{display:none}
+@media(max-width:899px){
+  .nav{position:absolute;inset:100% 0 auto;background:var(--panel);border-bottom:1px solid var(--line);padding:8px var(--gut) 16px;visibility:hidden}
+  .nav.open{visibility:visible}
+  .nav a{border-bottom:1px solid var(--line);min-height:54px;font-size:1.0625rem}
+}
+@media(max-width:379px){.brand span{display:none}}
+@media(min-width:900px){
+  .burger{display:none}.nav{display:flex;gap:28px;margin-right:18px}
+  .brand small{display:block;font-size:.72rem;font-weight:500;font-stretch:100%;text-transform:none;color:var(--silver);margin-top:4px}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:28px}
+.hero h1{font-size:clamp(2.2rem,11.8vw,5.2rem);line-height:.95;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero .sub{margin-top:18px;font-size:1.125rem;line-height:1.45;color:#fff;max-width:26em}
+.hero .act{margin-top:22px;position:relative;z-index:2;gap:12px}
+.hero .copy{position:relative;z-index:2}
+.shot{position:relative}
+.shot .led-out{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.shot img{width:100%;height:auto}
+@media(max-width:699px){
+  .hero .act .main{width:100%}
+  .shot{width:100%;max-width:600px;margin:calc(min(100vw,600px)*-.17) auto 0}
+  .shot img{clip-path:polygon(0 39.8%,100% 6.6%,100% 100%,0 100%)}
+  .shot .wide{display:none}
+}
+@media(min-width:700px){
+  .hero{--pw:clamp(300px,42vw,580px);padding-block:clamp(32px,4vw,56px) clamp(48px,6vw,72px)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);gap:32px;align-items:start}
+  .hero h1{font-size:calc(var(--pw)*.143)}
+  /* text sits above the light line, buttons below it, so the line never crosses words */
+  .hero .sub{margin-top:0;padding-top:calc(var(--pw)*.88 - 4*.95*var(--pw)*.143)}
+  .hero .act{margin-top:20px}
+  .shot .edge{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero .led{animation:on .95s linear both}
+  .hero .led.c{animation-delay:.25s}
+  .shot img{animation:lit 1.2s ease-out both}
+  @keyframes on{0%,18%{opacity:0}20%{opacity:.8}26%{opacity:.1}44%{opacity:.1}47%{opacity:1}56%{opacity:.4}66%,100%{opacity:1}}
+  @keyframes lit{0%,20%{filter:brightness(.35)}100%{filter:none}}
+}
+
+/* quick facts */
+.facts{border-block:1px solid var(--line);background:var(--panel)}
+.facts ul{display:grid;grid-template-columns:1fr 1fr}
+.facts li{padding:18px 14px 18px 0;line-height:1.35}
+.facts li:nth-child(n+3){border-top:1px solid var(--line)}
+.facts b{display:block;color:#fff;font-weight:700;font-size:1.125rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;border:2px solid var(--silver);vertical-align:.06em}
+.dot.on{background:var(--led);border-color:var(--led);box-shadow:0 0 10px var(--led)}
+@media(min-width:900px){
+  .facts ul{grid-template-columns:repeat(4,1fr)}
+  .facts li{padding:24px 24px 24px 0}
+  .facts li:nth-child(n+3){border-top:0}
+}
+
+/* late hours */
+.late{position:relative;overflow:hidden}
+.late h2{font-size:clamp(1.7rem,8.4vw,6.9rem);line-height:.96;letter-spacing:-.02em}
+.late h2 span{display:block}
+.late .strip{display:block;width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:56px;margin-block:20px 12px;overflow:visible}
+.late li{padding:18px 0;border-top:1px solid var(--line)}
+.late li:first-child{border-top:0}
+.late li b{display:block;color:#fff;font-weight:800;font-stretch:125%;font-size:1.35rem;line-height:1.2;margin-bottom:4px}
+@media(min-width:800px){
+  .late .strip{height:170px;margin-block:8px 0}
+  .late ul{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:-130px}
+  .late li,.late li:first-child{border:0;padding:0;max-width:30ch}
+  .late li:nth-child(1){margin-top:150px}.late li:nth-child(2){margin-top:98px}.late li:nth-child(3){margin-top:46px}
+  .late li b{font-size:1.6rem}
+}
+
+/* floor */
+.floor{display:grid;gap:28px}
+@media(max-width:899px){.floor>div{display:contents}.floor .pic{order:1}.floor .kit{order:2}.floor .lede{margin-top:-14px}}
+.pic{position:relative;max-width:600px}
+.pic img{width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--led);color:#fff;font:700 .95rem/26px Archivo,Arial,sans-serif;text-align:center}
+.kit li{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.kit li:first-child{border-top:0;padding-top:0}
+.kit .pin{position:static;transform:none}
+.kit b{color:#fff;font-weight:700;display:block}
+@media(min-width:900px){.floor{grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(40px,6vw,96px)}.floor .pic{order:2}.kit{margin-top:36px}}
+
+/* facilities */
+.fac{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.fac>div{background:var(--bg);padding:24px}
+.fac .pt{padding-block:36px;background:var(--blue);color:#fff}
+.fac .pt h3{font-size:clamp(1.6rem,4.6vw,3.1rem);line-height:1}
+.fac p{margin-top:12px;max-width:44ch}
+.fac .pt a:not(.btn){display:inline-flex;align-items:center;min-height:48px;margin-top:12px;font-weight:600}
+@media(min-width:800px){
+  .fac{grid-template-columns:2fr 1fr}
+  .fac .pt{grid-row:span 2;padding:48px;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px}
+  .fac>div:not(.pt){padding:36px;display:flex;flex-direction:column;justify-content:flex-end}
+}
+
+/* trainers */
+.team{display:grid;gap:16px;margin-top:36px}
+.coach{display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size;background:var(--panel);border:1px solid var(--line);border-bottom:4px solid var(--steel);overflow:hidden}
+.coach .face{width:100%;aspect-ratio:4/5;object-fit:cover;max-height:620px}
+.coach .in{padding:28px 24px 24px}
+.coach h3{font-size:18.5cqw;line-height:.85;letter-spacing:-.035em}
+.coach.bare .in{padding-top:clamp(64px,24cqw,150px)}
+.coach .role{margin-top:18px}
+.coach dl{display:grid;gap:10px;margin-top:16px}
+.coach dt{font-size:1rem}.coach dd{color:#fff;font-weight:600}
+.team-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:28px}
+@media(min-width:700px){.team{grid-template-columns:1fr 1fr;gap:24px}}
+
+/* gallery */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:36px}
+.shots button{display:block;width:100%;padding:0;border:0;background:var(--panel);cursor:zoom-in;aspect-ratio:1}
+.shots img{width:100%;height:100%;object-fit:cover}
+@media(min-width:800px){.shots{grid-template-columns:repeat(4,1fr);gap:12px}}
+dialog{border:0;padding:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(4,6,12,.96);color:#fff}
+dialog[open]{display:grid;grid-template-rows:1fr auto;place-items:center}
+dialog img{max-width:min(100vw,1000px);max-height:calc(100dvh - 130px);width:auto;height:auto}
+.lb{display:flex;gap:10px;padding:14px}
+
+/* visit */
+.steps{display:grid;gap:28px;margin-top:40px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.4rem 1fr;align-items:start}
+.steps li::before{content:counter(s);color:#fff;font-weight:800;font-stretch:125%;font-size:3rem;line-height:.9}
+.steps p{margin-top:8px;max-width:34ch}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:40px}.steps li{grid-template-columns:4.4rem 1fr}.steps li::before{font-size:4.2rem}}
+
+/* fees */
+.plans{display:grid;gap:12px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.plan{border:1px solid var(--line);background:var(--bg);padding:24px}
+.plan .p{font-size:2rem;color:#fff;font-weight:800;font-stretch:125%;margin-top:16px}
+.ask{border:1px solid var(--steel);background:var(--bg);padding:clamp(28px,5vw,56px);margin-top:36px;display:grid;gap:24px;align-items:center}
+.ask p{margin-top:10px;max-width:48ch}
+@media(min-width:800px){.ask{grid-template-columns:1fr auto}}
+
+/* reviews */
+.rev{display:grid;gap:36px;margin-top:36px}
+.score b{display:block;color:#fff;font-weight:800;font-stretch:125%;font-size:clamp(6rem,19vw,13rem);line-height:.8;letter-spacing:-.05em;margin-left:-.04em}
+.score>span{display:block;margin-top:22px}
+.themes li{border-top:1px solid var(--line);padding:16px 0;color:#fff;font-weight:600;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.25}
+@media(min-width:800px){.rev{grid-template-columns:1fr 1fr;gap:64px;align-items:end}}
+
+/* questions */
+.faq{display:grid;gap:32px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:12px 0;color:#fff;font-weight:600;font-size:1.125rem;line-height:1.35;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;flex:none;stroke:var(--led);transition:transform .15s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq p a,.map p a{display:inline-flex;align-items:center;min-height:44px}
+.faq details p{padding:0 40px 22px 0;max-width:60ch}
+@media(min-width:900px){.faq{grid-template-columns:5fr 7fr;gap:64px}}
+
+/* form */
+.book{display:grid;gap:36px}
+form{display:grid;gap:28px}
+.f label.t,.f legend{display:block;color:#fff;font-weight:600;margin-bottom:10px;padding:0}
+.f input[type=text],.f input[type=tel]{width:100%;min-height:54px;padding:12px 14px;border:1px solid var(--steel);border-radius:4px;background:var(--bg);color:#fff;font:400 1.0625rem Archivo,Arial,sans-serif}
+.f [aria-invalid=true]{border-color:var(--error)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts label{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--steel);border-radius:4px;background:var(--bg);color:#fff;cursor:pointer;line-height:1.2}
+.opts input{appearance:none;flex:none;width:18px;height:18px;margin:0;border:2px solid var(--silver);border-radius:50%}
+.opts input:checked{border:5px solid #fff;background:var(--blue)}
+.opts label:has(:checked){background:var(--blue);border-color:var(--blue-edge)}
+.opts label:has(:focus-visible){outline:3px solid var(--led);outline-offset:3px}
+.opts input:focus-visible{outline:0}
+.err{color:var(--error);font-weight:500;margin-top:8px}
+.err:empty{display:none}
+.err::before{content:"";display:inline-block;width:8px;height:8px;background:var(--error);margin-right:8px;transform:rotate(45deg)}
+.note{font-size:1rem}
+.crest{display:none}
+#sent{border-left:4px solid var(--led);padding:4px 0 4px 16px;color:#fff}
+@media(max-width:419px){.opts.three label{padding-inline:8px;gap:7px;font-size:1rem}}
+@media(min-width:900px){.crest{display:block;width:min(100%,380px);height:auto;margin-top:56px}.book{grid-template-columns:5fr 7fr;gap:64px}}
+
+/* location */
+.place{display:grid;gap:32px;margin-top:36px}
+.map{position:relative;background:var(--panel);border:1px solid var(--line);min-height:340px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map p{padding:24px}
+.info dt{margin-top:22px}
+.info dt:first-child{margin-top:0}
+.info dd{color:#fff;font-weight:600;font-size:1.125rem;max-width:26em}
+.info dd a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:900px){.place{grid-template-columns:5fr 7fr;gap:64px}.info{order:-1}.map{min-height:460px}}
+
+footer{border-top:1px solid var(--line);padding-block:48px}
+footer .wrap{display:grid;gap:28px}
+footer img{width:132px;height:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:800px){footer .wrap{grid-template-columns:auto 1fr 1fr 1fr;gap:48px;align-items:center}}
+
+.bar{position:fixed;inset:auto 0 0;z-index:45;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-top:1px solid var(--steel);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;color:#fff;text-decoration:none;font-weight:600;font-size:.9375rem;line-height:1}
+.bar a+a{border-left:1px solid var(--line)}
+.bar .wa{background:var(--blue)}
+.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.bar a:focus-visible{outline-offset:-5px}
+@media(max-width:899px){body{padding-bottom:calc(63px + env(safe-area-inset-bottom))}}
+@media(min-width:900px){.bar{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="Arena Ultimate Fitness, top of page"><img src="assets/logo-small.png" width="176" height="180" alt=""><span>Arena<small>Ultimate Fitness</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#floor">The floor</a><a href="#trainers">Trainers</a><a href="#fees">Fees</a><a href="#location">Location</a>
+    </nav>
+    <a class="btn main" data-wa="visit" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20I%20would%20like%20to%20book%20a%20free%20visit%20to%20see%20the%20gym.">Book a free visit</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 7h18M3 12h18M3 17h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1><span>Your </span><span>strength. </span><span>Your </span><span>arena.</span></h1>
+      <p class="sub">Unisex gym in Doodh Bowli. Open 6 AM to midnight, <span data-sun="days">Monday to Saturday</span>.</p>
+      <div class="act"><a class="btn main" data-wa="visit" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20I%20would%20like%20to%20book%20a%20free%20visit%20to%20see%20the%20gym.">Book a free visit</a><a class="btn" data-dir href="https://www.google.com/maps/search/?api=1&amp;query=Arena+Ultimate+fitness&amp;query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM">Get directions</a></div>
+    </div>
+    <figure class="shot">
+      <img src="assets/gym-floor.jpg" width="671" height="784" fetchpriority="high" alt="The gym floor at Arena: black weight machines, a rack and dumbbells under blue lights, with the words Your Arena on the wall">
+      <svg class="led-out" viewBox="0 0 671 784" aria-hidden="true">
+        <g class="led w wide"><path d="M-4 392L-1900 790M675 244L2100 -70"/><path d="M-4 392L-1900 790M675 244L2100 -70"/><path d="M-4 392L-1900 790M675 244L2100 -70"/><path d="M-4 392L-1900 790M675 244L2100 -70"/><path d="M-4 392L-1900 790M675 244L2100 -70"/></g>
+        <g class="led c wide"><path d="M675 59L2100 -485"/><path d="M675 59L2100 -485"/><path d="M675 59L2100 -485"/><path d="M675 59L2100 -485"/><path d="M675 59L2100 -485"/></g>
+        <g class="led c edge"><path d="M0 312L671 52"/><path d="M0 312L671 52"/><path d="M0 312L671 52"/><path d="M0 312L671 52"/><path d="M0 312L671 52"/></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="facts" aria-label="Quick facts">
+  <div class="wrap"><ul>
+    <li id="status"><b>6 AM to midnight</b><span>Timings</span></li>
+    <li><b><span data-c="rating">5.0</span> on Google</b>from <span data-c="reviews">26</span> reviews</li>
+    <li><b>Unisex</b>Same hours for men and women</li>
+    <li><b>Parking</b>Available at the gym</li>
+  </ul></div>
+</section>
+
+<section class="band late" id="hours">
+  <div class="wrap">
+    <h2><span>Late shift?</span><span>We are open</span><span>till midnight.</span></h2>
+    <svg class="strip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="led w"><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/></g></svg>
+    <ul>
+      <li><b>After work</b>Go home, change, and still have the whole evening to train.</li>
+      <li><b>After dinner</b>Eat with your family first. At 10 PM you still have two hours.</li>
+      <li data-sun="moment"><b>Before work</b>Early riser? The doors open at 6 AM.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="floor">
+  <div class="wrap floor">
+    <div>
+      <h2>This is the real floor</h2>
+      <p class="lede">No stock photos. This is what you will see when you walk in.</p>
+      <ol class="kit">
+        <li><span class="pin" aria-hidden="true">1</span><div><b>Plate-loaded machines</b>You add the plates, so you choose the weight.</div></li>
+        <li><span class="pin" aria-hidden="true">2</span><div><b>Rack</b>A tall black frame with a bar.</div></li>
+        <li><span class="pin" aria-hidden="true">3</span><div><b>Dumbbells</b>Pairs lined up along the wall.</div></li>
+        <li><span class="pin" aria-hidden="true">4</span><div><b>Mirrors</b>Along the wall, so you can check your form.</div></li>
+        <li><span class="pin" aria-hidden="true">5</span><div><b>Air conditioning</b>A ceiling unit right above the machines.</div></li>
+      </ol>
+    </div>
+    <figure class="pic">
+      <img src="assets/floor-detail.jpg" width="671" height="614" loading="lazy" alt="Gym floor with numbered points: plate-loaded machines, rack, dumbbells, mirrors and a ceiling air conditioner">
+      <span class="pin" aria-hidden="true" style="left:77%;top:80%">1</span><span class="pin" aria-hidden="true" style="left:43%;top:52%">2</span><span class="pin" aria-hidden="true" style="left:8%;top:63%">3</span><span class="pin" aria-hidden="true" style="left:93%;top:53%">4</span><span class="pin" aria-hidden="true" style="left:46%;top:19%">5</span>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="facilities">
+  <div class="wrap">
+    <h2>What you can use</h2>
+    <div class="fac">
+      <div class="pt"><h3>Personal training</h3><p>Train with Rahul or Abid beside you.</p><a href="#trainers">Meet the trainers</a></div>
+      <div><h3>Steam bath</h3><p>There is a steam bath at the gym.</p></div>
+      <div><h3>Parking</h3><p>You can park when you come to train.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="trainers">
+  <div class="wrap">
+    <h2>Your trainers</h2>
+    <div class="team" id="team"></div>
+    <div class="team-end"><p>Both praised by name in a Google review.</p><a class="btn main" data-wa="pt" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20I%20would%20like%20to%20ask%20about%20personal%20training.">Ask about personal training</a></div>
+  </div>
+</section>
+
+<section class="band" id="gallery" hidden>
+  <div class="wrap"><h2>Look around</h2><div class="shots" id="shots"></div></div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap">
+    <h2>How your free visit works</h2>
+    <p class="lede">New to gyms? Start here. You do not need to be fit, and you do not need to know the machines.</p>
+    <ol class="steps">
+      <li><div><h3>Send a message</h3><p>Tell us on WhatsApp that you want to visit. Ask us anything before you come.</p></div></li>
+      <li><div><h3>Come and see</h3><p>Walk around the gym and meet the trainers.</p></div></li>
+      <li><div><h3>Decide after that</h3><p>Go home and think about it if you like.</p></div></li>
+    </ol>
+    <div class="act"><a class="btn main" data-wa="visit" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20I%20would%20like%20to%20book%20a%20free%20visit%20to%20see%20the%20gym.">Book a free visit</a></div>
+  </div>
+</section>
+
+<section class="band alt" id="fees">
+  <div class="wrap">
+    <h2>Membership</h2>
+    <div class="plans" id="plans" hidden></div>
+    <div class="ask" id="ask"><div><h3>Ask for current fees</h3><p>Ask about 1, 3, 6 or 12 months. We will send you the fees on WhatsApp.</p></div><a class="btn main" data-wa="fees" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20please%20send%20me%20the%20current%20membership%20fees.">Ask for fees on WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap">
+    <h2>What people say on Google</h2>
+    <div class="rev">
+      <div class="score"><b data-c="rating">5.0</b><span>out of 5, from <span data-c="reviews">26</span> Google reviews</span></div>
+      <div><p style="margin-bottom:16px">Reviewers mention:</p>
+        <ul class="themes"><li>Clean and well kept</li><li>Good machines</li><li>Friendly trainers</li><li>Comfortable for beginners</li></ul></div>
+    </div>
+    <div class="act"><a class="btn" data-dir href="https://www.google.com/maps/search/?api=1&amp;query=Arena+Ultimate+fitness&amp;query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM">Read reviews on Google</a></div>
+  </div>
+</section>
+
+<section class="band alt" id="questions">
+  <div class="wrap faq">
+    <h2>Questions people ask</h2>
+    <div id="qa">
+      <details open><summary>Is it for men and women?</summary><p>Yes. Arena is a unisex gym.</p></details>
+      <details open><summary>Is there a separate ladies' timing?</summary><p>No. The hours are the same for everyone, 6 AM to midnight. Men and women train at the same time.</p></details>
+      <details><summary>Is it open on Sunday?</summary><p data-sun="faq">Please check with us before you come on a Sunday. <a data-wa="sunday" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20are%20you%20open%20on%20Sunday%2C%20and%20what%20are%20the%20hours%3F">Ask about Sunday on WhatsApp</a></p></details>
+      <details><summary>Is there parking?</summary><p>Yes.</p></details>
+      <details><summary>Can I see the gym before joining?</summary><p>Yes. The visit and tour are free. <a data-wa="visit" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20I%20would%20like%20to%20book%20a%20free%20visit%20to%20see%20the%20gym.">Book a free visit</a></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap book">
+    <div>
+      <h2>Pick a time to visit</h2>
+      <p class="lede">Fill this in and WhatsApp opens with your message ready. You only press send.</p>
+      <img class="crest" src="assets/logo.png" width="618" height="632" loading="lazy" alt="Arena Ultimate Fitness logo: a man and a woman flexing inside a steel ring">
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label class="t" for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div class="f"><label class="t" for="mobile">Mobile number (10 digits)</label><input type="tel" id="mobile" name="mobile" inputmode="tel" autocomplete="tel-national" maxlength="17" aria-describedby="e-mobile"><p class="err" id="e-mobile"></p></div>
+      <fieldset class="f" aria-describedby="e-goal"><legend>Your goal</legend><div class="opts">
+        <label><input type="radio" name="goal" value="Lose weight">Lose weight</label><label><input type="radio" name="goal" value="Build muscle">Build muscle</label><label><input type="radio" name="goal" value="General fitness">General fitness</label><label><input type="radio" name="goal" value="Just starting">Just starting</label></div><p class="err" id="e-goal"></p></fieldset>
+      <fieldset class="f" aria-describedby="e-pt"><legend>Interested in personal training?</legend><div class="opts three">
+        <label><input type="radio" name="pt" value="Yes">Yes</label><label><input type="radio" name="pt" value="No">No</label><label><input type="radio" name="pt" value="Not sure">Not sure</label></div><p class="err" id="e-pt"></p></fieldset>
+      <fieldset class="f" aria-describedby="e-time"><legend>When would you like to visit?</legend><div class="opts">
+        <label><input type="radio" name="time" value="Morning">Morning</label><label><input type="radio" name="time" value="Afternoon">Afternoon</label><label><input type="radio" name="time" value="Evening">Evening</label><label><input type="radio" name="time" value="Late night">Late night</label></div><p class="err" id="e-time"></p></fieldset>
+      <button class="btn main" type="submit">Open WhatsApp with my message</button>
+      <p class="note">This website does not save your details. They go only into your WhatsApp message.</p>
+      <p id="sent" role="status" hidden>Your message is ready in WhatsApp. Press send there to finish. <a id="again" target="_blank" rel="noopener">Open WhatsApp again</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="band alt" id="location">
+  <div class="wrap">
+    <h2>Find us in Umda Bazar</h2>
+    <div class="place">
+      <div class="map"><p>Map not loading? <a data-dir href="https://www.google.com/maps/search/?api=1&amp;query=Arena+Ultimate+fitness&amp;query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM">Open it in Google Maps</a></p><iframe title="Map showing Arena Ultimate Fitness in Doodh Bowli, Hyderabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=17.3573947,78.4640166&amp;z=17&amp;output=embed"></iframe></div>
+      <div class="info">
+        <dl><dt>Address</dt><dd>Umda Bazar, Doodh Bowli, Bahadurpura, Hyderabad, Telangana 500064</dd>
+        <dt>Hours</dt><dd>6 AM to midnight, <span data-sun="days">Monday to Saturday</span></dd><dd data-sun="line"><a data-wa="sunday" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20are%20you%20open%20on%20Sunday%2C%20and%20what%20are%20the%20hours%3F">Ask about Sunday on WhatsApp</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+916300779839">+91 63007 79839</a></dd></dl>
+        <div class="act"><a class="btn main" href="tel:+916300779839">Call the gym</a><a class="btn" data-dir href="https://www.google.com/maps/search/?api=1&amp;query=Arena+Ultimate+fitness&amp;query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM">Get directions</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-small.png" width="176" height="180" loading="lazy" alt="Arena Ultimate Fitness logo">
+    <p><a href="tel:+916300779839">+91 63007 79839</a></p>
+    <p>Umda Bazar, Doodh Bowli, Bahadurpura, Hyderabad, Telangana 500064</p>
+    <p>6 AM to midnight, <span data-sun="days">Monday to Saturday</span></p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contact the gym">
+  <a href="tel:+916300779839"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a>
+  <a class="wa" data-wa="visit" href="https://wa.me/916300779839?text=Hi%20Arena%20Ultimate%20Fitness%2C%20I%20would%20like%20to%20book%20a%20free%20visit%20to%20see%20the%20gym."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.300-4.300A8.5 8.5 0 1 1 8 19.400z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>WhatsApp</a>
+  <a data-dir href="https://www.google.com/maps/search/?api=1&amp;query=Arena+Ultimate+fitness&amp;query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.200 7-11.5a7 7 0 0 0-14 0c0 5.300 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+</nav>
+
+<dialog id="box" aria-label="Photo"><img alt=""><div class="lb"><button class="btn" data-step="-1">Previous</button><button class="btn" data-step="1">Next</button><button class="btn main" data-close>Close</button></div></dialog>
+
+<script>
+/* ============================================================
+   CONFIG: the only part the gym needs to edit.
+   Leave a value as '' if you do not know it. The page hides it.
+   ============================================================ */
+const CONFIG = {
+  // Is the gym open on Sunday?  'open'  = yes, 6 AM to midnight
+  //                             'closed' = closed on Sunday
+  //                             ''       = not confirmed, page asks people to check
+  sunday: '',
+
+  rating: '5.0',     // from the Google listing
+  reviews: '26',     // from the Google listing
+
+  // photo example: 'assets/rahul.jpg'
+  trainers: [
+    { name: 'Rahul', photo: '', experience: '', speciality: '', certificates: '' },
+    { name: 'Abid',  photo: '', experience: '', speciality: '', certificates: '' }
+  ],
+
+  // price example: '₹1,500'. note is optional. Plans with no price stay hidden.
+  plans: [
+    { name: '1 month',   price: '', note: '' },
+    { name: '3 months',  price: '', note: '' },
+    { name: '6 months',  price: '', note: '' },
+    { name: '12 months', price: '', note: '' }
+  ],
+
+  // Shows when there are 3 or more. Example:
+  // { src: 'assets/gallery/steam.jpg', alt: 'Steam bath door and bench' }
+  gallery: [],
+
+  whatsapp: '916300779839',
+  directions: 'https://www.google.com/maps/search/?api=1&query=Arena+Ultimate+fitness&query_place_id=ChIJM41uLdqXyzsRlqio2CX-4aM',
+  messages: {
+    visit:  'Hi Arena Ultimate Fitness, I would like to book a free visit to see the gym.',
+    pt:     'Hi Arena Ultimate Fitness, I would like to ask about personal training.',
+    fees:   'Hi Arena Ultimate Fitness, please send me the current membership fees.',
+    sunday: 'Hi Arena Ultimate Fitness, are you open on Sunday, and what are the hours?'
+  }
+};
+/* ================= end of CONFIG ================= */
+
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  const setText = (key, text) => $$(`[data-sun="${key}"]`).forEach(n => { n.textContent = text; });
+
+  $$('[data-c]').forEach(n => { n.textContent = CONFIG[n.dataset.c]; });
+
+  // Sunday
+  if (CONFIG.sunday === 'open') {
+    setText('days', 'every day');
+    setText('faq', 'Yes, 6 AM to midnight.');
+    $$('[data-sun="line"]').forEach(n => n.remove());
+    const m = $('[data-sun="moment"]'); m.textContent = '';
+    m.append(el('b', '', 'On Sunday evening'), 'Busy all week? Sunday hours are the same, till midnight.');
+    const ld = JSON.parse($('#ld').textContent);
+    ld.openingHoursSpecification[0].dayOfWeek.push('Sunday');
+    $('#ld').textContent = JSON.stringify(ld);
+  } else if (CONFIG.sunday === 'closed') {
+    setText('faq', 'No. The gym is open Monday to Saturday, 6 AM to midnight.');
+    setText('line', 'Closed on Sunday');
+  }
+
+  // Open now, always in Hyderabad time
+  function status(now = new Date()) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
+    const sun = p.weekday === 'Sun', openHour = +p.hour >= 6;
+    if (sun && CONFIG.sunday === 'closed') return ['Closed today', 'Opens Monday at 6 AM', false];
+    if (sun && CONFIG.sunday !== 'open') return ['Sunday today', 'Message us to check hours', false];
+    return openHour ? ['Open now', 'until midnight', true] : ['Closed now', 'Opens today at 6 AM', false];
+  }
+  function showStatus() {
+    const [a, b, on] = status(), li = $('#status'), h = el('b');
+    h.append(el('i', on ? 'dot on' : 'dot'), a);
+    li.replaceChildren(h, b);
+  }
+  showStatus(); setInterval(showStatus, 60000);
+
+  // Trainers
+  CONFIG.trainers.forEach(t => {
+    const card = el('article', t.photo ? 'coach' : 'coach bare'), box = el('div', 'in');
+    if (t.photo) { const i = el('img', 'face'); i.loading = 'lazy'; i.alt = `${t.name}, trainer at Arena`; i.src = t.photo; card.append(i); }
+    box.append(el('h3', '', t.name), el('p', 'role', 'Trainer'));
+    const rows = [['Experience', t.experience], ['Speciality', t.speciality], ['Certificates', t.certificates]].filter(r => r[1]);
+    if (rows.length) { const dl = el('dl'); rows.forEach(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); }); box.append(dl); }
+    card.append(box); $('#team').append(card);
+  });
+
+  // Fees
+  const plans = CONFIG.plans.filter(p => p.price);
+  if (plans.length) {
+    plans.forEach(p => {
+      const c = el('div', 'plan'); c.append(el('h3', '', p.name), el('p', 'p', p.price)); if (p.note) c.append(el('p', '', p.note));
+      $('#plans').append(c);
+    });
+    $('#plans').hidden = false; $('#ask').hidden = true;
+    const act = el('div', 'act'), a = el('a', 'btn main', 'Ask about membership'); a.dataset.wa = 'fees'; act.append(a); $('#plans').after(act);
+  }
+
+  // Gallery
+  if (CONFIG.gallery.length >= 3) {
+    $('#gallery').hidden = false;
+    const box = $('#box'), big = $('img', box); let at = 0;
+    const show = i => { at = (i + CONFIG.gallery.length) % CONFIG.gallery.length; big.src = CONFIG.gallery[at].src; big.alt = CONFIG.gallery[at].alt; };
+    CONFIG.gallery.forEach((g, i) => {
+      const b = el('button'), im = el('img'); b.type = 'button'; b.setAttribute('aria-label', `Enlarge photo: ${g.alt}`);
+      im.loading = 'lazy'; im.alt = g.alt; im.src = g.src; b.append(im);
+      b.onclick = () => { show(i); box.showModal(); }; $('#shots').append(b);
+    });
+    box.addEventListener('click', e => { const s = e.target.dataset.step; if (s) show(at + +s); else if (e.target !== big) box.close(); });
+    box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  }
+
+  // Links
+  $$('[data-wa]').forEach(a => { a.href = wa(CONFIG.messages[a.dataset.wa]); a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-dir]').forEach(a => { a.href = CONFIG.directions; a.target = '_blank'; a.rel = 'noopener'; });
+
+  // Question icons
+  $$('#qa summary').forEach(s => s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="none" stroke-width="2.5" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg>'));
+
+  // Menu
+  const burger = $('.burger'), nav = $('#nav');
+  const menu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.onclick = () => menu(!nav.classList.contains('open'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.top')) menu(false); });
+
+  // Form
+  const form = $('#form');
+  const mobile = v => { let d = v.replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; };
+  const checks = {
+    name: v => v.trim() ? '' : 'Enter your name.',
+    mobile: v => !v.trim() ? 'Enter your mobile number.' : mobile(v).length !== 10 ? 'Enter all 10 digits of your mobile number.' : /^[6-9]/.test(mobile(v)) ? '' : 'Indian mobile numbers start with 6, 7, 8 or 9. Check the first digit.',
+    goal: v => v ? '' : 'Choose your goal.',
+    pt: v => v ? '' : 'Choose yes, no or not sure.',
+    time: v => v ? '' : 'Choose a time to visit.'
+  };
+  const check = k => {
+    const msg = checks[k](form.elements[k].value); $('#e-' + k).textContent = msg;
+    if (k === 'name' || k === 'mobile') form.elements[k].setAttribute('aria-invalid', !!msg);
+    return !msg;
+  };
+  form.addEventListener('input', e => { if ($('#e-' + e.target.name).textContent) check(e.target.name); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = Object.keys(checks).filter(k => !check(k));
+    if (bad.length) { const f = form.elements[bad[0]]; (f.length ? f[0] : f).focus(); $('#sent').hidden = true; return; }
+    const f = form.elements;
+    const url = wa(`Hi Arena Ultimate Fitness, I would like to book a free visit.\n\nName: ${f.name.value.trim()}\nMobile: ${mobile(f.mobile.value)}\nGoal: ${f.goal.value}\nPersonal training: ${f.pt.value}\nPreferred visit time: ${f.time.value}`);
+    $('#again').href = url; $('#sent').hidden = false;
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
+<noscript><style>.burger{display:none}</style></noscript>
+</body>
+</html>

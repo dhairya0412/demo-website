@@ -1,0 +1,1 @@
+Put gym photos here, then list them in CONFIG in index.html. See README.md.
