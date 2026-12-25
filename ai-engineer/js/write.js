@@ -12,7 +12,8 @@ const NEEDED = 2;
 // Code without comments, blank lines and extra spaces.
 const core = (code) => code.split("\n").map((r) => r.replace(/^\s*#.*$/, "").replace(/\s+/g, " ").trim()).filter(Boolean);
 
-export function writeStep({ id, lesson, work, nextButton }) {
+// A unit project uses the same step: `project` is true and there is no quiz before it.
+export function writeStep({ id, lesson, work, nextButton, project = false }) {
   const { task } = lesson;
   const tests = task.tests.map((t) => ({ name: t.name, code: text(t.code) }));
   const result = h("div", { class: "result", role: "status" });
@@ -69,7 +70,7 @@ export function writeStep({ id, lesson, work, nextButton }) {
     const lines = core(code);
     const mark = lines.join("\n");
     if (lines.length < 2) return "This did not count as a try. Write at least 2 lines of code.";
-    if (mark === saved.lastTry) return "This did not count as a new try. Change your code first.";
+    if (mark === saved.lastTry || mark === core(text(task.starter)).join("\n")) return "This did not count as a new try. Change your code first.";
     changeLesson(id, { tries: saved.tries + 1, lastTry: mark });
     markStudied();
     return "";
@@ -80,20 +81,20 @@ export function writeStep({ id, lesson, work, nextButton }) {
     if (!saved.doneOn && saved.quizPassed) {
       for (const q of lesson.questions) if (q.use === "reserve") plan(getState().questions, q.id, id);
     }
-    changeLesson(id, { codePassed: true, doneOn: saved.doneOn || (saved.quizPassed ? today() : "") });
+    changeLesson(id, { codePassed: true, doneOn: saved.doneOn || (saved.quizPassed || project ? today() : "") });
     markStudied();
     showDone();
   }
 
   function showDone() {
     done.replaceChildren(...(peekLesson(id).codePassed
-      ? [h("p", { class: "lead" }, "You passed this task."), h("div", { class: "row" }, nextButton())] : []));
+      ? [h("p", { class: "lead" }, project ? "You passed this project." : "You passed this task."), h("div", { class: "row" }, nextButton())] : []));
   }
 
   function openSolution(open) {
     changeLesson(id, open ? { solutionOpen: true, solutionSeen: true } : { solutionOpen: false });
     if (!open) {
-      editor.set("");
+      editor.set(text(task.starter));
       result.replaceChildren();
     }
     showSolution();
@@ -109,7 +110,7 @@ export function writeStep({ id, lesson, work, nextButton }) {
       solution.replaceChildren(h("details", {}, h("summary", {}, "Compare with our solution"), solutionCode));
     } else if (solutionOpen) {
       solution.replaceChildren(h("h3", {}, "Solution"),
-        p("Read each line. Then close it and write the code yourself. The editor will be empty. The lesson counts only when your own code passes."),
+        p(`Read each line. Then close it and write the code yourself. ${project ? "Your code will be cleared" : "The editor will be empty"}. The ${project ? "project" : "lesson"} counts only when your own code passes.`),
         solutionCode, button("Close it and write my own", () => openSolution(false)));
     } else if (tries >= NEEDED) {
       solution.replaceChildren(button("Show the solution", () => openSolution(true), "quiet"),
@@ -125,7 +126,7 @@ export function writeStep({ id, lesson, work, nextButton }) {
   showDone();
 
   return h("div", {},
-    h("h2", {}, "Write it"),
+    !project && h("h2", {}, "Write it"),
     ...task.prompt.map((row) => p(row, "task-line")),
     workArea, done, solution);
 }

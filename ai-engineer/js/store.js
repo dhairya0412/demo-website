@@ -6,13 +6,14 @@ const VERSION = 1;
 
 const emptyState = () => ({
   app: KEY, version: VERSION, theme: "", days: [], lastExport: "", lessons: {}, questions: {},
+  tests: [], active: null, skills: {}, portfolio: {}, interview: {}, jobs: [],
 });
 
 const emptyLesson = () => ({
   step: 0, maxStep: 0, prediction: "", predictionRight: null,
   quiz: null, quizBest: 0, quizPassed: false,
   draft: "", tries: 0, lastTry: "", solutionSeen: false, solutionOpen: false,
-  codePassed: false, doneOn: "",
+  codePassed: false, doneOn: "", skipped: "",
 });
 
 const isObject = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
@@ -48,7 +49,52 @@ function clean(raw) {
       last: [0, 0.5, 1].includes(q.last) ? q.last : null,
     };
   }
+  cleanTestsAndCareer(raw, state);
   return state;
+}
+
+// Only normal web links are kept. This also blocks "javascript:" links in a backup file.
+export function safeLink(text) {
+  try {
+    const url = new URL(String(text).trim());
+    return ["http:", "https:"].includes(url.protocol) && url.hostname.includes(".") ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+export const JOB_STATUS = ["To apply", "Applied", "Interview", "Offer", "Rejected"];
+export const PROOFS = ["readme", "live", "video", "results"];
+
+function cleanTestsAndCareer(raw, state) {
+  const short = (value, size = 300) => (typeof value === "string" ? value.slice(0, size) : "");
+  const pairs = (value) => (isObject(value) ? Object.entries(value).filter(([id, item]) => ID.test(id) && isObject(item)) : []);
+  const list = (value) => (Array.isArray(value) ? value.filter(isObject) : []);
+
+  state.tests = list(raw.tests)
+    .filter((t) => ID.test(t.id) && DAY.test(t.date) && Number.isFinite(t.score) && Number.isFinite(t.total))
+    .map((t) => ({ id: t.id, date: t.date, score: t.score, total: t.total, passed: typeof t.passed === "boolean" ? t.passed : null, note: short(t.note) }));
+
+  const a = raw.active;
+  if (isObject(a) && ID.test(a.id) && [a.order, a.given, a.marks].every(Array.isArray)
+    && a.order.every((x) => typeof x === "string" && ID.test(x)) && a.given.every((x) => typeof x === "string") && a.marks.every((x) => x === 0 || x === 1)
+    && a.given.length === a.marks.length && a.marks.length <= a.order.length) {
+    state.active = { id: a.id, order: a.order, given: a.given, marks: a.marks, finished: a.finished === true };
+  }
+  for (const [id, s] of pairs(raw.skills)) {
+    const link = safeLink(s.link);
+    if (link && [2, 3].includes(s.level)) state.skills[id] = { level: s.level, link };
+  }
+  for (const [id, links] of pairs(raw.portfolio)) {
+    state.portfolio[id] = Object.fromEntries(PROOFS.map((key) => [key, safeLink(links[key])]));
+  }
+  for (const [id, i] of pairs(raw.interview)) {
+    if (["strong", "weak"].includes(i.rating) && DAY.test(i.on)) state.interview[id] = { answer: short(i.answer, 5000), rating: i.rating, on: i.on };
+  }
+  state.jobs = list(raw.jobs).filter((j) => ID.test(j.id)).map((j) => ({
+    id: j.id, company: short(j.company), role: short(j.role), link: safeLink(j.link), referral: j.referral === true,
+    status: JOB_STATUS.includes(j.status) ? j.status : JOB_STATUS[0], followUp: DAY.test(j.followUp) ? j.followUp : "",
+  }));
 }
 
 function cleanQuiz(quiz) {

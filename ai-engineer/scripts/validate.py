@@ -1,4 +1,4 @@
-"""Checks every lesson. Run it from the ai-engineer folder:
+"""Checks every lesson, project and career file. Run it from the ai-engineer folder:
 
     python scripts/validate.py
 
@@ -119,6 +119,49 @@ def check_question(q, where):
             bad(where, "the code with the bug gives the right output")
 
 
+def check_career(titles):
+    data = json.loads((ROOT / "content/career.json").read_text(encoding="utf-8"))
+    skills = [s for study in data["studies"] for s in study["skills"]]
+    for skill in skills:
+        if not isinstance(skill["demand"], int) or not 1 <= skill["demand"] <= 100:
+            bad("career.json", f"{skill['id']} needs a demand from 1 to 100")
+    everything = skills + data["other"]
+    ids = [s["id"] for s in everything]
+    if len(set(ids)) != len(ids):
+        bad("career.json", "a skill id is used twice")
+    words = [w for s in everything for w in s["words"]] + [w.lower() for w in data["not_covered"]]
+    for word in {w for w in words if words.count(w) > 1}:
+        bad("career.json", f"the word '{word}' is listed twice")
+    for skill in everything:
+        need(f"Skill {skill['id']}", skill, ["name", "lessons", "words"])
+        for lesson in skill["lessons"]:
+            if lesson not in titles:
+                bad(f"Skill {skill['id']}", f"lesson {lesson} does not exist")
+    for project in data["portfolio"]:
+        need(f"Portfolio {project.get('id')}", project, ["id", "title", "build", "skills"])
+        for skill in project["skills"]:
+            if skill not in ids:
+                bad(f"Portfolio {project['id']}", f"skill {skill} does not exist")
+    for row in data["salary"]:
+        for item in row["ranges"]:
+            if item["source"] not in data["salary_sources"]:
+                bad("career.json", f"source {item['source']} has no link")
+
+
+def check_interview(titles, seen):
+    data = json.loads((ROOT / "content/interview.json").read_text(encoding="utf-8"))
+    counts["interview questions"] = len(data["questions"])
+    if len(data["questions"]) != 60:
+        bad("interview.json", "needs 60 questions")
+    for q in data["questions"]:
+        need(f"Interview {q.get('id')}", q, ["id", "topic", "question", "answer", "lesson"])
+        if q["id"] in seen:
+            bad("interview.json", f"id {q['id']} is used twice")
+        seen.add(q["id"])
+        if q["lesson"] not in titles:
+            bad(f"Interview {q['id']}", f"lesson {q['lesson']} does not exist")
+
+
 def check_task(task, where):
     if not need(where, task, TASK_FIELDS, may_be_empty=("starter",)):
         return
@@ -147,6 +190,8 @@ def check_lesson(lesson, seen):
     if not need(where, lesson, LESSON_FIELDS):
         return
     counts["lessons"] += 1
+    if lesson["task"].get("starter"):
+        bad(where, "the lesson task must start with an empty editor")
     if "\n" in lesson["why"] or len(lesson["why"].split()) > 35:
         bad(where, "'why' must be one short line")
     concept = lesson["concept"]
@@ -191,6 +236,12 @@ def main():
             bad(unit["file"], "lesson ids or titles do not match curriculum.json")
         for lesson in data["lessons"]:
             check_lesson(lesson, seen)
+        if need(unit["file"], data, ["project"]):
+            need(f"Unit {unit['id']} project", data["project"], ["title"])
+            check_task(data["project"], f"Unit {unit['id']} project")
+    titles = {x["id"] for unit in curriculum["units"] for x in unit["lessons"]}
+    check_career(titles)
+    check_interview(titles, seen)
     for name, number in counts.items():
         print(f"{name}: {number}")
     if problems:

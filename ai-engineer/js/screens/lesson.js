@@ -7,7 +7,7 @@ import { quizStep } from "../quiz.js";
 import { writeStep } from "../write.js";
 import { warmUp } from "../runner.js";
 import { changeLesson, markStudied, peekLesson } from "../store.js";
-import { isOpen, nextLesson } from "../progress.js";
+import { isOpen, nextAction } from "../progress.js";
 
 const STEPS = ["Why", "Concept", "Example", "Predict", "Quiz", "Write it", "Ask Claude"];
 
@@ -109,13 +109,13 @@ export async function lesson(id) {
 
     () => {
       const saved = peekLesson(id);
-      const next = nextLesson(units);
+      const next = nextAction(units);
       work.code = saved.draft;
       return [h("h2", {}, "Lesson done"),
         p(`Quiz: ${saved.quizBest} out of 5. Coding task: passed${saved.solutionSeen ? ", after you read the solution" : ""}.`),
         p("The questions from this lesson come back for review from tomorrow."),
         h("div", { class: "row" },
-          next ? link(`#/lesson/${next.id}`, `Next lesson: ${next.title}`, "button") : link("#/learn", "Back to Learn", "button")),
+          link(next.href, next.lesson ? `Next lesson: ${next.lesson.title}` : next.label, "button")),
         h("h3", {}, "Still not sure about something?"),
         askPanel({ lesson: data, stepName: STEPS[6], work })];
     },

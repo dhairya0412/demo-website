@@ -1,23 +1,20 @@
 // Start-up and page links. Each address like #/learn opens one screen.
-import { h, link, notice, p } from "./dom.js";
+import { h, notice, p } from "./dom.js";
 import { getState, loadProblem, save } from "./store.js";
 import { today } from "./screens/today.js";
 import { learn } from "./screens/learn.js";
 import { lesson } from "./screens/lesson.js";
+import { review } from "./screens/review.js";
+import { tests } from "./screens/tests.js";
+import { career } from "./screens/career.js";
 import { backup } from "./screens/backup.js";
-
-const later = (title, what) => async () => [
-  h("h1", {}, title),
-  p(`This screen is not built yet. It comes in Phase 2. ${what}`),
-  link("#/today", "Go to Today", "button"),
-];
 
 const PAGES = {
   today: { title: "Today", show: today },
   learn: { title: "Learn", show: learn },
-  review: { title: "Review", show: later("Review", "Your answers and review dates are already being saved, so nothing is lost.") },
-  tests: { title: "Tests", show: later("Tests", "It will hold unit tests, the placement test, the final assessment and badges.") },
-  career: { title: "Career", show: later("Career", "It will show how close you are to an AI engineer job.") },
+  review: { title: "Review", show: review },
+  tests: { title: "Tests", show: tests },
+  career: { title: "Career", show: career },
   backup: { title: "Backup", show: backup, hidden: true },
   lesson: { title: "Lesson", show: lesson, hidden: true, parent: "learn" },
 };
@@ -31,18 +28,18 @@ for (const [name, page] of Object.entries(PAGES)) {
 }
 
 async function open({ focus = true } = {}) {
-  const [, name = "today", id] = location.hash.split("/");
+  const [, name = "today", ...rest] = location.hash.split("/");
   const key = Object.hasOwn(PAGES, name) ? name : "today";
   const page = PAGES[key];
   const mine = ++visit;
   let content;
   try {
-    content = await page.show(id);
+    content = await page.show(...rest);
   } catch (error) {
     content = [h("h1", {}, "This page did not load"), p(error.message), h("button", { type: "button", onclick: () => open() }, "Try again")];
   }
   if (mine !== visit) return; // a newer page was opened
-  main.replaceChildren(...[content].flat());
+  main.replaceChildren(...[content].flat(3).filter(Boolean));
   const heading = main.querySelector("h1");
   document.title = `${heading?.textContent ?? page.title} | AI Engineer Dashboard`;
   for (const a of document.querySelectorAll("[data-page]")) {

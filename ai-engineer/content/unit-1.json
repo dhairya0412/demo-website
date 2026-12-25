@@ -3689,5 +3689,217 @@
         ]
       }
     }
-  ]
+  ],
+  "project": {
+    "title": "Salon message report",
+    "prompt": [
+      "A salon bot saved a log of messages. Some are repeated and some have no text. Clean the log and print a report. The log is already in the editor. Write the rest below it.",
+      "1. Loop over `log`. Get the text of each message, without outside spaces and in small letters. The key `\"text\"` may be missing.",
+      "2. Skip a message if its `\"id\"` was handled before, or if it has no text. Count these in `skipped`.",
+      "3. Give every other message a route. Check in this order: `\"refund\"` goes to `human`. `\"price\"` or `\"cost\"` goes to `pricing`. `\"book\"` goes to `booking`. All others go to `general`.",
+      "4. Make `routes`, a dictionary with the number of messages for each route. Only add routes that were used.",
+      "5. Make `handled`. It is the number of messages you did not skip.",
+      "6. Print `Handled: 3`, then `Skipped: 2`.",
+      "7. Print each route and its number in A to Z order, like `booking: 1`.",
+      "8. Last, print the names of the users you handled. Each name once, in A to Z order: `Users: Asha, Ravi`"
+    ],
+    "starter": [
+      "log = [",
+      "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+      "    {\"id\": \"m2\", \"user\": \"Ravi\", \"text\": \"I want a REFUND\"},",
+      "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+      "    {\"id\": \"m3\", \"user\": \"Asha\", \"text\": \"Book a slot for 5\"},",
+      "    {\"id\": \"m4\", \"user\": \"Meera\"},",
+      "]"
+    ],
+    "solution": [
+      "log = [",
+      "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+      "    {\"id\": \"m2\", \"user\": \"Ravi\", \"text\": \"I want a REFUND\"},",
+      "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+      "    {\"id\": \"m3\", \"user\": \"Asha\", \"text\": \"Book a slot for 5\"},",
+      "    {\"id\": \"m4\", \"user\": \"Meera\"},",
+      "]",
+      "",
+      "seen = set()",
+      "routes = {}",
+      "users = set()",
+      "skipped = 0",
+      "for message in log:",
+      "    text = message.get(\"text\", \"\").strip().lower()",
+      "    if message[\"id\"] in seen or not text:",
+      "        skipped += 1",
+      "        continue",
+      "    seen.add(message[\"id\"])",
+      "    if \"refund\" in text:",
+      "        route = \"human\"",
+      "    elif \"price\" in text or \"cost\" in text:",
+      "        route = \"pricing\"",
+      "    elif \"book\" in text:",
+      "        route = \"booking\"",
+      "    else:",
+      "        route = \"general\"",
+      "    routes[route] = routes.get(route, 0) + 1",
+      "    users.add(message[\"user\"])",
+      "handled = len(seen)",
+      "print(f\"Handled: {handled}\")",
+      "print(f\"Skipped: {skipped}\")",
+      "for route in sorted(routes):",
+      "    print(f\"{route}: {routes[route]}\")",
+      "print(\"Users: \" + \", \".join(sorted(users)))"
+    ],
+    "wrong_solutions": [
+      [
+        "log = [",
+        "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+        "    {\"id\": \"m2\", \"user\": \"Ravi\", \"text\": \"I want a REFUND\"},",
+        "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+        "    {\"id\": \"m3\", \"user\": \"Asha\", \"text\": \"Book a slot for 5\"},",
+        "    {\"id\": \"m4\", \"user\": \"Meera\"},",
+        "]",
+        "",
+        "seen = set()",
+        "routes = {}",
+        "users = set()",
+        "skipped = 0",
+        "for message in log:",
+        "    text = message.get(\"text\", \"none\").strip().lower()",
+        "    if message[\"id\"] in seen:",
+        "        skipped += 1",
+        "        continue",
+        "    seen.add(message[\"id\"])",
+        "    if \"refund\" in text:",
+        "        route = \"human\"",
+        "    elif \"price\" in text or \"cost\" in text:",
+        "        route = \"pricing\"",
+        "    elif \"book\" in text:",
+        "        route = \"booking\"",
+        "    else:",
+        "        route = \"general\"",
+        "    routes[route] = routes.get(route, 0) + 1",
+        "    users.add(message[\"user\"])",
+        "handled = len(seen)",
+        "print(f\"Handled: {handled}\")",
+        "print(f\"Skipped: {skipped}\")",
+        "for route in sorted(routes):",
+        "    print(f\"{route}: {routes[route]}\")",
+        "print(\"Users: \" + \", \".join(sorted(users)))"
+      ],
+      [
+        "log = [",
+        "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+        "    {\"id\": \"m2\", \"user\": \"Ravi\", \"text\": \"I want a REFUND\"},",
+        "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+        "    {\"id\": \"m3\", \"user\": \"Asha\", \"text\": \"Book a slot for 5\"},",
+        "    {\"id\": \"m4\", \"user\": \"Meera\"},",
+        "]",
+        "",
+        "seen = set()",
+        "routes = {}",
+        "users = set()",
+        "skipped = 0",
+        "for message in log:",
+        "    text = message.get(\"text\", \"\").strip().lower()",
+        "    if message[\"id\"] in seen or not text:",
+        "        skipped += 1",
+        "        continue",
+        "    seen.add(message[\"id\"])",
+        "    if \"refund\" in text:",
+        "        route = \"human\"",
+        "    elif \"price\" in text:",
+        "        route = \"pricing\"",
+        "    elif \"book\" in text:",
+        "        route = \"booking\"",
+        "    else:",
+        "        route = \"general\"",
+        "    routes[route] = routes.get(route, 0) + 1",
+        "    users.add(message[\"user\"])",
+        "handled = len(seen)",
+        "print(f\"Handled: {handled}\")",
+        "print(f\"Skipped: {skipped}\")",
+        "for route in sorted(routes):",
+        "    print(f\"{route}: {routes[route]}\")",
+        "print(\"Users: \" + \", \".join(sorted(users)))"
+      ],
+      [
+        "log = [",
+        "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+        "    {\"id\": \"m2\", \"user\": \"Ravi\", \"text\": \"I want a REFUND\"},",
+        "    {\"id\": \"m1\", \"user\": \"Asha\", \"text\": \"  Price for hair spa? \"},",
+        "    {\"id\": \"m3\", \"user\": \"Asha\", \"text\": \"Book a slot for 5\"},",
+        "    {\"id\": \"m4\", \"user\": \"Meera\"},",
+        "]",
+        "",
+        "seen = set()",
+        "routes = {}",
+        "users = set()",
+        "skipped = 0",
+        "for message in log:",
+        "    text = message.get(\"text\", \"\").strip().lower()",
+        "    if message[\"id\"] in seen or not text:",
+        "        skipped += 1",
+        "        continue",
+        "    seen.add(message[\"id\"])",
+        "    if \"refund\" in text:",
+        "        route = \"human\"",
+        "    elif \"price\" in text or \"cost\" in text:",
+        "        route = \"pricing\"",
+        "    elif \"book\" in text:",
+        "        route = \"booking\"",
+        "    else:",
+        "        route = \"general\"",
+        "    routes[route] = routes.get(route, 0) + 1",
+        "    users.add(message[\"user\"])",
+        "handled = len(seen)",
+        "print(f\"Handled: {handled}\")",
+        "print(f\"Skipped: {skipped}\")",
+        "for route in routes:",
+        "    print(f\"{route}: {routes[route]}\")",
+        "print(\"Users: \" + \", \".join(sorted(users)))"
+      ]
+    ],
+    "tests": [
+      {
+        "name": "handled and skipped are right",
+        "code": [
+          "check(var(\"handled\") == 3, f\"handled should be 3. Yours is {var('handled')!r}. m1 comes twice, and m4 has no text.\")",
+          "check(var(\"skipped\") == 2, f\"skipped should be 2. Yours is {var('skipped')!r}.\")"
+        ]
+      },
+      {
+        "name": "routes has the right counts",
+        "code": [
+          "wanted = {\"pricing\": 1, \"human\": 1, \"booking\": 1}",
+          "check(var(\"routes\") == wanted, f\"routes should be {wanted}. Yours is {var('routes')!r}.\")"
+        ]
+      },
+      {
+        "name": "The report is exactly right",
+        "code": [
+          "wanted = [\"Handled: 3\", \"Skipped: 2\", \"booking: 1\", \"human: 1\", \"pricing: 1\", \"Users: Asha, Ravi\"]",
+          "check(lines == wanted, f\"Expected these lines: {wanted}. Your code printed: {lines}.\")"
+        ]
+      },
+      {
+        "name": "It works for another log",
+        "code": [
+          "again = run_with(log=[",
+          "    {\"id\": \"a\", \"user\": \"Zoya\", \"text\": \"How much does it COST?\"},",
+          "    {\"id\": \"b\", \"user\": \"Dev\", \"text\": \"Refund the price\"},",
+          "    {\"id\": \"c\", \"user\": \"Zoya\", \"text\": \"hello\"},",
+          "    {\"id\": \"d\", \"user\": \"Arun\", \"text\": \"cost of a facial\"},",
+          "])",
+          "wanted = [\"Handled: 4\", \"Skipped: 0\", \"general: 1\", \"human: 1\", \"pricing: 2\", \"Users: Arun, Dev, Zoya\"]",
+          "check(again.lines == wanted, f\"With another log, expected: {wanted}. Your code printed: {again.lines}.\")"
+        ]
+      },
+      {
+        "name": "Text with only spaces is skipped",
+        "code": [
+          "again = run_with(log=[{\"id\": \"a\", \"user\": \"Dev\", \"text\": \"   \"}, {\"id\": \"b\", \"user\": \"Dev\", \"text\": \"book me\"}, {\"id\": \"b\", \"user\": \"Dev\", \"text\": \"book me\"}])",
+          "check(again.lines[:2] == [\"Handled: 1\", \"Skipped: 2\"], f\"One message has only spaces and one is repeated. Expected Handled: 1 and Skipped: 2. Your code printed: {again.lines[:2]}.\")"
+        ]
+      }
+    ]
+  }
 }

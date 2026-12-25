@@ -1,0 +1,560 @@
+{
+  "studies": [
+    {
+      "id": "postings",
+      "name": "InterviewStack.io, May 2026, 3,449 AI engineer postings",
+      "url": "https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l",
+      "skills": [
+        {
+          "id": "python",
+          "name": "Python",
+          "demand": 71,
+          "lessons": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8",
+            "1.9",
+            "1.10",
+            "1.11",
+            "1.12",
+            "1.13",
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7",
+            "2.8",
+            "2.9",
+            "2.10",
+            "2.11",
+            "2.12",
+            "2.13",
+            "2.14",
+            "2.15",
+            "2.16",
+            "2.17",
+            "2.18"
+          ],
+          "words": [
+            "python"
+          ]
+        },
+        {
+          "id": "llms",
+          "name": "LLMs",
+          "demand": 66,
+          "lessons": [
+            "4.2",
+            "4.3",
+            "4.4",
+            "4.5",
+            "4.6"
+          ],
+          "words": [
+            "llm",
+            "llms",
+            "large language model",
+            "large language models",
+            "generative ai",
+            "genai",
+            "gen ai",
+            "gpt",
+            "openai",
+            "claude",
+            "gemini",
+            "llama"
+          ]
+        },
+        {
+          "id": "rag",
+          "name": "RAG",
+          "demand": 40,
+          "lessons": [
+            "7.1",
+            "7.2",
+            "7.3",
+            "7.5"
+          ],
+          "words": [
+            "rag",
+            "retrieval augmented generation",
+            "retrieval-augmented generation",
+            "embeddings",
+            "semantic search"
+          ]
+        },
+        {
+          "id": "ml",
+          "name": "Machine learning",
+          "demand": 38,
+          "lessons": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4",
+            "6.5",
+            "6.6"
+          ],
+          "words": [
+            "machine learning",
+            "ml",
+            "ml models",
+            "deep learning"
+          ]
+        },
+        {
+          "id": "aws",
+          "name": "AWS",
+          "demand": 37,
+          "lessons": [
+            "8.7"
+          ],
+          "words": [
+            "aws",
+            "amazon web services",
+            "sagemaker",
+            "bedrock",
+            "ec2",
+            "aws lambda"
+          ]
+        },
+        {
+          "id": "apis",
+          "name": "APIs",
+          "demand": 33,
+          "lessons": [
+            "4.1",
+            "8.1"
+          ],
+          "words": [
+            "api",
+            "apis",
+            "rest",
+            "restful",
+            "webhook",
+            "webhooks"
+          ]
+        },
+        {
+          "id": "azure",
+          "name": "Azure",
+          "demand": 33,
+          "lessons": [
+            "8.7"
+          ],
+          "words": [
+            "azure",
+            "azure openai"
+          ]
+        },
+        {
+          "id": "monitoring",
+          "name": "Monitoring",
+          "demand": 31,
+          "lessons": [
+            "8.3"
+          ],
+          "words": [
+            "monitoring",
+            "observability",
+            "logging",
+            "langsmith",
+            "langfuse"
+          ]
+        },
+        {
+          "id": "langchain",
+          "name": "LangChain",
+          "demand": 25,
+          "lessons": [
+            "5.6"
+          ],
+          "words": [
+            "langchain",
+            "langgraph"
+          ]
+        },
+        {
+          "id": "cicd",
+          "name": "CI/CD",
+          "demand": 24,
+          "lessons": [
+            "8.4",
+            "8.5"
+          ],
+          "words": [
+            "ci/cd",
+            "cicd",
+            "continuous integration",
+            "continuous delivery",
+            "github actions",
+            "jenkins"
+          ]
+        },
+        {
+          "id": "pytorch",
+          "name": "PyTorch",
+          "demand": 23,
+          "lessons": [
+            "6.7"
+          ],
+          "words": [
+            "pytorch",
+            "torch"
+          ]
+        },
+        {
+          "id": "sql",
+          "name": "SQL",
+          "demand": 19,
+          "lessons": [
+            "3.6"
+          ],
+          "words": [
+            "sql",
+            "sqlite",
+            "mysql",
+            "postgres",
+            "postgresql"
+          ]
+        },
+        {
+          "id": "vectordb",
+          "name": "Vector databases",
+          "demand": 18,
+          "lessons": [
+            "7.4"
+          ],
+          "words": [
+            "vector database",
+            "vector databases",
+            "vector db",
+            "vector store",
+            "vector stores",
+            "pinecone",
+            "chroma",
+            "chromadb",
+            "weaviate",
+            "qdrant",
+            "milvus",
+            "faiss",
+            "pgvector"
+          ]
+        },
+        {
+          "id": "docker",
+          "name": "Docker",
+          "demand": 18,
+          "lessons": [
+            "8.6"
+          ],
+          "words": [
+            "docker",
+            "containers",
+            "containerization",
+            "containerisation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "study390",
+      "name": "A separate study of 390 postings, reported by KDnuggets, 2026",
+      "url": "https://www.kdnuggets.com/the-ai-skills-that-actually-show-up-in-job-postings-right-now",
+      "skills": [
+        {
+          "id": "evaluation",
+          "name": "Evaluation",
+          "demand": 56,
+          "lessons": [
+            "6.5",
+            "7.6"
+          ],
+          "words": [
+            "evaluation",
+            "evaluations",
+            "evals",
+            "model evaluation",
+            "llm evaluation",
+            "benchmarking"
+          ]
+        },
+        {
+          "id": "agents",
+          "name": "Agents",
+          "demand": 50,
+          "lessons": [
+            "5.1",
+            "5.2",
+            "5.3",
+            "5.4",
+            "5.5"
+          ],
+          "words": [
+            "agent",
+            "agents",
+            "ai agents",
+            "agentic",
+            "multi-agent",
+            "tool calling",
+            "function calling"
+          ]
+        }
+      ]
+    }
+  ],
+  "other": [
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "demand": null,
+      "lessons": [
+        "8.1"
+      ],
+      "words": [
+        "fastapi"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "demand": null,
+      "lessons": [
+        "8.5"
+      ],
+      "words": [
+        "git",
+        "github",
+        "gitlab"
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "NumPy and pandas",
+      "demand": null,
+      "lessons": [
+        "6.1",
+        "6.2"
+      ],
+      "words": [
+        "pandas",
+        "numpy"
+      ]
+    },
+    {
+      "id": "sklearn",
+      "name": "scikit-learn",
+      "demand": null,
+      "lessons": [
+        "6.3",
+        "6.4"
+      ],
+      "words": [
+        "scikit-learn",
+        "scikit learn",
+        "sklearn"
+      ]
+    },
+    {
+      "id": "pydantic",
+      "name": "Pydantic",
+      "demand": null,
+      "lessons": [
+        "4.5"
+      ],
+      "words": [
+        "pydantic",
+        "structured output",
+        "structured outputs"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "pytest",
+      "demand": null,
+      "lessons": [
+        "8.4"
+      ],
+      "words": [
+        "pytest",
+        "unit testing",
+        "unit tests"
+      ]
+    },
+    {
+      "id": "async",
+      "name": "Async Python",
+      "demand": null,
+      "lessons": [
+        "8.2"
+      ],
+      "words": [
+        "asyncio",
+        "async"
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "n8n and Make.com",
+      "demand": null,
+      "lessons": [
+        "8.8"
+      ],
+      "words": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation"
+      ]
+    },
+    {
+      "id": "prompting",
+      "name": "Prompt engineering",
+      "demand": null,
+      "lessons": [
+        "4.3",
+        "4.4"
+      ],
+      "words": [
+        "prompt engineering",
+        "prompt design",
+        "prompting",
+        "prompts"
+      ]
+    }
+  ],
+  "not_covered": [
+    "Kubernetes",
+    "GCP",
+    "Google Cloud",
+    "Vertex AI",
+    "TensorFlow",
+    "Java",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "C++",
+    "Scala",
+    "Rust",
+    "Spark",
+    "Kafka",
+    "Airflow",
+    "Databricks",
+    "Snowflake",
+    "MLflow",
+    "MLOps",
+    "Terraform",
+    "fine-tuning",
+    "reinforcement learning",
+    "computer vision",
+    "MongoDB",
+    "Redis",
+    "Tableau",
+    "Power BI",
+    "LlamaIndex",
+    "Hugging Face",
+    "MCP"
+  ],
+  "salary": [
+    {
+      "who": "Fresher, IT services",
+      "ranges": [
+        {
+          "lpa": "4-8 LPA",
+          "source": "Instahyre"
+        }
+      ]
+    },
+    {
+      "who": "Fresher with strong GenAI projects, product company",
+      "ranges": [
+        {
+          "lpa": "8-12 LPA",
+          "source": "GUVI"
+        },
+        {
+          "lpa": "12-22 LPA",
+          "source": "Instahyre"
+        }
+      ]
+    },
+    {
+      "who": "About 3 years, product company",
+      "ranges": [
+        {
+          "lpa": "22-35 LPA",
+          "source": "Instahyre"
+        }
+      ]
+    }
+  ],
+  "salary_sources": {
+    "Instahyre": "https://resources.instahyre.com/blog/ai-engineer-salary-in-india/",
+    "GUVI": "https://www.guvi.in/blog/ai-engineer-salary-in-india/"
+  },
+  "portfolio": [
+    {
+      "id": "salon",
+      "title": "Salon booking agent",
+      "build": [
+        "FastAPI, tool calling and SQLite.",
+        "50 test messages with a pass rate."
+      ],
+      "skills": [
+        "agents",
+        "apis",
+        "sql",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "RAG assistant over real documents",
+      "build": [
+        "Answers only from the documents, and shows its sources.",
+        "At least 30 evaluation questions."
+      ],
+      "skills": [
+        "rag",
+        "vectordb",
+        "evaluation",
+        "llms"
+      ]
+    },
+    {
+      "id": "leads",
+      "title": "Lead scoring model",
+      "build": [
+        "A scikit-learn model.",
+        "A comparison with an LLM that does the same job."
+      ],
+      "skills": [
+        "ml",
+        "python",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "One of these projects on a cloud",
+      "build": [
+        "Runs in Docker on a cloud.",
+        "Has logs and the cost of each request."
+      ],
+      "skills": [
+        "docker",
+        "aws",
+        "azure",
+        "monitoring"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "questions": [
+    {
+      "id": "int-01",
+      "topic": "Python",
+      "question": "What is the difference between a list and a tuple? When do you use each?",
+      "answer": "A list can change. A tuple cannot. I use a list for items that grow or change, like chat history. I use a tuple for a fixed group of values, like a label and its score. A tuple can also be a dictionary key if all its items cannot change. A list cannot.",
+      "lesson": "1.8"
+    },
+    {
+      "id": "int-02",
+      "topic": "Python",
+      "question": "What is the difference between `==` and `is`?",
+      "answer": "`==` compares values. `is` checks if two names point to the same object. Two lists with the same items are equal, but they are not the same object. I use `is` mainly for `None`, as in `x is None`.",
+      "lesson": "1.12"
+    },
+    {
+      "id": "int-03",
+      "topic": "Python",
+      "question": "What is a mutable default argument, and why is it a problem?",
+      "answer": "A default value is made once, when Python reads the function. If the default is a list, every call shares that one list. Items from one call then appear in the next. The fix is to use `None` as the default and make a new list inside the function.",
+      "lesson": "2.2"
+    },
+    {
+      "id": "int-04",
+      "topic": "Python",
+      "question": "What is the difference between a shallow copy and a deep copy?",
+      "answer": "A shallow copy makes a new outer object, but the inner objects are shared. A deep copy also copies the inner objects. If a config has a list inside, a shallow copy still shares that list. Then I need `copy.deepcopy()`.",
+      "lesson": "1.12"
+    },
+    {
+      "id": "int-05",
+      "topic": "Python",
+      "question": "What is a generator, and when would you use one?",
+      "answer": "A generator gives values one at a time with `yield`. It does not build the full list in memory. I use it to read a huge file, or to stream tokens from an LLM. You can go through a generator only once.",
+      "lesson": "2.15"
+    },
+    {
+      "id": "int-06",
+      "topic": "Python",
+      "question": "What does a decorator do? Give an example.",
+      "answer": "A decorator takes a function and returns a new function with extra behaviour. The code of the first function does not change. Examples are retry, logging and timing. FastAPI also uses decorators, like `@app.post(\"/chat\")`, to connect a function to a URL.",
+      "lesson": "2.16"
+    },
+    {
+      "id": "int-07",
+      "topic": "Python",
+      "question": "What is the GIL, and how does it affect threads?",
+      "answer": "The GIL is a lock in the standard CPython build. It lets only one thread run Python code at a time. So threads do not speed up heavy calculation. They do help when the program waits for the network or disk. For heavy calculation I use processes. Newer Python versions also have a separate build without the GIL.",
+      "lesson": "8.9"
+    },
+    {
+      "id": "int-08",
+      "topic": "Python",
+      "question": "When does async help, and when does it not?",
+      "answer": "Async helps when a program waits a lot, like calling many LLM APIs at once. While one call waits, others can move on. It does not make calculation faster. A slow normal function inside async code blocks everything, so I move it to a thread or a process.",
+      "lesson": "8.2"
+    },
+    {
+      "id": "int-09",
+      "topic": "Python",
+      "question": "How do you handle errors when you call an outside API?",
+      "answer": "I set a timeout. I catch specific errors, not every error. For timeouts, 429 and most 5xx errors, I retry a few times with a growing wait. For errors like 400 or 401, I do not retry, because the same request will fail again. I log the error and give the user a clear message.",
+      "lesson": "4.6"
+    },
+    {
+      "id": "int-10",
+      "topic": "Python",
+      "question": "What is the difference between a list, a set and a dictionary for lookups?",
+      "answer": "A list checks items one by one, so a search in a big list is slow. A set and a dictionary use hashing, so a lookup is very fast on average, even when they are big. I use a set to check if I have seen an ID. I use a dictionary to find a value by its key.",
+      "lesson": "1.9"
+    },
+    {
+      "id": "int-11",
+      "topic": "Machine learning",
+      "question": "Why do you split data into train and test sets?",
+      "answer": "The model learns from the training set. The test set has data the model has never seen. It shows how the model may do on new data. Without it, a model that only remembers its data looks perfect. I use a third set, validation, to choose settings, and I use the test set once at the end.",
+      "lesson": "6.3"
+    },
+    {
+      "id": "int-12",
+      "topic": "Machine learning",
+      "question": "What is overfitting, and how do you reduce it?",
+      "answer": "Overfitting means the model learned the training data too closely, with its noise. It scores high on training data and lower on new data. I can get more data, use a simpler model, use regularisation, stop training early, and use cross-validation to check.",
+      "lesson": "6.6"
+    },
+    {
+      "id": "int-13",
+      "topic": "Machine learning",
+      "question": "Explain precision and recall with an example.",
+      "answer": "Take a spam filter. Precision asks: of the messages marked as spam, how many really are spam? Recall asks: of all real spam, how much did we catch? If a false alarm is costly, I care more about precision. If a miss is costly, like in disease screening, I care more about recall.",
+      "lesson": "6.5"
+    },
+    {
+      "id": "int-14",
+      "topic": "Machine learning",
+      "question": "Why can accuracy be misleading?",
+      "answer": "If one class is rare, accuracy hides failure. Say 1 in 100 payments is fraud. A model that always says no fraud has 99% accuracy but catches nothing. For such data I look at precision, recall, F1 and the confusion matrix.",
+      "lesson": "6.5"
+    },
+    {
+      "id": "int-15",
+      "topic": "Machine learning",
+      "question": "What is data leakage?",
+      "answer": "Leakage means the model sees information in training that it will not have in real use. Examples are using a column that is filled in after the result is known, or scaling the data before the split. The test score then looks too good. I split first, and fit every step on training data only.",
+      "lesson": "6.3"
+    },
+    {
+      "id": "int-16",
+      "topic": "Machine learning",
+      "question": "What is the difference between classification and regression?",
+      "answer": "Classification predicts a class, like hot or cold lead. Regression predicts a number, like the price of a house. They use different scores. For classification I use precision, recall or F1. For regression I use mean absolute error or RMSE.",
+      "lesson": "6.4"
+    },
+    {
+      "id": "int-17",
+      "topic": "Machine learning",
+      "question": "What is the bias and variance trade-off?",
+      "answer": "High bias means the model is too simple and misses the pattern. It does badly on training and test data. High variance means the model reacts too much to the training data. It does well on training data and badly on test data. The goal is a balance that gives the lowest error on new data.",
+      "lesson": "6.6"
+    },
+    {
+      "id": "int-18",
+      "topic": "Machine learning",
+      "question": "What is cross-validation, and why use it?",
+      "answer": "I split the training data into parts, for example 5. I train on 4 parts and check on the last one, and repeat until each part was used for checking. The average score is more reliable than one split. It helps most when the data is small. For data over time, I keep the time order.",
+      "lesson": "6.3"
+    },
+    {
+      "id": "int-19",
+      "topic": "Machine learning",
+      "question": "How would you build a lead scoring model?",
+      "answer": "First I define the target, for example: did the lead buy within 30 days? I collect features known at scoring time, like source and budget. I split the data, by time if possible. I start with logistic regression as a baseline, then try a tree model. I choose the metric from the business goal, and I watch the scores after launch.",
+      "lesson": "6.4"
+    },
+    {
+      "id": "int-20",
+      "topic": "Machine learning",
+      "question": "When would you use classic ML instead of an LLM?",
+      "answer": "I use classic ML for data in tables with clear labels, like lead scoring or fraud. It is cheap, fast and easy to test. I use an LLM for free text, when I have few labels, or when the task changes often. I can also compare both on the same test set and look at quality, cost and speed.",
+      "lesson": "6.4"
+    },
+    {
+      "id": "int-21",
+      "topic": "LLMs",
+      "question": "What is a token, and why does it matter?",
+      "answer": "A token is a small piece of text. It can be a word or a part of a word. Models read and write tokens. API cost and the context limit are counted in tokens. Text in some languages, like Hindi, often needs more tokens than the same text in English.",
+      "lesson": "4.4"
+    },
+    {
+      "id": "int-22",
+      "topic": "LLMs",
+      "question": "What does temperature do?",
+      "answer": "Temperature controls how random the choice of the next token is. A low value gives more stable answers. I use it to pull data out of text. A higher value gives more variety, for ideas or writing. Even at 0, the output is not always the same, and a low value does not make an answer true.",
+      "lesson": "4.4"
+    },
+    {
+      "id": "int-23",
+      "topic": "LLMs",
+      "question": "What are the system, user and assistant roles?",
+      "answer": "The system message sets the rules and the job of the model. The user message is the request. The assistant message is the reply of the model. The API usually does not remember past calls, so I send the history again each time. The names can differ a little between providers.",
+      "lesson": "4.3"
+    },
+    {
+      "id": "int-24",
+      "topic": "LLMs",
+      "question": "Why do LLMs make things up, and how do you reduce it?",
+      "answer": "A model predicts likely text. It does not check facts by itself. To reduce made-up answers, I give it the right documents, tell it to answer only from them, and allow it to say it does not know. I ask for sources and check them. I also measure this with a test set. I cannot remove the problem fully.",
+      "lesson": "7.5"
+    },
+    {
+      "id": "int-25",
+      "topic": "LLMs",
+      "question": "How do you get reliable JSON from an LLM?",
+      "answer": "I use the structured output or tool calling feature of the provider, with a schema. Then I check the result with Pydantic. If the check fails, I send the error back and retry a small number of times. Correct shape does not mean correct values, so I also check the values.",
+      "lesson": "4.5"
+    },
+    {
+      "id": "int-26",
+      "topic": "LLMs",
+      "question": "What do you do when the chat history is longer than the context limit?",
+      "answer": "I keep the system message and the newest messages. I can drop old messages, or replace them with a short summary. I store important facts, like a name or a booking, outside the chat. For long documents, I search for the useful parts and send only those.",
+      "lesson": "4.3"
+    },
+    {
+      "id": "int-27",
+      "topic": "LLMs",
+      "question": "When do you use prompting, RAG or fine-tuning?",
+      "answer": "I start with prompting, because it is fast and cheap. I use RAG when the model needs private or new facts. I use fine-tuning when I need a steady style or behaviour and have good examples. Fine-tuning is not a good way to add facts that change. I choose with a test set.",
+      "lesson": "7.5"
+    },
+    {
+      "id": "int-28",
+      "topic": "LLMs",
+      "question": "How do you lower the cost of an LLM app?",
+      "answer": "I measure tokens and cost for each request first. Then I use a smaller model for easy tasks, shorten prompts, send less history, and limit the output length. I cache repeated work. Batch prices can help when speed does not matter. After each change, I run my test set to check the quality.",
+      "lesson": "4.4"
+    },
+    {
+      "id": "int-29",
+      "topic": "LLMs",
+      "question": "How do you handle rate limits?",
+      "answer": "A 429 error means too many requests. I wait and retry with a growing delay and a little randomness. If the API sends a retry-after header, I follow it. I also limit how many calls run at once, and use a queue for big jobs. I set a maximum number of retries.",
+      "lesson": "4.6"
+    },
+    {
+      "id": "int-30",
+      "topic": "LLMs",
+      "question": "What is prompt injection?",
+      "answer": "Prompt injection is text that tries to change what the model does. It can come from a user, or hide in a web page or document. A prompt alone cannot stop it. I treat outside text as data, give tools only the rights they need, check tool inputs in code, and ask a human before risky actions.",
+      "lesson": "5.5"
+    },
+    {
+      "id": "int-31",
+      "topic": "RAG",
+      "question": "Explain RAG in simple words.",
+      "answer": "RAG means retrieval-augmented generation. First, the system searches my documents for text that fits the question. Then it puts that text in the prompt, and the model writes an answer from it. This lets the model use private or new information without training it again.",
+      "lesson": "7.5"
+    },
+    {
+      "id": "int-32",
+      "topic": "RAG",
+      "question": "What is an embedding?",
+      "answer": "An embedding is a list of numbers that stands for the meaning of a text. Texts with a similar meaning get numbers that are close together. So a search can find a match even when the words differ. I must use the same embedding model for the documents and the questions.",
+      "lesson": "7.1"
+    },
+    {
+      "id": "int-33",
+      "topic": "RAG",
+      "question": "What is cosine similarity?",
+      "answer": "It compares the direction of two vectors. The result goes from -1 to 1, and a higher number means more similar. It ignores the length of the vectors. If the vectors already have length 1, the dot product gives the same result.",
+      "lesson": "7.2"
+    },
+    {
+      "id": "int-34",
+      "topic": "RAG",
+      "question": "How do you choose a chunk size?",
+      "answer": "Small chunks are exact but may lose context. Large chunks keep context but add noise and cost. I start with a few hundred tokens and a small overlap. I cut at headings and paragraphs when I can. Then I test some sizes on my own questions and compare how often the right chunk is found.",
+      "lesson": "7.3"
+    },
+    {
+      "id": "int-35",
+      "topic": "RAG",
+      "question": "What does a vector database do?",
+      "answer": "It stores embeddings with their text and extra data, like source and date. It finds the nearest vectors fast, often with an approximate index such as HNSW. It can also filter, for example by customer. For a small project, a simple array or pgvector in PostgreSQL can be enough.",
+      "lesson": "7.4"
+    },
+    {
+      "id": "int-36",
+      "topic": "RAG",
+      "question": "How do you evaluate a RAG system?",
+      "answer": "I test two parts. For search: is the right chunk in the top results? I use recall at k. For the answer: is it correct, and is it supported by the chunks? I build a test set of real questions with known answers, and add some that the documents cannot answer. I run it after every change.",
+      "lesson": "7.6"
+    },
+    {
+      "id": "int-37",
+      "topic": "RAG",
+      "question": "Your RAG bot gives a wrong answer. How do you find the cause?",
+      "answer": "I look at the chunks it found. If the right text is missing, the problem is in search: the chunks, the embedding, the filters or the question. If the right text is there, the problem is in the prompt or the model. I also check if the document itself is wrong or old. Then I add the case to my test set.",
+      "lesson": "7.6"
+    },
+    {
+      "id": "int-38",
+      "topic": "RAG",
+      "question": "What is hybrid search, and when does it help?",
+      "answer": "Hybrid search joins keyword search and vector search. Vector search is good at meaning. Keyword search is good at exact words, like product codes and names. I combine both result lists. Then I can add a reranker, which sorts the results again more carefully.",
+      "lesson": "7.4"
+    },
+    {
+      "id": "int-39",
+      "topic": "RAG",
+      "question": "How do you keep RAG answers up to date and safe?",
+      "answer": "When a document changes, I delete its old chunks and add new ones. I save the source and date with each chunk. For safety, I save who may read each document and apply that filter in the search itself. The model must never get text that the user is not allowed to see.",
+      "lesson": "7.4"
+    },
+    {
+      "id": "int-40",
+      "topic": "RAG",
+      "question": "What if the documents do not have the answer?",
+      "answer": "The bot should say it does not know, and offer a next step, like talking to a human. I tell the model to answer only from the given text. I can also set a minimum search score, after testing it. I put questions without an answer in my test set to check this.",
+      "lesson": "7.5"
+    },
+    {
+      "id": "int-41",
+      "topic": "Agents",
+      "question": "What is an AI agent? How is it different from a fixed workflow?",
+      "answer": "In a workflow, my code decides each step. In an agent, the model chooses the next step or tool, and repeats until the task is done. An agent is flexible, but costs more and is harder to test. If the steps are always the same, I use a workflow.",
+      "lesson": "5.1"
+    },
+    {
+      "id": "int-42",
+      "topic": "Agents",
+      "question": "How does tool calling work?",
+      "answer": "I describe each tool to the model with a name, a purpose and its inputs. The model replies with the tool it wants and the inputs. The model does not run the tool. My code checks the inputs, runs the function, and sends the result back. Then the model answers or asks for another tool.",
+      "lesson": "5.2"
+    },
+    {
+      "id": "int-43",
+      "topic": "Agents",
+      "question": "Describe the agent loop.",
+      "answer": "I send the messages and tools to the model. If it asks for a tool, my code runs it, adds the result to the messages, and calls the model again. If it gives a final answer, the loop ends. I always set a maximum number of steps, a time limit and a cost limit.",
+      "lesson": "5.3"
+    },
+    {
+      "id": "int-44",
+      "topic": "Agents",
+      "question": "How do you stop an agent from running forever?",
+      "answer": "I set limits on steps, time and cost in code, not only in the prompt. I also notice when it repeats the same tool call with the same inputs. When a limit is reached, the agent stops and gives a clear message or passes the task to a human. I log it, so I can fix the cause.",
+      "lesson": "5.5"
+    },
+    {
+      "id": "int-45",
+      "topic": "Agents",
+      "question": "What kinds of memory can an agent have?",
+      "answer": "Short-term memory is the current chat, which I send with each call. Long-term memory is saved outside, in a database, like the user's name or past bookings. I load only what is useful. I let users see or delete their data, and I do not save everything.",
+      "lesson": "5.4"
+    },
+    {
+      "id": "int-46",
+      "topic": "Agents",
+      "question": "How do you make tool use safe?",
+      "answer": "I give each tool the smallest rights it needs. I check inputs in code. The user ID comes from the login, never from the model. Risky actions, like payments or deletes, need a yes from a human. I log every call. I also make actions safe to repeat, so a retry does not book twice.",
+      "lesson": "5.5"
+    },
+    {
+      "id": "int-47",
+      "topic": "Agents",
+      "question": "How do you test an agent?",
+      "answer": "I write test messages with the expected result, such as the right tool, the right inputs and the right final state. I include unclear requests and attacks. I run each test more than once, because output can change. I report the pass rate, cost and time, and I run the tests again after each change.",
+      "lesson": "7.6"
+    },
+    {
+      "id": "int-48",
+      "topic": "Agents",
+      "question": "A tool call fails. What should the agent do?",
+      "answer": "My code catches the error and sends a short, clear message back to the model. For a short problem, like a timeout, my code can retry. For wrong inputs, the model can correct them. After a few failures, it stops and tells the user. It must never say that a booking worked when it did not.",
+      "lesson": "5.5"
+    },
+    {
+      "id": "int-49",
+      "topic": "Agents",
+      "question": "What does LangGraph add to a plain Python loop?",
+      "answer": "LangGraph describes an agent as a graph of steps with shared state. It can save the state, continue after a stop, wait for a human, and branch. For a small agent, a plain loop is easier to read. I learn the plain loop first, so I know what the library does.",
+      "lesson": "5.6"
+    },
+    {
+      "id": "int-50",
+      "topic": "Agents",
+      "question": "When would you use more than one agent?",
+      "answer": "I start with one agent. I split it when one agent has too many tools, or when parts need different rules or can run at the same time. More agents cost more, take longer and are harder to debug. I split only if my tests show that it helps.",
+      "lesson": "5.1"
+    },
+    {
+      "id": "int-51",
+      "topic": "System design",
+      "question": "Design a WhatsApp booking bot for a salon.",
+      "answer": "A webhook receives the message and answers fast. A queue or background task does the work. The agent has tools to check free slots, book and cancel. The database holds bookings and stops double booking with a unique rule. I check message IDs to skip repeats. Unclear cases go to a human. I log each step and test with real messages.",
+      "lesson": "8.1"
+    },
+    {
+      "id": "int-52",
+      "topic": "System design",
+      "question": "Why should a webhook reply quickly, and how do you do that?",
+      "answer": "The sender waits only a short time. If my reply is late, it may send the same event again. So I check the signature, save the event, return a 2xx status, and do the slow LLM work in the background. I store the event ID, so a repeated event is handled only once.",
+      "lesson": "8.1"
+    },
+    {
+      "id": "int-53",
+      "topic": "System design",
+      "question": "What do you log and monitor in an LLM app?",
+      "answer": "For each request I log an ID, the model, the prompt version, tokens, cost, time, tool calls and errors. I watch the error rate, slow requests, cost per day and user feedback. I set alerts. I remove private data and never log API keys. I also check a sample of answers for quality.",
+      "lesson": "8.3"
+    },
+    {
+      "id": "int-54",
+      "topic": "System design",
+      "question": "How do you keep API keys safe?",
+      "answer": "Keys stay on the server, never in the browser or in Git. On my laptop I use a .env file that Git ignores. In the cloud I use a secret manager. I give each key small rights and a spending limit. If a key leaks, I cancel it at once and make a new one. Deleting the commit is not enough.",
+      "lesson": "3.5"
+    },
+    {
+      "id": "int-55",
+      "topic": "System design",
+      "question": "How do you deploy a FastAPI app to a cloud?",
+      "answer": "I write a Dockerfile and test the container on my laptop. Tests run on each push. Then the image goes to a registry, and the cloud service runs it. Secrets come from the cloud settings. I add a health check, HTTPS, logs and a way to go back to the last version.",
+      "lesson": "8.7"
+    },
+    {
+      "id": "int-56",
+      "topic": "System design",
+      "question": "Your chatbot is slow. How do you find and fix the problem?",
+      "answer": "I measure each part first: search, model, tools and database. Then I fix the slowest part. I can stream the answer, use a smaller model, send fewer tokens, run separate calls at the same time, or cache repeated results. I look at the slowest 5% of requests, not only the average.",
+      "lesson": "8.10"
+    },
+    {
+      "id": "int-57",
+      "topic": "System design",
+      "question": "How do you change a prompt without breaking the app?",
+      "answer": "I keep prompts in Git, like code. I run my test set on the old and the new prompt and compare quality, cost and time. I give the new prompt to a small part of the traffic first. I log the prompt version with each request, so I can compare them and go back fast.",
+      "lesson": "7.6"
+    },
+    {
+      "id": "int-58",
+      "topic": "System design",
+      "question": "How would you handle 100 times more users?",
+      "answer": "First I find what breaks first. Often it is the LLM rate limit or the database. I keep the app servers free of state, so I can add more of them. I put slow work in a queue, cache repeated results, add database indexes, and set a limit for each user. I test with fake load before the real traffic comes.",
+      "lesson": "8.7"
+    },
+    {
+      "id": "int-59",
+      "topic": "System design",
+      "question": "What do you put in a CI/CD pipeline for an AI app?",
+      "answer": "On each push I run format checks and unit tests with a fake LLM, so they are fast and free. Before a release I run a small evaluation with the real model and stop if the score drops. Then I build the Docker image and deploy it to a test place first, then to live.",
+      "lesson": "8.4"
+    },
+    {
+      "id": "int-60",
+      "topic": "System design",
+      "question": "When would you use n8n or Make.com, and when would you write code?",
+      "answer": "I use a no-code tool to connect apps quickly, for simple flows and small numbers. I write code when the logic is complex, needs tests, has high traffic, or needs lower cost. Often I use both: n8n handles the trigger and the messages, and calls my FastAPI service for the AI part.",
+      "lesson": "8.8"
+    }
+  ]
+}

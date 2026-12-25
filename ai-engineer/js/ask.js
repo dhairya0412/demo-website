@@ -5,9 +5,9 @@ function message({ lesson, stepName, work, question }) {
   const parts = [
     "I am learning Python for AI. Please help me with this lesson.",
     "Use simple English and short sentences. Give me a hint first. Do not give the full answer until I ask.",
-    `Lesson ${lesson.id}: ${lesson.title}\nStep: ${stepName}`,
-    `What the lesson teaches:\n${lesson.concept.text.join("\n")}`,
+    `${lesson.project ? "Mini project" : `Lesson ${lesson.id}`}: ${lesson.title}\nStep: ${stepName}`,
   ];
+  if (lesson.concept) parts.push(`What the lesson teaches:\n${lesson.concept.text.join("\n")}`);
   if (question) parts.push(`The question I am on:\n${question}`);
   if (stepName === "Write it" || stepName === "Ask Claude") parts.push(`The task:\n${lesson.task.prompt.join("\n")}`);
   if (work.code?.trim()) parts.push(`My code:\n\`\`\`python\n${work.code.trimEnd()}\n\`\`\``);

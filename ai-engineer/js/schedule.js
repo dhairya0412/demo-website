@@ -28,7 +28,7 @@ export function plan(questions, id, lesson) {
   questions[id] ??= { lesson, due: addDays(today(), GAPS[0]), box: 0, last: null };
 }
 
-// Phase 2 (Review screen): right moves to the next gap, wrong goes back to 1 day.
+// Review screen: right moves to the next gap, wrong goes back to 1 day.
 export function reviewAnswer(questions, id, right) {
   const q = questions[id];
   q.box = right ? Math.min(q.box + 1, GAPS.length - 1) : 0;

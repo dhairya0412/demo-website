@@ -15,7 +15,7 @@ export async function backup() {
     if (!file.files[0]) return;
     try {
       const next = readBackup(await file.files[0].text());
-      const done = Object.values(next.lessons).filter((l) => l.doneOn).length;
+      const done = Object.entries(next.lessons).filter(([lessonId, l]) => /^\d/.test(lessonId) && l.doneOn).length;
       result.replaceChildren(
         p(`This backup has ${done} finished ${done === 1 ? "lesson" : "lessons"} and ${next.days.length} study ${next.days.length === 1 ? "day" : "days"}. It will replace the progress on this device.`),
         button("Replace my progress", () => {

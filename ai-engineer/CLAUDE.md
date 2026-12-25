@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript. No framework, build step, backend, login or paid
 
 - [x] Phase 1: app shell, Today, Learn, Lesson, Python runner, Backup, Unit 1 lessons 1.1 to 1.6
 - [x] Unit 1 lessons 1.7 to 1.13, added so the course covers the full Python language
-- [ ] Phase 2: Review, Tests, placement test, Career page
+- [x] Phase 2: Review, Tests, placement test, Unit 1 mini project, Career page
 - [ ] Phase 3: Units 2 to 8. One unit per session. Never write several units at once. Unit 2 has 18 lessons, so write it in two sessions: 2.1 to 2.9, then 2.10 to 2.18.
 
 Stop after each phase, and after each unit, so the learner can test. Update this list each time.
@@ -30,12 +30,18 @@ Stop after each phase, and after each unit, so the learner can test. Update this
 | `js/app.js` | start-up, page links (`#/today`, `#/lesson/1.1`), theme |
 | `js/store.js` | progress in localStorage, export, import, checks on imported data |
 | `js/schedule.js` | dates, streak, weak topics, review gaps of 1, 3, 7, 14, 30 days |
-| `js/progress.js` | what is done, open or next. `isOpen()` must use test results in Phase 2 |
+| `js/progress.js` | what is done, open or next, skill levels, readiness score |
+| `js/questions.js` | shows and marks one question. The quiz, Review and Tests use it |
+| `js/testing.js` | builds and marks unit tests, the final and the placement test |
+| `js/interview.js`, `js/jobmatch.js` | interview card, skill words in a job description |
+| `js/screens/` | one file for each page |
 | `js/runner.js`, `js/py-worker.js` | Pyodide in a module worker, 10-second limit |
 | `py/harness.py` | runs code and hidden tests. The browser and `validate.py` both use it |
 | `js/quiz.js`, `js/write.js`, `js/ask.js`, `js/parts.js` | lesson steps |
 | `content/curriculum.json` | all units and lesson titles. `file` is null until the unit is written |
-| `content/unit-N.json` | lessons |
+| `content/unit-N.json` | lessons and the unit's mini project |
+| `content/career.json` | skills with demand, words and lessons, salary, portfolio |
+| `content/interview.json` | 60 interview questions, 10 for each topic |
 | `vendor/` | Pyodide 314.0.8, CodeMirror 6 bundle, fonts. All local, so it works offline |
 
 To update CodeMirror, see `scripts/codemirror-entry.js`.
@@ -53,14 +59,24 @@ To update CodeMirror, see `scripts/codemirror-entry.js`.
 - A topic is weak when 2 or more of its answers were not right first time.
 - Laptop steps assume Windows. This was a default. Ask if it matters.
 
-## Phase 2 notes
-
-- `schedule.js` already has `dueToday()` and `reviewAnswer()`. Question records are `{lesson, due, box, last}`. `reviewAnswer()` is not used or tested yet.
-- `isRight()` in `js/quiz.js` marks all four question types. Reuse it.
-- Unit test: 15 questions (10 from the unit, 5 older), pass mark 12, then one mini project. For Unit 1 all 15 come from Unit 1.
-- Final: 40 questions, pass mark 32.
-- Readiness: level 1 counts 35%, level 2 counts 70%, level 3 counts 100%, weighted by demand. Lessons alone never go above 35%. Levels 2 and 3 need a link.
+- Unit test: all lessons of the unit must be done or skipped first. One try for each question, answers at the end. Missed questions go to Review. A pass opens the next unit.
+- Unit tests take 10 questions from the unit and 5 older ones. Unit 1 has no older ones, so it takes 15. Reserve questions come first, from as many lessons as possible.
+- A badge needs the unit test and the mini project.
+- Placement: 2 reserve questions for each lesson. Both right means skipped. One wrong ends that lesson. Skipped lessons count as done and come back in Review after 3 days.
+- Review: one try. Right moves to the next gap, wrong goes back to 1 day. After 30 days the gap stays 30.
+- Interview: at least 10 words before the model answer. The learner rates the answer. Weak ones go to Review.
+- Readiness: level 1 counts 35%, level 2 counts 70%, level 3 counts 100%, weighted by demand. Levels 2 and 3 need a link. Skills without a demand number are not in the score.
+- The job text in the job checker is not saved.
+- Only http and https links are saved. Use `safeLink()`.
 - New fields in the saved data must also be added to `clean()` in `store.js`, or import drops them.
+- The demand and salary numbers were given by the owner. Search summaries confirmed 3,449 postings, Python 71%, LLMs 66%, evaluation 56%, agents 50%, and the fresher salary ranges. The other numbers were not confirmed, because the pages could not be opened.
+
+## Adding a unit (Phase 3)
+
+1. Write `content/unit-N.json` with `lessons` and `project`. Set `file` for the unit in `curriculum.json`. Tests, badges, reviews, placement and skill levels then work without code changes.
+2. The project has the fields of a lesson task and a `title`. Its `starter` may hold data, but it must fail the tests.
+3. The final test opens when all 8 units have a file and all unit tests are passed.
+4. If a unit needs a package outside the standard library (for example NumPy or Pydantic), the browser runner must load it first. That is not built yet.
 
 ## Lesson format
 
