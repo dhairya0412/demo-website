@@ -29,7 +29,7 @@
 18. The original logo file, if you have it. Ours was cut out from a picture.
 
 ## Animation
-21. Are you happy with the 3D room and steel figure? It is a drawing, not your real gym. If you prefer, send a short video of a trainer lifting (with their permission) and we can use that.
+21. The moving scene uses free licensed photos of a man who is not from your gym. Can you send four photos, or a short video, of a trainer or member lifting at Arena, with their permission? We will put them in his place.
 22. Are the four words right: Discipline, Consistency, Strength, Performance?
 
 ## Please check

@@ -311,7 +311,8 @@ footer{border-top:1px solid var(--line);padding-block:48px}
 footer .wrap{display:grid;gap:28px}
 footer img{width:132px;height:auto}
 footer a{display:inline-flex;align-items:center;min-height:44px}
-@media(min-width:800px){footer .wrap{grid-template-columns:auto 1fr 1fr 1fr;gap:48px;align-items:center}}
+footer .credit{display:block;margin-top:24px;font-size:.9375rem}footer .credit a{min-height:44px}
+@media(min-width:800px){footer .wrap:not(.credit){grid-template-columns:auto 1fr 1fr 1fr;gap:48px;align-items:center}}
 
 .bar{position:fixed;inset:auto 0 0;z-index:45;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-top:1px solid var(--steel);padding-bottom:env(safe-area-inset-bottom)}
 .bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;color:#fff;text-decoration:none;font-weight:600;font-size:.9375rem;line-height:1}
@@ -325,13 +326,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .scene{background:#04060C}
 .stage{position:relative;overflow:hidden;height:min(100svh,900px)}
 .stage .poster,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage canvas,.stage .enter{display:none}
-.stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(4,6,12,.86));pointer-events:none}
+.stage canvas,.stage .enter,.reps,.sweep{display:none}
+.stage::after{content:"";position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(transparent,rgba(4,6,12,.62) 55%,rgba(4,6,12,.94));pointer-events:none}
 .roll{position:absolute;z-index:2;inset:auto 0 32px;display:grid;justify-items:center;color:#fff;font-weight:800;font-stretch:125%;text-transform:uppercase;line-height:1.02;letter-spacing:-.02em;font-size:clamp(1.8rem,7vw,4.6rem)}
 .fx .scene{height:430vh}
 .fx .stage{position:sticky;top:69px;height:calc(100svh - 69px)}
 .fx .stage canvas,.fx .stage .enter{display:block}
 .fx .stage .poster{visibility:hidden}
+.fx .reps{display:block;position:absolute;inset:0;perspective:1400px}
+.rep{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#04060C}
+.rep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.fx .sweep{display:block;position:absolute;left:-10%;width:120%;height:3px;top:0;opacity:0;background:var(--led);box-shadow:0 0 18px 3px rgba(49,236,252,.45)}
+@media(max-aspect-ratio:1/1){.rep .man{height:84%;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}}
 .stage .enter{position:absolute;z-index:2;inset:auto 0 88px;text-align:center;color:#fff;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.5rem,5vw,3rem)}
 .fx .roll{inset:auto 0 clamp(108px,16vh,150px);height:1em;grid-template-columns:100%;perspective:900px;font-size:min(9.3vw,8.4rem);line-height:1}
 .fx .roll span{grid-area:1/1;opacity:0;will-change:transform,opacity;backface-visibility:hidden;background:linear-gradient(90deg,#fff 0 calc(var(--f,0)*1%),#7E93C0 calc(var(--f,0)*1% + .5%));-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.08em}
@@ -411,10 +417,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </ul></div>
 </section>
 
-<section class="scene" id="inside" aria-label="Inside Arena">
+<section class="scene" id="inside" aria-label="Training">
   <div class="stage">
-    <picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/scene/land/71.webp"><img class="poster" src="assets/scene/port/71.webp" width="576" height="1024" loading="lazy" alt="3D drawing of a steel figure pressing two heavy dumbbells overhead under blue and white light strips, with the words Your Arena on the wall"></picture>
+    <picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/scene/still-land.webp"><img class="poster" src="assets/scene/still-port.webp" width="760" height="1108" loading="lazy" alt="A man seen from behind with a loaded barbell across his shoulders"></picture>
     <canvas id="film" aria-hidden="true"></canvas>
+    <div class="reps" aria-hidden="true"></div><i class="sweep" aria-hidden="true"></i>
     <p class="enter" aria-hidden="true">Step inside</p>
     <p class="sr">Discipline. Consistency. Strength. Performance.</p>
     <div class="roll" aria-hidden="true"><span>Discipline</span><span>Consistency</span><span>Strength</span><span>Performance</span></div>
@@ -571,6 +578,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <p>Umda Bazar, Doodh Bowli, Bahadurpura, Hyderabad, Telangana 500064</p>
     <p>6 AM to midnight, <span data-sun="days">Monday to Saturday</span></p>
   </div>
+  <div class="wrap credit"><p>Barbell and dumbbell photos are not from Arena. They are by Nenad Stojkovic, <a href="https://commons.wikimedia.org/wiki/Category:Photographs_by_Nenad_Stojkovic" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener">CC BY 2.0</a>, cropped and recoloured.</p></div>
 </footer>
 
 <nav class="bar" aria-label="Contact the gym">
@@ -776,12 +784,15 @@ const CONFIG = {
   });
   if (!fx) return;
 
-  /* scene: doors, lights, racks, then four reps */
-  const N = 72, FLY = 28, scene = $('.scene'), film = $('#film'), g = film.getContext('2d'), enter = $('.enter'), words = $$('.roll span');
+  /* scene: doors, lights, racks, then four photos. Each photo is two layers, the person and the room behind, that move apart */
+  const N = 28, scene = $('.scene'), film = $('#film'), g = film.getContext('2d'), enter = $('.enter'), words = $$('.roll span');
   const wide = matchMedia('(min-aspect-ratio: 1/1)'); let seq, cur = -1, frame = 0, near = false;
+  const stage = $('.stage'), sweep = $('.sweep'), shots = words.map(() => { const box = document.createElement('div'), back = new Image(), man = new Image(); box.className = 'rep'; man.className = 'man'; back.alt = man.alt = '';
+    man.onload = () => { box.ready = true; kick(); }; box.append(back, man); $('.reps').append(box); return { box, back, man }; });
   const paint = force => { const i = clamp(Math.round(frame), 0, N - 1); if (i === cur && !force) return; const m = seq && seq.get(i); if (m) { cur = i; g.drawImage(m, 0, 0, film.width, film.height); } };
   const load = () => { if (!near) return; if (seq) seq.stop(); const v = wide.matches ? 'land' : 'port'; [film.width, film.height] = v === 'land' ? [1280, 720] : [576, 1024]; cur = -1;
-    seq = sequence(N, i => `assets/scene/${v}/${String(i).padStart(2, '0')}.webp`, () => paint(true)); };
+    seq = sequence(N, i => `assets/scene/${v}/${String(i).padStart(2, '0')}.webp`, () => paint(true));
+    shots.forEach((s, i) => { const u = `assets/scene/shots/${i + 1}-${v}`; s.man.src = u + '.webp'; s.back.src = u + '-bg.webp'; }); };
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); near = true; load(); } }, { rootMargin: '1200px' }).observe(scene);
   wide.addEventListener('change', load);
 
@@ -801,9 +812,17 @@ const CONFIG = {
     if (inView(scene) || sp !== through(scene)) {
       sp = go(sp, through(scene));
       const cut = .34; // share of the scroll used to walk in
-      frame = sp < cut ? sp / cut * FLY : FLY + (sp - cut) / (1 - cut) * (N - 1 - FLY); paint();
+      frame = sp / cut * (N - 1); paint();
       enter.style.opacity = clamp(1 - sp / .07); enter.style.transform = `scale(${1 + sp * 5})`;
       const r = (sp - cut) / (1 - cut) * 4;
+      const H = stage.clientHeight, slant = 12; let edge = -1;
+      shots.forEach((s, i) => { // a slanted light line wipes the next photo in, then the weight goes up
+        const k = ease((r - i + .2) / .36), t = clamp(r - i), lift = ease(t / .6), y = 100 - k * (100 + slant);
+        const on = s.box.ready && k > 0 && (i === 3 || r < i + 1.2); s.box.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+        s.box.style.clipPath = k < 1 ? `polygon(0 ${y + slant}%,100% ${y}%,100% 100%,0 100%)` : ''; if (k < 1) edge = y;
+        s.man.style.transform = `translate3d(0,${3 - lift * 6}%,0) scale(${1.12 + t * .07}) rotateY(${(i % 2 ? -1 : 1) * (t - .5) * 5}deg)`;
+        s.back.style.transform = `translate3d(0,${lift * 3 - 1.5}%,0) scale(${1.26 - t * .1})`; });
+      sweep.style.opacity = edge < 0 ? 0 : 1; if (edge >= 0) sweep.style.transform = `translateY(${(edge + slant / 2) / 100 * H}px) rotate(${-Math.atan2(slant / 100 * H, stage.clientWidth)}rad)`;
       words.forEach((w, i) => { // each word rolls up like the face of a drum, and fills as the weight goes up
         const into = i ? ease((r - i + .12) / .24) : ease((r + .55) / .5), out = i < 3 ? ease((r - i - .88) / .24) : 0, a = (1 - into) * 88 - out * 88;
         w.style.opacity = into * (1 - out); w.style.transform = `translateZ(-.6em) rotateX(${-a}deg) translateZ(.6em)`; w.style.setProperty('--f', clamp((r - i) / .55) * 100); });

@@ -38,14 +38,20 @@ The gallery shows once there are 3 photos. For trainers, save a portrait photo a
 
 | Moment | What moves it |
 |---|---|
-| Doors open, lights come on, the steel man lifts, one word per rep | Scrolling |
+| Doors open, lights come on, then four photos of a man training, one word each | Scrolling |
 | "Late shift?" with pieces of the real gym photo flying past | Scrolling |
 | Gym floor numbers light up | Scrolling, or tapping a number |
 | Dumbbell | Scrolling, or dragging it |
 | Trainer cards swing in, cards glow | Scrolling, touch or mouse |
 
 - **Change the four words:** search `index.html` for `class="roll"` and change them there, and in the line just above it (screen readers use that one). Keep each word to 11 letters or fewer.
-- **The room and the man are a 3D drawing**, not a photo of the gym. The pictures are in `assets/scene/`: `land` for wide screens, `port` for phones, `bell` for the dumbbell.
+- **The room is a 3D drawing**, not a photo of the gym. Its pictures are in `assets/scene/land` (wide screens) and `assets/scene/port` (phones). `bell` is the dumbbell.
+- **The man is real, but he is not at Arena.** The four photos are by Nenad Stojkovic, from Wikimedia Commons, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). They were cropped, recoloured and cut out from the background. The licence needs the credit line in the footer: **do not remove it while these photos are used.** Never call him a member or trainer of Arena.
+  - 1 Discipline: "Attractive man lifting dumbbell weight for exercise in fitness gym"
+  - 2 Consistency: "Young man lifting dumbbell weight for exercise in fitness gym"
+  - 3 Strength: "Fit young man doing deadlift exercise in gym"
+  - 4 Performance: "Young attractive man athlete doing exercise with the barbell in the gym"
+- **To use Arena's own photos**, replace the files in `assets/scene/shots/`. Each photo has two layers: `1-land.webp` is the person cut out, `1-land-bg.webp` is the blurred room behind. `land` is 1600x900, `port` is 760x1108.
 - **Turned off automatically** for people who ask their phone for less motion, or who use data saver. They see one still picture and all four words.
 
 ## See it on your computer

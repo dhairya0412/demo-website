@@ -4,7 +4,7 @@
 
 **Main action.** Book a free visit on WhatsApp: tap the button, then tap send.
 
-**Point of view.** The gym's own ceiling lights leave the photo and run across the page. The scroll scene carries the same lights into a 3D room.
+**Point of view.** The gym's own ceiling lights leave the photo and run across the page. The scroll scene carries the same lights into a 3D room, then cuts to photos of real training. Those photos are licensed stand-ins until Arena sends its own.
 
 **What we took from gym pages in the city.** Contact, address and photos come early, amenities are a plain list, and one action repeats down the page. Arena shows prices when the owner gives them, and says "ask for current fees" until then.
 
