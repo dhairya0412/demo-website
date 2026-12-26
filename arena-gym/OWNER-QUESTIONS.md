@@ -28,6 +28,10 @@
 17. The original gym floor photo. We only have a small copy.
 18. The original logo file, if you have it. Ours was cut out from a picture.
 
+## Animation
+21. Are you happy with the 3D room and steel figure? It is a drawing, not your real gym. If you prefer, send a short video of a trainer lifting (with their permission) and we can use that.
+22. Are the four words right: Discipline, Consistency, Strength, Performance?
+
 ## Please check
 19. Rating and review count (5.0 from 26) are from your Google listing. They must be updated by hand when they change.
 20. Is anything missing from the equipment list? We listed only what the photo shows.

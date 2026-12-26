@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script>/* /arena-gym without the last slash breaks image paths, so add it */
-if(/^http/.test(location.protocol)&&!/\/$|\.[a-z]+$/i.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+if(/^http/.test(location.protocol)&&!/\/$|\.[a-z]+$/i.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType))))document.documentElement.classList.add("fx")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arena Ultimate Fitness | Unisex gym in Doodh Bowli, Bahadurpura, Hyderabad</title>
 <meta name="description" content="Unisex gym in Doodh Bowli, Bahadurpura, Hyderabad. Open 6 AM to midnight. Personal training, steam bath and parking. Book a free visit on WhatsApp.">
@@ -58,6 +59,8 @@ if(/^http/.test(location.protocol)&&!/\/$|\.[a-z]+$/i.test(location.pathname))lo
 }
 </script>
 <style>
+@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --y{syntax:"<percentage>";inherits:true;initial-value:50%}
 :root{
   --bg:#070A13; --panel:#0D101C; --line:#1A2334; --steel:#486090; --silver:#ABB5C8;
   --blue:#2622D2; --blue-edge:#6F7BFF; --led:#31ECFC; --error:#FFB4A8;
@@ -92,7 +95,7 @@ strong{color:#fff;font-weight:600}
 .btn:active{transform:translateY(1px)}
 .act{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
 
-/* the one motif: LED strips */
+/* the motif: LED strips */
 /* glow is stacked strokes, not a filter: filters drop out on long lines at high pixel density */
 .led path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:5}
 .led.w{stroke:#F4FBFF}.led.c{stroke:var(--led)}
@@ -172,7 +175,8 @@ strong{color:#fff;font-weight:600}
 }
 
 /* late hours */
-.late{position:relative;overflow:hidden}
+.late{position:relative;overflow:clip}
+.tiles{display:none}
 .late h2{font-size:clamp(1.7rem,8.4vw,6.9rem);line-height:.96;letter-spacing:-.02em}
 .late h2 span{display:block}
 .late .strip{display:block;width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:56px;margin-block:20px 12px;overflow:visible}
@@ -190,12 +194,12 @@ strong{color:#fff;font-weight:600}
 /* floor */
 .floor{display:grid;gap:28px}
 @media(max-width:899px){.floor>div{display:contents}.floor .pic{order:1}.floor .kit{order:2}.floor .lede{margin-top:-14px}}
-.pic{position:relative;max-width:600px}
+.pic{position:relative;max-width:600px;align-self:start}
 .pic img{width:100%;height:auto}
-.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--led);color:#fff;font:700 .95rem/26px Archivo,Arial,sans-serif;text-align:center}
+.dotn{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--led);color:#fff;font:700 .95rem/26px Archivo,Arial,sans-serif;text-align:center}
 .kit li{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .kit li:first-child{border-top:0;padding-top:0}
-.kit .pin{position:static;transform:none}
+.kit .dotn{position:static;transform:none}
 .kit b{color:#fff;font-weight:700;display:block}
 @media(min-width:900px){.floor{grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(40px,6vw,96px)}.floor .pic{order:2}.kit{margin-top:36px}}
 
@@ -317,6 +321,51 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .bar a:focus-visible{outline-offset:-5px}
 @media(max-width:899px){body{padding-bottom:calc(63px + env(safe-area-inset-bottom))}}
 @media(min-width:900px){.bar{display:none}}
+/* ---------- motion (only when .fx is on <html>) ---------- */
+.scene{background:#04060C}
+.stage{position:relative;overflow:hidden;height:min(100svh,900px)}
+.stage .poster,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage canvas,.stage .enter{display:none}
+.stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(4,6,12,.86));pointer-events:none}
+.roll{position:absolute;z-index:2;inset:auto 0 32px;display:grid;justify-items:center;color:#fff;font-weight:800;font-stretch:125%;text-transform:uppercase;line-height:1.02;letter-spacing:-.02em;font-size:clamp(1.8rem,7vw,4.6rem)}
+.fx .scene{height:430vh}
+.fx .stage{position:sticky;top:69px;height:calc(100svh - 69px)}
+.fx .stage canvas,.fx .stage .enter{display:block}
+.fx .stage .poster{visibility:hidden}
+.stage .enter{position:absolute;z-index:2;inset:auto 0 88px;text-align:center;color:#fff;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.5rem,5vw,3rem)}
+.fx .roll{inset:auto 0 clamp(108px,16vh,150px);height:1em;grid-template-columns:100%;perspective:900px;font-size:min(9.3vw,8.4rem);line-height:1}
+.fx .roll span{grid-area:1/1;opacity:0;will-change:transform,opacity;backface-visibility:hidden;background:linear-gradient(90deg,#fff 0 calc(var(--f,0)*1%),#7E93C0 calc(var(--f,0)*1% + .5%));-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.08em}
+@media(min-width:900px){.stage .enter{bottom:20px;font-size:1.75rem}.fx .roll{inset:auto 0 clamp(40px,7vh,76px)}}
+
+.fx .late{padding-top:0}
+.fx .late .pin{height:200vh}
+.fx .late-stage{position:sticky;top:69px;height:calc(100svh - 69px);display:grid;align-items:center;overflow:hidden;perspective:800px}
+.fx .late-stage .wrap{position:relative;z-index:1}
+.fx .late .strip{margin-top:0}
+.fx .tiles{display:block;position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.tiles i{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);background:url(assets/gym-floor.jpg) var(--p)/var(--s) no-repeat;opacity:0;will-change:transform,opacity}
+
+.pic .dotn{transition:box-shadow .3s,background .3s}
+.pic .dotn::before{content:"";position:absolute;inset:-9px}
+.fx .pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),transparent 13%,rgba(4,6,12,.66) 36%);opacity:var(--dim,0);transition:--x .5s,--y .5s,opacity .4s}
+.pic .dotn{z-index:1;cursor:pointer}
+.on>.dotn,.dotn.on{background:var(--blue)!important;box-shadow:0 0 0 4px rgba(49,236,252,.28),0 0 22px var(--led)}
+.kit li{cursor:pointer}
+
+.bell{position:relative;touch-action:pan-y;cursor:grab;width:min(100%,340px);margin:-8px 0 12px -14px;user-select:none;-webkit-user-select:none}
+.bell:active{cursor:grabbing}
+.bell canvas{display:block;width:100%;height:auto}
+.bell span{position:absolute;right:0;bottom:4px;font-size:1rem}
+@media(min-width:800px){.fac .pt{position:relative}.bell{position:absolute;right:24px;top:0;width:min(54%,430px);margin:0}.bell span{right:auto;left:-60px;top:36px;bottom:auto}.fac .pt{min-height:500px}.fac .pt h3,.fac .pt p,.fac .pt a{position:relative;z-index:1}}
+
+.lit{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out,border-color .25s}
+.lit::after{content:"";position:absolute;inset:-1px;pointer-events:none;border:2px solid var(--led);opacity:0;transition:opacity .25s;-webkit-mask:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),#000,transparent);mask:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),#000,transparent)}
+.lit.hot::after{opacity:1}
+.team{perspective:1100px}
+@media(max-width:899px){
+  .fx .steps{gap:16px}
+  .fx .steps li{position:sticky;top:calc(88px + var(--i)*16px);background:#10162A;border:1px solid var(--steel);padding:26px 20px;min-height:190px;transform-origin:50% 0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -362,9 +411,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </ul></div>
 </section>
 
+<section class="scene" id="inside" aria-label="Inside Arena">
+  <div class="stage">
+    <picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/scene/land/71.webp"><img class="poster" src="assets/scene/port/71.webp" width="576" height="1024" loading="lazy" alt="3D drawing of a steel figure pressing two heavy dumbbells overhead under blue and white light strips, with the words Your Arena on the wall"></picture>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <p class="enter" aria-hidden="true">Step inside</p>
+    <p class="sr">Discipline. Consistency. Strength. Performance.</p>
+    <div class="roll" aria-hidden="true"><span>Discipline</span><span>Consistency</span><span>Strength</span><span>Performance</span></div>
+  </div>
+</section>
+
 <section class="band late" id="hours">
+  <div class="pin"><div class="late-stage">
+    <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap"><h2><span>Late shift?</span><span>We are open</span><span>till midnight.</span></h2></div>
+  </div></div>
   <div class="wrap">
-    <h2><span>Late shift?</span><span>We are open</span><span>till midnight.</span></h2>
     <svg class="strip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="led w"><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/><path d="M-2 100L102 0"/></g></svg>
     <ul>
       <li><b>After work</b>Go home, change, and still have the whole evening to train.</li>
@@ -380,16 +442,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <h2>This is the real floor</h2>
       <p class="lede">No stock photos. This is what you will see when you walk in.</p>
       <ol class="kit">
-        <li><span class="pin" aria-hidden="true">1</span><div><b>Plate-loaded machines</b>You add the plates, so you choose the weight.</div></li>
-        <li><span class="pin" aria-hidden="true">2</span><div><b>Rack</b>A tall black frame with a bar.</div></li>
-        <li><span class="pin" aria-hidden="true">3</span><div><b>Dumbbells</b>Pairs lined up along the wall.</div></li>
-        <li><span class="pin" aria-hidden="true">4</span><div><b>Mirrors</b>Along the wall, so you can check your form.</div></li>
-        <li><span class="pin" aria-hidden="true">5</span><div><b>Air conditioning</b>A ceiling unit right above the machines.</div></li>
+        <li><span class="dotn" aria-hidden="true">1</span><div><b>Plate-loaded machines</b>You add the plates, so you choose the weight.</div></li>
+        <li><span class="dotn" aria-hidden="true">2</span><div><b>Rack</b>A tall black frame with a bar.</div></li>
+        <li><span class="dotn" aria-hidden="true">3</span><div><b>Dumbbells</b>Pairs lined up along the wall.</div></li>
+        <li><span class="dotn" aria-hidden="true">4</span><div><b>Mirrors</b>Along the wall, so you can check your form.</div></li>
+        <li><span class="dotn" aria-hidden="true">5</span><div><b>Air conditioning</b>A ceiling unit right above the machines.</div></li>
       </ol>
     </div>
     <figure class="pic">
       <img src="assets/floor-detail.jpg" width="671" height="614" loading="lazy" alt="Gym floor with numbered points: plate-loaded machines, rack, dumbbells, mirrors and a ceiling air conditioner">
-      <span class="pin" aria-hidden="true" style="left:77%;top:80%">1</span><span class="pin" aria-hidden="true" style="left:43%;top:52%">2</span><span class="pin" aria-hidden="true" style="left:8%;top:63%">3</span><span class="pin" aria-hidden="true" style="left:93%;top:53%">4</span><span class="pin" aria-hidden="true" style="left:46%;top:19%">5</span>
+      <span class="dotn" aria-hidden="true" style="left:77%;top:80%">1</span><span class="dotn" aria-hidden="true" style="left:43%;top:52%">2</span><span class="dotn" aria-hidden="true" style="left:8%;top:63%">3</span><span class="dotn" aria-hidden="true" style="left:93%;top:53%">4</span><span class="dotn" aria-hidden="true" style="left:46%;top:19%">5</span>
     </figure>
   </div>
 </section>
@@ -398,7 +460,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="wrap">
     <h2>What you can use</h2>
     <div class="fac">
-      <div class="pt"><h3>Personal training</h3><p>Train with Rahul or Abid beside you.</p><a href="#trainers">Meet the trainers</a></div>
+      <div class="pt"><div class="bell" id="bell"><canvas width="560" height="420" role="img" aria-label="3D dumbbell"></canvas><span>Drag to spin</span></div><h3>Personal training</h3><p>Train with Rahul or Abid beside you.</p><a href="#trainers">Meet the trainers</a></div>
       <div><h3>Steam bath</h3><p>There is a steam bath at the gym.</p></div>
       <div><h3>Parking</h3><p>You can park when you come to train.</p></div>
     </div>
@@ -669,6 +731,96 @@ const CONFIG = {
     $('#again').href = url; $('#sent').hidden = false;
     window.open(url, '_blank', 'noopener');
   });
+})();
+</script>
+
+<script>
+/* Motion. Off for people who ask for reduced motion, or who are on data saver or 2G. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fx = document.documentElement.classList.contains('fx');
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => (x = clamp(x), x * x * (3 - 2 * x));
+
+  /* image sequences: loads rough first (every 8th frame), then fills in */
+  function sequence(count, url, onload) {
+    const im = [], order = [], seen = new Set(); let live = true;
+    for (const step of [8, 4, 2, 1]) for (let i = 0; i < count; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+    const next = () => { if (!live || !order.length) return; const i = order.shift(), m = new Image(); m.onload = () => { im[i] = m; if (live) onload(i); next(); }; m.onerror = next; m.src = url(i); };
+    for (let k = 0; k < 6; k++) next();
+    return { get: i => { for (let d = 0; d < count; d++) { if (im[i - d]) return im[i - d]; if (im[i + d]) return im[i + d]; } }, stop: () => { live = false; } };
+  }
+
+  /* 3D dumbbell: spins with the page, and when dragged */
+  const bell = $('#bell'), bc = $('canvas', bell), bg = bc.getContext('2d'); let turn = 0, drag = 0, bseq, last = -1;
+  const drawBell = force => { if (!bseq) return; const i = ((Math.round(turn + drag) % 24) + 24) % 24; if (i === last && !force) return; const m = bseq.get(i); if (m) { last = i; bg.clearRect(0, 0, bc.width, bc.height); bg.drawImage(m, 0, 0, bc.width, bc.height); } };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); bseq = sequence(24, i => `assets/scene/bell/${String(i).padStart(2, '0')}.webp`, () => drawBell(true)); } }, { rootMargin: '800px' }).observe(bell);
+  let px = null;
+  bell.addEventListener('pointerdown', e => { px = e.clientX; bell.setPointerCapture(e.pointerId); });
+  bell.addEventListener('pointermove', e => { if (px === null) return; drag += (e.clientX - px) / 11; px = e.clientX; drawBell(); });
+  for (const n of ['pointerup', 'pointercancel']) bell.addEventListener(n, () => { px = null; });
+
+  /* gym floor: tap a number or a line to light it up */
+  const pic = $('.pic'), pins = $$('.pic .dotn'), kit = $$('.kit li'); let held = 0, spot = -1;
+  const light = i => { if (i === spot) return; spot = i; pins.forEach((p, k) => p.classList.toggle('on', k === i)); kit.forEach((l, k) => l.classList.toggle('on', k === i));
+    if (i >= 0) { pic.style.setProperty('--x', pins[i].style.left); pic.style.setProperty('--y', pins[i].style.top); } pic.style.setProperty('--dim', i < 0 ? 0 : 1); };
+  [pins, kit].forEach(set => set.forEach((n, i) => n.addEventListener('click', () => { held = Date.now(); light(i); })));
+
+  /* cards light up under the finger or cursor; they also tilt for a mouse */
+  $$('.coach, .fac > div, .plan, .ask').forEach(c => {
+    c.classList.add('lit');
+    c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); c.classList.add('hot');
+      if (fx && e.pointerType === 'mouse' && c.matches('.coach')) c.style.transform = `rotateY(${(x - .5) * 9}deg) rotateX(${(.5 - y) * 7}deg)`; });
+    c.addEventListener('pointerdown', () => c.classList.add('hot'));
+    c.addEventListener('pointerleave', () => { c.classList.remove('hot'); c.style.transform = ''; });
+  });
+  if (!fx) return;
+
+  /* scene: doors, lights, racks, then four reps */
+  const N = 72, FLY = 28, scene = $('.scene'), film = $('#film'), g = film.getContext('2d'), enter = $('.enter'), words = $$('.roll span');
+  const wide = matchMedia('(min-aspect-ratio: 1/1)'); let seq, cur = -1, frame = 0, near = false;
+  const paint = force => { const i = clamp(Math.round(frame), 0, N - 1); if (i === cur && !force) return; const m = seq && seq.get(i); if (m) { cur = i; g.drawImage(m, 0, 0, film.width, film.height); } };
+  const load = () => { if (!near) return; if (seq) seq.stop(); const v = wide.matches ? 'land' : 'port'; [film.width, film.height] = v === 'land' ? [1280, 720] : [576, 1024]; cur = -1;
+    seq = sequence(N, i => `assets/scene/${v}/${String(i).padStart(2, '0')}.webp`, () => paint(true)); };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); near = true; load(); } }, { rootMargin: '1200px' }).observe(scene);
+  wide.addEventListener('change', load);
+
+  const pin = $('.late .pin'), tiles = $$('.tiles i'), floor = $('.floor'), steps = $$('.steps li'), coaches = $$('.coach');
+  steps.forEach((s, i) => s.style.setProperty('--i', i));
+  // real photo, eight crops: x, y, w, h in photo pixels, then where each one flies (vw, vh)
+  const crops = [[30, 520, 260, 250, -30, 16], [310, 385, 361, 90, 26, -30], [440, 490, 231, 290, 33, 20], [180, 170, 255, 160, -27, -30], [180, 420, 220, 290, 8, 34], [380, 55, 291, 200, 36, -10], [0, 480, 120, 170, -38, -4], [400, 480, 80, 90, -8, -36]];
+  tiles.forEach((t, i) => { const [x, y, w, h] = crops[i], k = .8; t.style.setProperty('--w', w * k + 'px'); t.style.setProperty('--h', h * k + 'px'); t.style.setProperty('--s', 671 * k + 'px ' + 784 * k + 'px'); t.style.setProperty('--p', -x * k + 'px ' + -y * k + 'px'); });
+
+  const through = n => { const b = n.getBoundingClientRect(); return clamp((69 - b.top) / (b.height - innerHeight + 69)); };
+  const inView = n => { const b = n.getBoundingClientRect(); return b.bottom > -200 && b.top < innerHeight + 200; };
+  let sp = through(scene), lp = through(pin), running = false;
+
+  function render() {
+    let moving = false;
+    const go = (from, to) => { const d = to - from; if (Math.abs(d) > .0004) { moving = true; return from + d * .16; } return to; };
+    if (inView(scene) || sp !== through(scene)) {
+      sp = go(sp, through(scene));
+      const cut = .34; // share of the scroll used to walk in
+      frame = sp < cut ? sp / cut * FLY : FLY + (sp - cut) / (1 - cut) * (N - 1 - FLY); paint();
+      enter.style.opacity = clamp(1 - sp / .07); enter.style.transform = `scale(${1 + sp * 5})`;
+      const r = (sp - cut) / (1 - cut) * 4;
+      words.forEach((w, i) => { // each word rolls up like the face of a drum, and fills as the weight goes up
+        const into = i ? ease((r - i + .12) / .24) : ease((r + .55) / .5), out = i < 3 ? ease((r - i - .88) / .24) : 0, a = (1 - into) * 88 - out * 88;
+        w.style.opacity = into * (1 - out); w.style.transform = `translateZ(-.6em) rotateX(${-a}deg) translateZ(.6em)`; w.style.setProperty('--f', clamp((r - i) / .55) * 100); });
+    }
+    if (inView(pin)) {
+      lp = go(lp, through(pin)); const m = innerWidth < 700;
+      tiles.forEach((t, i) => { const z = -3000 + (lp * 1.45 - i * .055) * 3900, [, , , , X, Y] = crops[i];
+        t.style.opacity = z > 560 ? 0 : clamp((z + 2700) / 900) * clamp((560 - z) / 260);
+        t.style.transform = `translate3d(${X * (m ? 1.25 : 1)}vw,${Y}vh,${Math.min(z, 600)}px) rotateY(${X * -.7}deg)${m ? ' scale(.7)' : ''}`; });
+    }
+    if (inView(floor)) { const b = floor.getBoundingClientRect(), p = (innerHeight * .62 - b.top) / (b.height * .9); if (Date.now() - held > 4000) light(p <= 0 || p >= 1.15 ? -1 : clamp(Math.floor(p * 5), 0, 4)); }
+    if (inView(bell)) { turn = -bell.getBoundingClientRect().top / 26; drawBell(); }
+    coaches.forEach((c, i) => { if (c.classList.contains('hot') || !inView(c)) return; const p = ease((innerHeight - c.getBoundingClientRect().top) / (innerHeight * .55)); c.style.transform = p < 1 ? `rotateY(${(i % 2 ? -1 : 1) * (1 - p) * 38}deg) scale(${.9 + p * .1})` : ''; });
+    running = moving; if (moving) requestAnimationFrame(render);
+  }
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(render); } };
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
 })();
 </script>
 <noscript><style>.burger{display:none}</style></noscript>

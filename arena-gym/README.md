@@ -34,6 +34,20 @@ gallery: [
 
 The gallery shows once there are 3 photos. For trainers, save a portrait photo and set `photo: 'assets/rahul.jpg'`.
 
+## The animations
+
+| Moment | What moves it |
+|---|---|
+| Doors open, lights come on, the steel man lifts, one word per rep | Scrolling |
+| "Late shift?" with pieces of the real gym photo flying past | Scrolling |
+| Gym floor numbers light up | Scrolling, or tapping a number |
+| Dumbbell | Scrolling, or dragging it |
+| Trainer cards swing in, cards glow | Scrolling, touch or mouse |
+
+- **Change the four words:** search `index.html` for `class="roll"` and change them there, and in the line just above it (screen readers use that one). Keep each word to 11 letters or fewer.
+- **The room and the man are a 3D drawing**, not a photo of the gym. The pictures are in `assets/scene/`: `land` for wide screens, `port` for phones, `bell` for the dumbbell.
+- **Turned off automatically** for people who ask their phone for less motion, or who use data saver. They see one still picture and all four words.
+
 ## See it on your computer
 
 Double-click `index.html`.

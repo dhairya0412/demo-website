@@ -4,7 +4,7 @@
 
 **Main action.** Book a free visit on WhatsApp: tap the button, then tap send.
 
-**Point of view.** The gym's own ceiling lights leave the photo and run across the page. That is the only decoration.
+**Point of view.** The gym's own ceiling lights leave the photo and run across the page. The scroll scene carries the same lights into a 3D room.
 
 **What we took from gym pages in the city.** Contact, address and photos come early, amenities are a plain list, and one action repeats down the page. Arena shows prices when the owner gives them, and says "ask for current fees" until then.
 
@@ -46,5 +46,7 @@ OPEN TILL MIDNIGHT ...
 ```
 
 **Type and colour.** Archivo, wide and 800 for headings, normal 400 for text. Colours come from the logo and the lit pillars. Cyan is light only: lines, small icons, focus rings.
+
+**Motion (added after client references).** Three big moments: walking into Arena, late hours, the gym floor. Small touch reactions elsewhere. Booking buttons stay on screen the whole time. The first screen stays as it was, so the gym is still clear in 5 seconds.
 
 **Sunday.** Closed. This is one setting in CONFIG, in case it changes.
